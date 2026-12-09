@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Weltblick Nachrichten</title>
 <!-- immer dunkles Design, damit die Neon-Erde leuchtet -->
-<meta name="claude:search" content="Bunte Nachrichtenseite im Entwurf, die echte Schlagzeilen aus aller Welt in farbigen Kategorien mit Unterkategorien sammelt und zu den Originalartikeln verlinkt. Oben stehen kleine farbige Themen-Knöpfe vor einer transparenten, sich drehenden Punkt-Weltkugel im Hintergrund der ganzen Seite, darunter wischbare Top-Storys mit Bildern und eine Liste von Meldungen mit Schlagzeile, Anriss, Quelle und Zeit. Man filtert per Klick nach Kategorie oder Unterkategorie, klickt oder wischt durch eine große Bildergalerie mit Top-Storys, die sich über Reiter nach Themen aufteilen lässt und automatisch weiterläuft, und merkt sich Meldungen per Wischgeste oder Stern. Eine Länderleiste mit Flaggen filtert die Meldungen nach Land. Ein drehbarer, zoombarer Globus (umschaltbar auf eine flache Weltkarte) zeigt die Länder mit Meldungen, ein Tipp darauf filtert die Liste. Ein Live-Ticker, Teilen-Knöpfe, eine Sortierung „Für dich“, Meistberichtet-Themen, eine Videoreihe, Sprachumschalter und ein optionaler Hintergrund mit freien Wikimedia-Fotos sind dabei. Eine Lagekarte zeigt Orte aus Kriegsmeldungen nach Regionen. Ein Bereich Live-TV verlinkt die offiziellen Livestreams von Nachrichtensendern. Ein Mini-Podcast-Player liest die Nachrichten des Tages kapitelweise vor. Eine LIVE-Eilmeldungsleiste, eine Vorlesefunktion, ein Quellenvergleich und ein Newsletter-Formular sind dabei. Unten gibt es Werbe- und Anmelde-Kacheln, einen Hinweis auf die geplante App sowie Impressum, Datenschutz und ein Kontaktformular. Oben gibt es Uhrzeit, Wetter, einen Anmelde-Knopf und eine durchlaufende Börsenleiste. Im Hintergrund dreht sich eine bunte Punkt-Weltkugel mit eingezeichneten Hauptstädten. Ähnlich einem News-Aggregator oder Zeitungskiosk.">
+<meta name="claude:search" content="Bunte Nachrichtenseite im Entwurf, die echte Schlagzeilen aus aller Welt in farbigen Kategorien mit Unterkategorien sammelt und zu den Originalartikeln verlinkt. Oben stehen kleine farbige Themen-Knöpfe vor einer transparenten, sich drehenden Punkt-Weltkugel im Hintergrund der ganzen Seite, darunter wischbare Top-Storys mit Bildern und eine Liste von Meldungen mit Schlagzeile, Anriss, Quelle und Zeit. Man filtert per Klick nach Kategorie oder Unterkategorie, klickt oder wischt durch eine große Bildergalerie mit Top-Storys, die sich über Reiter nach Themen aufteilen lässt und automatisch weiterläuft, und merkt sich Meldungen per Wischgeste oder Stern. Eine Länderleiste mit Flaggen filtert die Meldungen nach Land. Besucher können die Seite selbst anpassen: Bereiche verschieben oder ausblenden und Kacheln umsortieren. Ein drehbarer, zoombarer Globus (umschaltbar auf eine flache Weltkarte) zeigt die Länder mit Meldungen, ein Tipp darauf filtert die Liste. Ein Live-Ticker, Teilen-Knöpfe, eine Sortierung „Für dich“, Meistberichtet-Themen, eine Videoreihe, Sprachumschalter und ein optionaler Hintergrund mit freien Wikimedia-Fotos sind dabei. Eine Lagekarte zeigt Orte aus Kriegsmeldungen nach Regionen. Ein Bereich Live-TV verlinkt die offiziellen Livestreams von Nachrichtensendern. Ein Mini-Podcast-Player liest die Nachrichten des Tages kapitelweise vor. Eine LIVE-Eilmeldungsleiste, eine Vorlesefunktion, ein Quellenvergleich und ein Newsletter-Formular sind dabei. Unten gibt es Werbe- und Anmelde-Kacheln, einen Hinweis auf die geplante App sowie Impressum, Datenschutz und ein Kontaktformular. Oben gibt es Uhrzeit, Wetter, einen Anmelde-Knopf und eine durchlaufende Börsenleiste. Im Hintergrund dreht sich eine bunte Punkt-Weltkugel mit eingezeichneten Hauptstädten. Ähnlich einem News-Aggregator oder Zeitungskiosk.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -664,6 +664,30 @@ select.land{appearance:none;-webkit-appearance:none;padding:3px 10px;font:600 12
 @media(max-width:600px){.rail{grid-template-columns:none!important;grid-auto-flow:column!important;grid-auto-columns:140px!important;overflow-x:auto!important}}
 .news.v-themen{align-items:start}
 .tblock .tmore{margin-top:8px}
+
+/* Seite anpassen */
+.editbtn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;margin:2px 0 8px 8px;padding:4px 10px;border-radius:99px;border:1px solid #ff2e88;color:#ff2e88;font-weight:700;font-size:12px}
+.editbtn:hover{box-shadow:0 0 12px rgba(255,46,136,.4)}
+.msec.sec-off{display:none}
+.editing .msec.sec-off{display:block;opacity:.35}
+.stools{display:none}
+.editing .msec{position:relative;outline:2px dashed rgba(255,46,136,.55);outline-offset:-4px;border-radius:16px;cursor:grab}
+.editing .msec.dragging{opacity:.5}
+.editing .stools{display:flex;align-items:center;gap:6px;position:absolute;z-index:6;top:8px;left:50%;transform:translateX(-50%);background:#ff2e88;color:#fff;border-radius:99px;padding:4px 6px 4px 10px;font-size:12px;box-shadow:0 4px 16px rgba(0,0,0,.4);white-space:nowrap}
+.stools b{font-weight:800;margin-right:4px}
+.sgrip{font-size:16px;cursor:grab}
+.stools button{all:unset;cursor:pointer;background:rgba(0,0,0,.25);border-radius:99px;padding:3px 9px;font-weight:700}
+.stools button:hover{background:rgba(0,0,0,.45)}
+.editing .story{cursor:grab;outline:2px dashed rgba(255,255,255,.5);outline-offset:-3px}
+.editing .story.dragging{opacity:.4}
+.editing .story::after{content:"‹  ›";position:absolute;inset:auto 0 6px 0;text-align:center;font-weight:900;color:#fff;font-size:14px;letter-spacing:40px}
+.editbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:65;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 24px);background:#11142e;border:1px solid #ff2e88;border-radius:16px;padding:10px 14px;box-shadow:0 10px 30px rgba(0,0,0,.5);font-size:13px}
+.editbar[hidden]{display:none}
+.editbar span{color:var(--mute)}
+@media(max-width:600px){.editbar span{display:none}.editing .stools b{display:none}}
+.editbar{flex-wrap:nowrap!important;width:max-content}
+.editbar span{min-width:0}
+.editbar .ghost{padding:7px 14px;font-size:13px}
 </style>
 
 <header class="band"><div class="wrap top">
@@ -674,6 +698,7 @@ select.land{appearance:none;-webkit-appearance:none;padding:3px 10px;font:600 12
 <div class="tick" aria-label="Börsenkurse"><div class="run" id="run"></div><div class="lbl">Beispielkurse</div></div>
 <div class="breaking band" id="breaking"><div class="wrap"><span class="live"><i></i>LIVE</span><a href="#" id="bkLink">Eilmeldung: Schweres Unwetter über Norditalien, Flughäfen stellen Betrieb vorübergehend ein</a><time>Beispiel · seit 4 Min.</time><button class="xbtn" id="bkX" aria-label="Eilmeldung ausblenden">×</button></div></div>
 <div class="smenu" id="smenu" hidden role="menu"></div>
+<div class="editbar" id="editBar" hidden><span>Ziehe Bereiche und Kacheln an die gewünschte Stelle oder blende sie aus.</span><button id="editReset" class="ghost">Zurücksetzen</button><button id="editDone" class="login">Fertig</button></div>
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mt"><form class="box" id="lform">
  <h2 id="mt">Willkommen bei Weltblick</h2>
  <p>Mit einem Konto kannst du später mehr machen:</p>
@@ -689,13 +714,14 @@ select.land{appearance:none;-webkit-appearance:none;padding:3px 10px;font:600 12
 <section class="band hero"><div class="wrap">
   <h1 data-i18n="h1">Die Welt in Farben</h1>
   <p class="lead">Alle Nachrichten der Welt an einem Ort, sortiert nach Themen. Tippe auf ein Thema, um nur diese Meldungen zu sehen.</p>
-  <button class="readall" id="readAll"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span data-i18n="readall">Top-Meldungen vorlesen</span></button>
+  <button class="readall" id="readAll"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg><span data-i18n="readall">Top-Meldungen vorlesen</span></button><button class="editbtn" id="editBtn">✎ <span data-i18n="anpassen">Seite anpassen</span></button>
   <div class="lands" id="lands" aria-label="Land wählen"></div>
   <div class="wall" id="wall"></div>
   <div class="subrow" id="subrow" hidden></div>
 </div></section>
 
-<section class="band" style="padding-top:0"><div class="wrap">
+<div id="secs">
+<section class="band msec" data-sec="top" data-name="Top-Storys" style="padding-top:0"><div class="wrap">
   <div class="swipehead"><div><h2 data-i18n="top">Top-Storys</h2><div class="hint"><span class="touch">Wischen oder antippen</span><span class="mouse">Die wichtigste Meldung je Thema</span></div></div>
   <div class="navbtns"><button id="prev" aria-label="Vorherige Story">‹</button><button id="next" aria-label="Nächste Story">›</button></div></div>
   <div class="rtabs" id="rtabs" role="tablist" aria-label="Top-Storys nach Thema"></div>
@@ -704,7 +730,7 @@ select.land{appearance:none;-webkit-appearance:none;padding:3px 10px;font:600 12
   <div class="pips" id="pips"></div>
 </div></section>
 
-<section class="band" style="padding-top:0"><div class="wrap duo">
+<section class="band msec" data-sec="duo" data-name="Weltkarte, Podcast & Live-Ticker" style="padding-top:0"><div class="wrap duo">
 <div class="mapw">
   <div class="zoomc" id="zoomc"><button data-z="in" aria-label="Hineinzoomen">+</button><button data-z="out" aria-label="Herauszoomen">−</button><button data-z="reset" aria-label="Ganze Welt zeigen">⟲</button></div>
   <div class="maphead"><h2 data-i18n="map">Nachrichten auf der Weltkarte</h2><p>Ziehen zum Drehen, + oder Doppelklick zum Zoomen, Land antippen für Nachrichten.</p></div>
@@ -729,7 +755,7 @@ select.land{appearance:none;-webkit-appearance:none;padding:3px 10px;font:600 12
 </div></section>
 
 
-<section class="band" style="padding-top:0"><div class="wrap lage" id="lage">
+<section class="band msec" data-sec="lage" data-name="Lagekarte Krieg" style="padding-top:0"><div class="wrap lage" id="lage">
   <div class="lhead"><h2><span class="tdot"></span><span data-i18n="lage">Lagekarte: aktuelle Kriege</span></h2>
   <div class="ltabs" id="ltabs" role="tablist"></div></div>
   <div class="lgrid"><div class="lwrap"><div class="mmode lmode" id="lmode"><button data-m="globe" data-i18n="globus">Globus</button><button data-m="flat" data-i18n="karte">Karte</button></div><div class="lzoom zoomc" id="lzoom"><button data-z="in" aria-label="Hineinzoomen">+</button><button data-z="out" aria-label="Herauszoomen">−</button><button data-z="reset" aria-label="Zurücksetzen">⟲</button></div><div class="lglobe" id="lglobe" hidden></div><div class="lmap" id="lmap"></div></div><div class="lside"><div class="lticker"><div class="thead"><h2><span class="tdot"></span><span data-i18n="lticker">Live-Ticker Kriege</span></h2><span class="tsub" id="lcount"></span></div><ol class="llist" id="llist"></ol></div>
@@ -737,7 +763,7 @@ select.land{appearance:none;-webkit-appearance:none;padding:3px 10px;font:600 12
   <a class="lext" href="https://liveuamap.com/" target="_blank" rel="noopener">Ausführliche Lagekarte bei Liveuamap ↗</a></div></div>
 </div></section>
 
-<section class="band" style="padding-top:0"><div class="wrap">
+<section class="band msec" data-sec="list" data-name="Live-TV & alle Meldungen" style="padding-top:0"><div class="wrap">
   <div class="livetv"><div class="bar"><h2><span class="tdot"></span><span data-i18n="livetv">Live-TV</span></h2><span class="tsub" data-i18n="livetvnote">Links zu den offiziellen Livestreams der Sender</span></div><div class="tvrail" id="tvrail"></div></div>
   <div class="vids" id="vids" hidden><div class="bar"><h2 data-i18n="videos">Videos</h2><span class="tsub" data-i18n="vidnote">Wird erst beim Klick von YouTube geladen</span></div><div class="vrail" id="vrail"></div></div>
   <div class="hotrow" id="hotrow"></div>
@@ -747,7 +773,7 @@ select.land{appearance:none;-webkit-appearance:none;padding:3px 10px;font:600 12
 </div></section>
 
 
-<section class="band" style="padding-top:0"><div class="wrap duo2">
+<section class="band msec" data-sec="duo2" data-name="Blickwinkel & Newsletter" style="padding-top:0"><div class="wrap duo2">
 <div class="cmp">
   <h2 data-i18n="cmp">Ein Thema, viele Blickwinkel</h2>
   <p class="topic">So berichten verschiedene Quellen über <b>das neue Klimagesetz</b>. Vergleiche selbst, bevor du dir eine Meinung bildest.</p>
@@ -764,11 +790,12 @@ select.land{appearance:none;-webkit-appearance:none;padding:3px 10px;font:600 12
 </div>
 </div></section>
 
-<section class="band" style="padding-top:0"><div class="wrap cta">
+<section class="band msec" data-sec="cta" data-name="Werbung & App" style="padding-top:0"><div class="wrap cta">
   <a class="ctab" href="#kontakt" data-typ="werbung" style="--c:#ff2e88"><b>Werbung bei Weltblick</b><span>Banner, Partnerinhalte und Newsletter. Wir schicken dir unsere Preise.</span><em>Anfrage stellen →</em></a>
   <a class="ctab" href="#kontakt" data-typ="quelle" style="--c:#00f0ff"><b>Deine Seite bei uns listen</b><span>Du betreibst ein Nachrichtenportal oder einen Blog? Melde deinen RSS-Feed an.</span><em>Seite anmelden →</em></a>
   <div class="ctab" style="--c:#39ff14"><b>Weltblick als App</b><span>Für iPhone und Android, mit Eilmeldungen aufs Handy. Die App ist in Planung.</span><em>Kommt bald</em></div>
 </div></section>
+</div>
 
 <footer class="band foot"><div class="wrap">
   <div class="fgrid">
@@ -1009,9 +1036,9 @@ function pic(n,seed,wide){
 
 // ---------- Sprache der Oberfläche ----------
 const I18N={
- de:{h1:'Die Welt in Farben',readall:'Top-Meldungen vorlesen',top:'Top-Storys',map:'Nachrichten auf der Weltkarte',cmp:'Ein Thema, viele Blickwinkel',nl:'Der Tag in 5 Minuten',login:'Anmelden',ticker:'Live-Ticker',tickersub:'Neueste Meldungen aller Quellen',videos:'Videos',vidnote:'Wird erst beim Klick von YouTube geladen',neueste:'Neueste',fuerdich:'Für dich',alle:'Alle',allemeld:'Alle Meldungen',land:'Land:',vorlesen:'Vorlesen',teilen:'Teilen',uebersetzen:'Übersetzen',merken:'Merken',gemerkt:'Gemerkt',ohnegewaehr:'ohne Gewähr',staat:'Staatsmedium',suche:'Nachrichten durchsuchen',meist:'Meistberichtet:',disc:'Alle Meldungen stammen von den genannten Quellen und sind <b>ohne Gewähr</b>. Weltblick prüft sie nicht selbst, zeigt nur Schlagzeile und Quelle und verlinkt immer auf den Originalartikel.',kopiert:'Link kopiert',quelle:'Quelle',fotos:'Fotos',erde:'Erde',Politik:'Politik',Sport:'Sport',Finanzen:'Finanzen',Natur:'Natur',Technologie:'Technologie',livetv:'Live-TV',livetvnote:'Links zu den offiziellen Livestreams der Sender',lage:'Lagekarte: aktuelle Kriege',lagenote:'Punkte zeigen Orte, über die unsere Quellen berichten – je größer, desto mehr Meldungen. Keine Frontverläufe, alle Angaben ohne Gewähr.',globus:'Globus',karte:'Karte',lticker:'Live-Ticker Kriege',Krieg:'Krieg'},
- en:{h1:'The world in colour',readall:'Read top stories aloud',top:'Top stories',map:'News on the world map',cmp:'One story, many angles',nl:'Your day in 5 minutes',login:'Sign in',ticker:'Live ticker',tickersub:'Latest headlines from all sources',videos:'Videos',vidnote:'Loaded from YouTube only after you click',neueste:'Latest',fuerdich:'For you',alle:'All',allemeld:'All news',land:'Country:',vorlesen:'Listen',teilen:'Share',uebersetzen:'Translate',merken:'Save',gemerkt:'Saved',ohnegewaehr:'unverified',staat:'State media',suche:'Search news',meist:'Most covered:',disc:'All headlines come from the sources named and are <b>unverified</b>. Weltblick does not check them, shows only headline and source, and always links to the original article.',kopiert:'Link copied',quelle:'Source',fotos:'Photos',erde:'Globe',Politik:'Politics',Sport:'Sport',Finanzen:'Finance',Natur:'Nature',Technologie:'Technology',livetv:'Live TV',livetvnote:'Links to the channels’ official live streams',lage:'Situation map: current wars',lagenote:'Dots show places our sources report on – the larger, the more reports. No front lines; all information unverified.',globus:'Globe',karte:'Map',lticker:'Live ticker: wars',Krieg:'War'},
- tr:{h1:'Renklerle dünya',readall:'Öne çıkanları sesli oku',top:'Öne çıkanlar',map:'Dünya haritasında haberler',cmp:'Bir konu, birçok bakış',nl:'5 dakikada günün özeti',login:'Giriş yap',ticker:'Canlı akış',tickersub:'Tüm kaynaklardan son haberler',videos:'Videolar',vidnote:'YouTube yalnızca tıklayınca yüklenir',neueste:'En yeni',fuerdich:'Senin için',alle:'Tümü',allemeld:'Tüm haberler',land:'Ülke:',vorlesen:'Dinle',teilen:'Paylaş',uebersetzen:'Çevir',merken:'Kaydet',gemerkt:'Kaydedildi',ohnegewaehr:'doğrulanmamış',staat:'Devlet medyası',suche:'Haber ara',meist:'En çok haber:',disc:'Tüm başlıklar belirtilen kaynaklardan gelir ve <b>doğrulanmamıştır</b>. Weltblick bunları kontrol etmez, yalnızca başlık ve kaynağı gösterir ve her zaman orijinal habere bağlantı verir.',kopiert:'Bağlantı kopyalandı',quelle:'Kaynak',fotos:'Fotoğraflar',erde:'Dünya',Politik:'Siyaset',Sport:'Spor',Finanzen:'Finans',Natur:'Doğa',Technologie:'Teknoloji',livetv:'Canlı TV',livetvnote:'Kanalların resmi canlı yayınlarına bağlantılar',lage:'Durum haritası: güncel savaşlar',lagenote:'Noktalar kaynaklarımızın haber yaptığı yerleri gösterir; büyüdükçe haber sayısı artar. Cephe hattı yoktur, tüm bilgiler doğrulanmamıştır.',globus:'Küre',karte:'Harita',lticker:'Canlı akış: savaşlar',Krieg:'Savaş'}
+ de:{h1:'Die Welt in Farben',readall:'Top-Meldungen vorlesen',top:'Top-Storys',map:'Nachrichten auf der Weltkarte',cmp:'Ein Thema, viele Blickwinkel',nl:'Der Tag in 5 Minuten',login:'Anmelden',ticker:'Live-Ticker',tickersub:'Neueste Meldungen aller Quellen',videos:'Videos',vidnote:'Wird erst beim Klick von YouTube geladen',neueste:'Neueste',fuerdich:'Für dich',alle:'Alle',allemeld:'Alle Meldungen',land:'Land:',vorlesen:'Vorlesen',teilen:'Teilen',uebersetzen:'Übersetzen',merken:'Merken',gemerkt:'Gemerkt',ohnegewaehr:'ohne Gewähr',staat:'Staatsmedium',suche:'Nachrichten durchsuchen',meist:'Meistberichtet:',disc:'Alle Meldungen stammen von den genannten Quellen und sind <b>ohne Gewähr</b>. Weltblick prüft sie nicht selbst, zeigt nur Schlagzeile und Quelle und verlinkt immer auf den Originalartikel.',kopiert:'Link kopiert',quelle:'Quelle',fotos:'Fotos',erde:'Erde',Politik:'Politik',Sport:'Sport',Finanzen:'Finanzen',Natur:'Natur',Technologie:'Technologie',livetv:'Live-TV',livetvnote:'Links zu den offiziellen Livestreams der Sender',lage:'Lagekarte: aktuelle Kriege',lagenote:'Punkte zeigen Orte, über die unsere Quellen berichten – je größer, desto mehr Meldungen. Keine Frontverläufe, alle Angaben ohne Gewähr.',globus:'Globus',karte:'Karte',lticker:'Live-Ticker Kriege',anpassen:'Seite anpassen',Krieg:'Krieg'},
+ en:{h1:'The world in colour',readall:'Read top stories aloud',top:'Top stories',map:'News on the world map',cmp:'One story, many angles',nl:'Your day in 5 minutes',login:'Sign in',ticker:'Live ticker',tickersub:'Latest headlines from all sources',videos:'Videos',vidnote:'Loaded from YouTube only after you click',neueste:'Latest',fuerdich:'For you',alle:'All',allemeld:'All news',land:'Country:',vorlesen:'Listen',teilen:'Share',uebersetzen:'Translate',merken:'Save',gemerkt:'Saved',ohnegewaehr:'unverified',staat:'State media',suche:'Search news',meist:'Most covered:',disc:'All headlines come from the sources named and are <b>unverified</b>. Weltblick does not check them, shows only headline and source, and always links to the original article.',kopiert:'Link copied',quelle:'Source',fotos:'Photos',erde:'Globe',Politik:'Politics',Sport:'Sport',Finanzen:'Finance',Natur:'Nature',Technologie:'Technology',livetv:'Live TV',livetvnote:'Links to the channels’ official live streams',lage:'Situation map: current wars',lagenote:'Dots show places our sources report on – the larger, the more reports. No front lines; all information unverified.',globus:'Globe',karte:'Map',lticker:'Live ticker: wars',anpassen:'Customise page',Krieg:'War'},
+ tr:{h1:'Renklerle dünya',readall:'Öne çıkanları sesli oku',top:'Öne çıkanlar',map:'Dünya haritasında haberler',cmp:'Bir konu, birçok bakış',nl:'5 dakikada günün özeti',login:'Giriş yap',ticker:'Canlı akış',tickersub:'Tüm kaynaklardan son haberler',videos:'Videolar',vidnote:'YouTube yalnızca tıklayınca yüklenir',neueste:'En yeni',fuerdich:'Senin için',alle:'Tümü',allemeld:'Tüm haberler',land:'Ülke:',vorlesen:'Dinle',teilen:'Paylaş',uebersetzen:'Çevir',merken:'Kaydet',gemerkt:'Kaydedildi',ohnegewaehr:'doğrulanmamış',staat:'Devlet medyası',suche:'Haber ara',meist:'En çok haber:',disc:'Tüm başlıklar belirtilen kaynaklardan gelir ve <b>doğrulanmamıştır</b>. Weltblick bunları kontrol etmez, yalnızca başlık ve kaynağı gösterir ve her zaman orijinal habere bağlantı verir.',kopiert:'Bağlantı kopyalandı',quelle:'Kaynak',fotos:'Fotoğraflar',erde:'Dünya',Politik:'Siyaset',Sport:'Spor',Finanzen:'Finans',Natur:'Doğa',Technologie:'Teknoloji',livetv:'Canlı TV',livetvnote:'Kanalların resmi canlı yayınlarına bağlantılar',lage:'Durum haritası: güncel savaşlar',lagenote:'Noktalar kaynaklarımızın haber yaptığı yerleri gösterir; büyüdükçe haber sayısı artar. Cephe hattı yoktur, tüm bilgiler doğrulanmamıştır.',globus:'Küre',karte:'Harita',lticker:'Canlı akış: savaşlar',anpassen:'Sayfayı düzenle',Krieg:'Savaş'}
 };
 let LANG='de';try{LANG=localStorage.getItem('wb-lang')||'de'}catch(e){}
 if(!I18N[LANG])LANG='de';
@@ -1093,6 +1120,7 @@ function renderRail(){
  else top=cats.map(c=>pool.filter(n=>n.cat===c.id&&!n.sub).sort((a,b)=>a.m-b.m)[0]).concat(pool.filter(n=>n.sub==='kry').sort((a,b)=>a.m-b.m).slice(0,1)).filter(Boolean);
 
  if(!top.length)top=pool.slice(0,6);
+ if(!railCat&&typeof TILEORDER!=='undefined'&&TILEORDER.length){const key=n=>n.sub||n.cat;top.sort((a,b)=>{const ia=TILEORDER.indexOf(key(a)),ib=TILEORDER.indexOf(key(b));return (ia<0?99:ia)-(ib<0?99:ib)})}
  rail.scrollLeft=0;try{t0=performance.now()}catch(e){}
  rail.innerHTML=top.map((n,i,arr)=>{const cc=catOf(n.cat);const col=n.sub?'var(--kry)':cc.c;return `<article class="story" style="--c:${col}" data-cat="${n.cat}" data-sub="${n.sub||''}"><div class="pic">${pic(n,100+news.indexOf(n),false).replace('xMidYMid slice','xMidYMin meet')}${n.img?`<img src="${esc(n.img)}" alt="" onerror="this.remove()">`:''}</div><span class="tag">${n.sub?'Krypto':T(cc.name)+(n.s?' · '+subName(n.s):'')}</span><span class="num">${i+1} / ${arr.length}</span><div class="txt"><h3>${esc(n.t)}</h3><p>${esc(n.p)}</p><span class="sm">${esc(n.src)} · ${ago(n.m)}</span></div></article>`}).join('');
  pips.innerHTML=top.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
@@ -1376,6 +1404,44 @@ document.addEventListener('click',e=>{
  else if(a.dataset.act==='share'){openShare(n,a)}
 },true);
 drawList();
+
+// ---------- Seite anpassen: Bereiche verschieben/ausblenden, Kacheln sortieren ----------
+var TILEORDER=TILEORDER||[];
+{
+const secs=document.getElementById('secs'),editBtn=document.getElementById('editBtn'),editBar=document.getElementById('editBar');
+let LAY={order:[],hidden:[],tiles:[]};try{LAY=Object.assign(LAY,JSON.parse(localStorage.getItem('wb-layout')||'{}'))}catch(e){}
+TILEORDER=LAY.tiles||[];
+const saveLay=()=>{try{localStorage.setItem('wb-layout',JSON.stringify(LAY))}catch(e){}};
+const allSecs=()=>[...secs.querySelectorAll(':scope>.msec')];
+const DEFAULT=allSecs().map(s=>s.dataset.sec);
+function applyLay(){
+ const order=LAY.order.filter(k=>DEFAULT.includes(k)).concat(DEFAULT.filter(k=>!LAY.order.includes(k)));
+ order.forEach(k=>{const s=secs.querySelector(`:scope>.msec[data-sec="${k}"]`);if(s)secs.appendChild(s)});
+ allSecs().forEach(s=>s.classList.toggle('sec-off',LAY.hidden.includes(s.dataset.sec)));
+}
+function addTools(){allSecs().forEach(s=>{if(s.querySelector(':scope>.stools'))return;const t=document.createElement('div');t.className='stools';
+ t.innerHTML=`<span class="sgrip" title="Zum Verschieben ziehen">⠿</span><b>${s.dataset.name}</b><button data-mv="-1" aria-label="Nach oben">↑</button><button data-mv="1" aria-label="Nach unten">↓</button><button data-hide>${LAY.hidden.includes(s.dataset.sec)?'Einblenden':'Ausblenden'}</button>`;s.prepend(t)})}
+function setEdit(on){document.body.classList.toggle('editing',on);editBar.hidden=!on;if(on){addTools();allSecs().forEach(s=>s.draggable=true);rail.querySelectorAll('.story').forEach(x=>x.draggable=true)}else{allSecs().forEach(s=>s.draggable=false);rail.querySelectorAll('.story').forEach(x=>x.draggable=false)}}
+editBtn.addEventListener('click',()=>setEdit(!document.body.classList.contains('editing')));
+document.getElementById('editDone').addEventListener('click',()=>setEdit(false));
+document.getElementById('editReset').addEventListener('click',()=>{LAY={order:[],hidden:[],tiles:[]};TILEORDER=[];saveLay();applyLay();secs.querySelectorAll('.stools').forEach(t=>t.remove());addTools();renderRail();setEdit(true);toast('Ursprüngliche Anordnung wiederhergestellt')});
+const storeOrder=()=>{LAY.order=allSecs().map(s=>s.dataset.sec);saveLay()};
+secs.addEventListener('click',e=>{if(!document.body.classList.contains('editing'))return;const s=e.target.closest('.msec');if(!s)return;
+ const mv=e.target.closest('[data-mv]');if(mv){const d=+mv.dataset.mv;if(d<0&&s.previousElementSibling)secs.insertBefore(s,s.previousElementSibling);if(d>0&&s.nextElementSibling)secs.insertBefore(s.nextElementSibling,s);storeOrder();s.scrollIntoView({block:'nearest',behavior:'smooth'});return}
+ const hd=e.target.closest('[data-hide]');if(hd){const k=s.dataset.sec;LAY.hidden=LAY.hidden.includes(k)?LAY.hidden.filter(x=>x!==k):LAY.hidden.concat(k);saveLay();applyLay();hd.textContent=LAY.hidden.includes(k)?'Einblenden':'Ausblenden'}});
+// Ziehen: Bereiche
+let dragSec=null,dragTile=null;
+secs.addEventListener('dragstart',e=>{if(!document.body.classList.contains('editing'))return;const t=e.target.closest('.story');if(t){dragTile=t;t.classList.add('dragging');e.dataTransfer.effectAllowed='move';return}const s=e.target.closest('.msec');if(s){dragSec=s;s.classList.add('dragging');e.dataTransfer.effectAllowed='move'}});
+secs.addEventListener('dragover',e=>{if(dragTile){const o=e.target.closest('.story');if(o&&o!==dragTile&&o.parentNode===dragTile.parentNode){e.preventDefault();const r=o.getBoundingClientRect();rail.insertBefore(dragTile,e.clientX<r.left+r.width/2?o:o.nextSibling)}return}
+ if(!dragSec)return;e.preventDefault();const o=e.target.closest('.msec');if(!o||o===dragSec)return;const r=o.getBoundingClientRect();secs.insertBefore(dragSec,e.clientY<r.top+r.height/2?o:o.nextSibling)});
+secs.addEventListener('dragend',()=>{if(dragTile){dragTile.classList.remove('dragging');TILEORDER=[...rail.querySelectorAll('.story')].map(s=>s.dataset.sub||s.dataset.cat);LAY.tiles=TILEORDER;saveLay();dragTile=null}
+ if(dragSec){dragSec.classList.remove('dragging');storeOrder();dragSec=null}});
+// Kacheln auch ohne Maus: Pfeil-Knöpfe auf den Kacheln im Bearbeiten-Modus
+rail.addEventListener('click',e=>{if(!document.body.classList.contains('editing'))return;e.preventDefault();e.stopPropagation();const t=e.target.closest('.story');if(!t)return;const r=t.getBoundingClientRect();const left=e.clientX<r.left+r.width/2;
+ if(left&&t.previousElementSibling)rail.insertBefore(t,t.previousElementSibling);else if(!left&&t.nextElementSibling)rail.insertBefore(t.nextElementSibling,t);
+ TILEORDER=[...rail.querySelectorAll('.story')].map(s=>s.dataset.sub||s.dataset.cat);LAY.tiles=TILEORDER;saveLay()},true);
+applyLay();renderRail();
+}
 
 // ---------- Teilen ----------
 const smenu=document.getElementById('smenu');
