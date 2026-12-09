@@ -4,7 +4,7 @@ name: Nachrichten aktualisieren
 
 on:
   schedule:
-    - cron: "*/15 * * * *"     # alle 15 Minuten
+    - cron: "*/15 * * * *"     # alle 5 Minuten
   workflow_dispatch:            # erlaubt den Start per Knopfdruck auf GitHub
 
 permissions:
