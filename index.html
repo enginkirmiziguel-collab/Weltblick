@@ -6,8 +6,7 @@
 <!-- immer dunkles Design, damit die Neon-Erde leuchtet -->
 <meta name="claude:search" content="Bunte Nachrichtenseite im Entwurf, die echte Schlagzeilen aus aller Welt in farbigen Kategorien mit Unterkategorien sammelt und zu den Originalartikeln verlinkt. Oben stehen kleine farbige Themen-Knöpfe vor einer transparenten, sich drehenden Punkt-Weltkugel im Hintergrund der ganzen Seite, darunter wischbare Top-Storys mit Bildern und eine Liste von Meldungen mit Schlagzeile, Anriss, Quelle und Zeit. Man filtert per Klick nach Kategorie oder Unterkategorie, klickt oder wischt durch eine große Bildergalerie mit Top-Storys, die sich über Reiter nach Themen aufteilen lässt und automatisch weiterläuft, und merkt sich Meldungen per Wischgeste oder Stern. Eine Länderleiste mit Flaggen filtert die Meldungen nach Land. Besucher können die Seite selbst anpassen: Bereiche verschieben oder ausblenden und Kacheln umsortieren. Ein drehbarer, zoombarer Globus (umschaltbar auf eine flache Weltkarte) zeigt die Länder mit Meldungen, ein Tipp darauf filtert die Liste. Ein Live-Ticker, Teilen-Knöpfe, eine Sortierung „Für dich“, Meistberichtet-Themen, eine Videoreihe, Sprachumschalter und ein optionaler Hintergrund mit freien Wikimedia-Fotos sind dabei. Eine Lagekarte zeigt Orte aus Kriegsmeldungen nach Regionen. Ein Bereich Live-TV verlinkt die offiziellen Livestreams von Nachrichtensendern. Ein Mini-Podcast-Player liest die Nachrichten des Tages kapitelweise vor. Eine LIVE-Eilmeldungsleiste, eine Vorlesefunktion, ein Quellenvergleich und ein Newsletter-Formular sind dabei. Unten gibt es Werbe- und Anmelde-Kacheln, einen Hinweis auf die geplante App sowie Impressum, Datenschutz und ein Kontaktformular. Oben gibt es Uhrzeit, Wetter, einen Anmelde-Knopf und eine durchlaufende Börsenleiste. Im Hintergrund dreht sich eine bunte Punkt-Weltkugel mit eingezeichneten Hauptstädten. Ähnlich einem News-Aggregator oder Zeitungskiosk.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* VOICE everyday, lebendig und klar
    IDEA eine bunte Kiosk-Wand: jede Kategorie hat ihre eigene Farbe wie ein Zeitschriftenregal
@@ -633,7 +632,7 @@ select.land{appearance:none;-webkit-appearance:none;padding:3px 10px;font:600 12
 .tmore{all:unset;cursor:pointer;margin-top:auto;padding-top:8px;font-size:13px;font-weight:700;color:var(--neon)}
 .tmore:hover{text-decoration:underline}
 .crow{display:grid;grid-template-columns:42px auto minmax(0,1fr) auto auto auto;gap:8px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line)}
-.tblock .crow{grid-template-columns:40px minmax(0,1fr) auto}
+.tblock .crow{grid-template-columns:40px minmax(0,1fr) auto auto}
 .tblock .crow .nlab,.tblock .crow .csrc{display:none}
 .crow:first-child{border-top:0}
 .crow time{font-size:12px;font-weight:700;color:var(--mute);font-variant-numeric:tabular-nums}
@@ -656,7 +655,7 @@ select.land{appearance:none;-webkit-appearance:none;padding:3px 10px;font:600 12
 .moreb:hover{background:rgba(0,240,255,.1)}
 .item .save,.item .speak,.item .sharebtn,.item .trl,.item .srcl{display:none}
 @media(max-width:1000px){.news.v-themen,.zgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.news.v-themen,.zgrid{grid-template-columns:minmax(0,1fr)}.crow{grid-template-columns:40px minmax(0,1fr) auto}.crow .nlab,.crow .csrc{display:none}.viewsw{margin-left:0}}
+@media(max-width:640px){.news.v-themen,.zgrid{grid-template-columns:minmax(0,1fr)}.crow{grid-template-columns:40px minmax(0,1fr) auto auto}.crow .nlab{display:none}.crow .csrc{font-size:0}.crow .csrc .bund{font-size:11px;margin-left:0}.viewsw{margin-left:0}}
 
 /* Top-Storys: 7 Kacheln, eine pro Thema, immer in einer Reihe */
 .rail{grid-template-columns:repeat(7,minmax(0,1fr))!important}
@@ -688,12 +687,75 @@ select.land{appearance:none;-webkit-appearance:none;padding:3px 10px;font:600 12
 .editbar{flex-wrap:nowrap!important;width:max-content}
 .editbar span{min-width:0}
 .editbar .ghost{padding:7px 14px;font-size:13px}
+
+.schip{all:unset;cursor:pointer;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:#ffe600;color:#07081a}
+.schip[hidden]{display:none}
+.empty{padding:24px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+
+/* Besucherzähler */
+.visit{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:5px 10px;background:#0d1030}
+.visit b{font:800 14px/1 Archivo,sans-serif;color:#39ff14;text-shadow:0 0 8px rgba(57,255,20,.55);font-variant-numeric:tabular-nums}
+.visit em{font-style:normal;color:#00f0ff}
+.vdot{width:7px;height:7px;border-radius:50%;background:#39ff14;box-shadow:0 0 8px #39ff14;animation:vp 2s infinite}
+@keyframes vp{50%{opacity:.35}}
+@media(max-width:700px){.visit span,.visit em{display:none}}
+/* Wechselkurse */
+.fxw{display:grid;grid-template-columns:minmax(260px,1fr) 2fr;gap:14px}
+.fxc,.fxt{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:#0d1030}
+.fxc h3,.fxt h3{margin:0 0 8px;font:800 15px/1.2 Archivo,sans-serif;color:#ffe600;text-shadow:0 0 10px rgba(255,230,0,.45)}
+.fxrow{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.fxrow input,.fxrow select{flex:1;background:#07081a;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:600 15px Inter,sans-serif}
+.fxswap{all:unset;cursor:pointer;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:1px solid #00f0ff;color:#00f0ff;font-size:16px}
+.fxres{font:900 22px/1.1 Archivo,sans-serif;color:#39ff14;text-shadow:0 0 12px rgba(57,255,20,.5);margin:6px 0 2px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.fxsub{font-size:12px;color:var(--mute)}
+.fxtab{width:100%;border-collapse:collapse;font-size:13px}
+.fxtab th{text-align:left;color:var(--mute);font-weight:600;font-size:11px;padding:0 6px 4px}
+.fxtab td{padding:4px 6px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fxtab td:first-child b{color:#fff;margin-right:6px}
+.fxtab td:nth-child(2){color:var(--mute);white-space:normal}
+.fxtab tr{cursor:pointer}.fxtab tr:hover td{background:#141846}
+.fxtab .up{color:#39ff14}.fxtab .dn{color:#ff2e88}
+.fxtab svg{display:block}
+.fxsrc{font-size:11px;color:var(--mute);margin:8px 0 0}
+.fxscroll{max-height:330px;overflow:auto}
+@media(max-width:900px){.fxw{grid-template-columns:1fr}.fxtab td:nth-child(2){display:none}.fxtab th:nth-child(2){display:none}}
+.vthumb .vph{position:absolute;inset:0;background:linear-gradient(135deg,#1a0f3a,#0a2a40);display:grid;place-items:end start;padding:8px;font-size:11px;color:var(--mute)}
+
+/* gebündelte Meldungen */
+.bund{all:unset;cursor:pointer;margin-left:6px;font:700 11px/1 Inter,sans-serif;color:#00f0ff;border:1px solid #00f0ff;border-radius:99px;padding:3px 7px;white-space:nowrap;box-shadow:0 0 6px rgba(0,240,255,.3)}
+.bund[aria-expanded="true"]{background:#00f0ff;color:#07081a}
+.crow .bexp{grid-column:1/-1}
+.bexp{margin:6px 0 2px;padding:6px 10px;border-left:2px solid #00f0ff;background:#0a0c26;border-radius:0 10px 10px 0;display:flex;flex-direction:column;gap:6px}
+.bexp a{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:baseline;text-decoration:none;color:var(--ink);font-size:13px}
+.bexp a:hover span{text-decoration:underline}
+.bexp b{color:#00f0ff;font-size:11.5px;white-space:nowrap}
+.bexp em{font-style:normal;color:var(--mute);font-size:11px;white-space:nowrap}
+.tblock .crow .csrc{display:inline!important;font-size:0}.tblock .crow .csrc .bund{font-size:11px}
+@media(max-width:700px){.bexp a{grid-template-columns:1fr}.bexp em{display:none}}
+
+/* Krisen-Ampel & Webcams */
+.ampw{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+.ampc{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:#0d1030}
+.amplist{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px}
+.arow{all:unset;cursor:pointer;display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:2px 8px;align-items:center;padding:6px 8px;border-radius:10px}
+.arow:hover,.arow.sel{background:#141846}
+.arow i{width:10px;height:10px;border-radius:50%;grid-row:span 2}
+.arow span{font-weight:700;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arow em{font-style:normal;font-size:11px;color:var(--mute);grid-column:2}
+.arow b{grid-row:1/3;grid-column:3;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}
+.a-rot i{background:#ff2e4d;box-shadow:0 0 10px #ff2e4d}.a-gelb i{background:#ffd400;box-shadow:0 0 10px #ffd400}.a-gruen i{background:#39ff14;box-shadow:0 0 10px #39ff14}
+.camgrid{display:flex;flex-wrap:wrap;gap:6px;max-height:240px;overflow:auto}
+.cam{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:13px;font-weight:600;background:#07081a}
+.cam:hover,.cam.sel{border-color:#ff2e88;box-shadow:0 0 8px rgba(255,46,136,.4)}
+.camdot{width:7px;height:7px;border-radius:50%;background:#ff2e4d;box-shadow:0 0 6px #ff2e4d;animation:vp 2s infinite}
+@media(max-width:900px){.ampw{grid-template-columns:1fr}}
+@media(max-width:480px){.amplist{grid-template-columns:1fr}}
 </style>
 
 <header class="band"><div class="wrap top">
   <div class="logo"><span class="dots"><i style="background:var(--pol)"></i><i style="background:var(--spo)"></i><i style="background:var(--fin)"></i><i style="background:var(--nat)"></i><i style="background:var(--tec)"></i></span>Weltblick</div>
   <div class="search"><input id="q" type="search" placeholder="Nachrichten durchsuchen" aria-label="Nachrichten durchsuchen"></div>
-  <div class="info"><select class="langsel" id="langSel" aria-label="Sprache"><option value="de">DE</option><option value="en">EN</option><option value="tr">TR</option></select><button class="bgbtn" id="bgBtn" hidden title="Hintergrund wechseln">Fotos</button><div class="wx" title="Wetter (Beispiel)"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="#ffe600"/><path d="M10 26h14a5 5 0 0 0 0-10 7 7 0 0 0-13 2 4 4 0 0 0-1 8z" fill="#c9d1ff"/></svg><b>4°</b><span>Berlin, bewölkt</span></div><div><div class="clock" id="clock">--:--</div><div class="date" id="today"></div></div><button class="login" id="loginBtn" data-i18n="login">Anmelden</button></div>
+  <div class="info"><select class="langsel" id="langSel" aria-label="Sprache"><option value="de">DE</option><option value="en">EN</option><option value="tr">TR</option></select><button class="bgbtn" id="bgBtn" hidden title="Hintergrund wechseln">Fotos</button><div class="wx" title="Wetter (Beispiel)"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="#ffe600"/><path d="M10 26h14a5 5 0 0 0 0-10 7 7 0 0 0-13 2 4 4 0 0 0-1 8z" fill="#c9d1ff"/></svg><b>4°</b><span>Berlin, bewölkt</span></div><div><div class="clock" id="clock">--:--</div><div class="date" id="today"></div></div><div class="visit" id="visit" hidden title="Besuche dieser Seite, gezählt mit GoatCounter ohne Cookies. Die Zahl wird etwa alle paar Stunden aktualisiert."><span class="vdot"></span><b id="vTot">–</b><span>Besuche</span><em id="vWk"></em></div><button class="login" id="loginBtn" data-i18n="login">Anmelden</button></div>
 </div></header>
 <div class="tick" aria-label="Börsenkurse"><div class="run" id="run"></div><div class="lbl">Beispielkurse</div></div>
 <div class="breaking band" id="breaking"><div class="wrap"><span class="live"><i></i>LIVE</span><a href="#" id="bkLink">Eilmeldung: Schweres Unwetter über Norditalien, Flughäfen stellen Betrieb vorübergehend ein</a><time>Beispiel · seit 4 Min.</time><button class="xbtn" id="bkX" aria-label="Eilmeldung ausblenden">×</button></div></div>
@@ -763,15 +825,38 @@ select.land{appearance:none;-webkit-appearance:none;padding:3px 10px;font:600 12
   <a class="lext" href="https://liveuamap.com/" target="_blank" rel="noopener">Ausführliche Lagekarte bei Liveuamap ↗</a></div></div>
 </div></section>
 
+<section class="band msec" data-sec="ampel" data-name="Krisen-Ampel & Webcams" style="padding-top:0"><div class="wrap ampw">
+ <div class="ampc"><div class="bar"><h2>Krisen-Ampel</h2><span class="tsub">nach Meldungslage</span></div>
+  <div class="amplist" id="ampList"></div>
+  <p class="fxsrc">Die Ampel zählt nur, wie viele Kriegs- und Krisenmeldungen unsere Quellen gerade zu einem Land bringen. Sie ist keine Sicherheits- oder Reiseeinschätzung. Ohne Gewähr. Offizielle Reise- und Sicherheitshinweise gibt es beim <a href="https://www.auswaertiges-amt.de/" target="_blank" rel="noopener" style="color:#00f0ff">Auswärtigen Amt ↗</a>.</p></div>
+ <div class="ampc"><div class="bar"><h2>Live-Webcams</h2><span class="tsub">Städte und Strände weltweit</span></div>
+  <div class="camgrid" id="camGrid"></div>
+  <p class="fxsrc">Öffnet die Webcam-Seite von SkylineWebcams in einem neuen Tab. Erst dann wird etwas von dort geladen.</p></div>
+</div></section>
+
 <section class="band msec" data-sec="list" data-name="Live-TV & alle Meldungen" style="padding-top:0"><div class="wrap">
   <div class="livetv"><div class="bar"><h2><span class="tdot"></span><span data-i18n="livetv">Live-TV</span></h2><span class="tsub" data-i18n="livetvnote">Links zu den offiziellen Livestreams der Sender</span></div><div class="tvrail" id="tvrail"></div></div>
   <div class="vids" id="vids" hidden><div class="bar"><h2 data-i18n="videos">Videos</h2><span class="tsub" data-i18n="vidnote">Wird erst beim Klick von YouTube geladen</span></div><div class="vrail" id="vrail"></div></div>
   <div class="hotrow" id="hotrow"></div>
   <p class="disc">Alle Meldungen stammen von den genannten Quellen und sind <b>ohne Gewähr</b>. Weltblick prüft sie nicht selbst, zeigt nur Schlagzeile und Quelle und verlinkt immer auf den Originalartikel.</p>
-  <div class="bar"><h2 id="listTitle">Alle Meldungen</h2><div class="viewsw"><button class="viewb" data-view="themen">Themen</button><button class="viewb" data-view="kompakt">Kompakt</button><button class="viewb" data-view="zeit">Nach Zeit</button></div><div class="sortw"><button class="sortb" data-sort="neu" aria-pressed="true" data-i18n="neueste">Neueste</button><button class="sortb" data-sort="fuer" aria-pressed="false" data-i18n="fuerdich">Für dich</button></div><button class="reset" id="reset" hidden>Alle anzeigen</button></div>
+  <div class="bar"><h2 id="listTitle">Alle Meldungen</h2><button class="schip" id="searchChip" hidden></button><div class="viewsw"><button class="viewb" data-view="themen">Themen</button><button class="viewb" data-view="kompakt">Kompakt</button><button class="viewb" data-view="zeit">Nach Zeit</button></div><div class="sortw"><button class="sortb" data-sort="neu" aria-pressed="true" data-i18n="neueste">Neueste</button><button class="sortb" data-sort="fuer" aria-pressed="false" data-i18n="fuerdich">Für dich</button></div><button class="reset" id="reset" hidden>Alle anzeigen</button></div>
   <div class="news" id="news"></div>
 </div></section>
 
+
+<section class="band msec" data-sec="fx" data-name="Wechselkurse" style="padding-top:0"><div class="wrap">
+  <div class="bar"><h2>Wechselkurse</h2><span class="tsub" id="fxStand"></span></div>
+  <div class="fxw">
+   <div class="fxc"><h3>Währungsrechner</h3>
+    <div class="fxrow"><input id="fxAmt" type="number" min="0" step="any" value="100" aria-label="Betrag"><select id="fxFrom" aria-label="Von Währung"></select></div>
+    <div class="fxrow"><button class="fxswap" id="fxSwap" aria-label="Währungen tauschen">⇅</button><select id="fxTo" aria-label="In Währung"></select></div>
+    <div class="fxres" id="fxRes">–</div><div class="fxsub" id="fxRate"></div>
+    <p class="fxsrc">Referenzkurse der Europäischen Zentralbank, einmal pro Werktag gegen 16 Uhr. Banken und Wechselstuben rechnen mit eigenen Kursen und Gebühren. Ohne Gewähr.</p>
+   </div>
+   <div class="fxt"><h3>1 Euro =</h3><div class="fxscroll"><table class="fxtab"><thead><tr><th>Währung</th><th>Name</th><th>Kurs</th><th>Vortag</th><th>30 Tage</th></tr></thead><tbody id="fxBody"></tbody></table></div>
+    <p class="fxsrc" id="fxSrc">Quelle: Europäische Zentralbank, Euro-Referenzkurse. Ohne Gewähr.</p></div>
+  </div>
+</div></section>
 
 <section class="band msec" data-sec="duo2" data-name="Blickwinkel & Newsletter" style="padding-top:0"><div class="wrap duo2">
 <div class="cmp">
@@ -810,23 +895,46 @@ select.land{appearance:none;-webkit-appearance:none;padding:3px 10px;font:600 12
 <div class="page" id="p-impressum" hidden><div class="pbox">
   <a class="back" href="#">← Zurück zu den Nachrichten</a>
   <h1>Impressum</h1>
-  <p class="warn">Vorlage: Die Felder in eckigen Klammern musst du mit deinen echten Angaben füllen, bevor die Seite online geht.</p>
   <h3>Angaben gemäß § 5 DDG</h3>
-  <p>[Vor- und Nachname oder Firmenname]<br>[Straße und Hausnummer]<br>[Postleitzahl und Ort]</p>
+  <p>Engin Kirmizigül<br>Ringstraße 31<br>37242 Bad Sooden-Allendorf<br>Deutschland</p>
   <h3>Kontakt</h3>
-  <p>E-Mail: [deine E-Mail-Adresse]<br>Telefon: [deine Telefonnummer]</p>
+  <p>E-Mail: <a href="mailto:engin.kirmiziguel@gmail.com" style="color:#00f0ff">engin.kirmiziguel@gmail.com</a></p>
   <h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3>
-  <p>[Vor- und Nachname, Anschrift wie oben]</p>
+  <p>Engin Kirmizigül, Anschrift wie oben</p>
   <h3>Hinweis zu den Inhalten</h3>
-  <p>Weltblick zeigt Schlagzeilen und kurze Anrisse anderer Nachrichtenseiten und verlinkt auf die Originalartikel. Für die Inhalte der verlinkten Seiten sind deren Betreiber verantwortlich.</p>
+  <p>Weltblick zeigt Schlagzeilen anderer Nachrichtenseiten mit Quellenangabe und verlinkt auf die Originalartikel. Nur bei frei lizenzierten Quellen (z. B. Creative Commons) erscheinen auch kurze Anrisse oder Bilder, jeweils mit Lizenzhinweis. Für die Inhalte der verlinkten Seiten sind deren Betreiber verantwortlich.</p>
 </div></div>
 
 <div class="page" id="p-datenschutz" hidden><div class="pbox">
   <a class="back" href="#">← Zurück zu den Nachrichten</a>
-  <h1>Datenschutz</h1>
-  <p class="warn">Platzhalter: Eine echte Datenschutzerklärung erstellen wir, sobald feststeht, welche Dienste die Seite nutzt (Werbung, Anmeldung, Statistik). Ein Datenschutz-Generator oder Anwalt hilft dabei.</p>
-  <h3>Was diese Seite im Moment speichert</h3>
-  <p>Nur das gewählte Land, und zwar ausschließlich in deinem eigenen Browser. Es werden keine Daten an uns gesendet.</p>
+  <h1>Datenschutzerklärung</h1>
+  <p>Stand: Dezember 2026</p>
+  <h3>1. Verantwortlicher</h3>
+  <p>Engin Kirmizigül<br>Ringstraße 31<br>37242 Bad Sooden-Allendorf<br>Deutschland<br>E-Mail: <a href="mailto:engin.kirmiziguel@gmail.com" style="color:#00f0ff">engin.kirmiziguel@gmail.com</a></p>
+  <h3>2. Kurz gesagt</h3>
+  <p>Weltblick braucht keine Anmeldung und setzt keine Cookies. Deine Einstellungen bleiben in deinem eigenen Browser. Externe Dienste wie YouTube, Übersetzung oder Teilen werden erst geladen, wenn du selbst darauf klickst.</p>
+  <h3>3. Hosting bei GitHub Pages</h3>
+  <p>Diese Seite liegt bei GitHub Pages, einem Dienst der GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA (ein Unternehmen von Microsoft). Beim Aufruf der Seite verarbeitet GitHub technisch notwendige Daten, vor allem deine IP-Adresse, Datum und Uhrzeit, die aufgerufene Datei sowie Browser- und Betriebssystemangaben. Das ist nötig, um die Seite auszuliefern und vor Angriffen zu schützen. Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren und zuverlässigen Betrieb (Art. 6 Abs. 1 lit. f DSGVO). Dabei können Daten in die USA übertragen werden. GitHub nimmt nach eigenen Angaben am EU-US Data Privacy Framework teil (Art. 45 DSGVO). Mehr dazu: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener" style="color:#00f0ff">Datenschutzerklärung von GitHub ↗</a>.</p>
+  <h3>4. Schriften</h3>
+  <p>Die Schriftarten (Inter und Archivo) liegen direkt auf diesem Server. Es wird keine Verbindung zu Google Fonts aufgebaut.</p>
+  <h3>5. Speicherung in deinem Browser (localStorage)</h3>
+  <p>Damit die Seite sich deine Wünsche merkt, speichert sie einige Einstellungen im Speicher deines Browsers: gewähltes Land, Ansicht der Meldungsliste, Sprache, Hintergrund, Karten-Ansicht, die Anordnung der Bereiche („Seite anpassen“) und für „Für dich“ eine Zählung, welche Themen du anklickst. Diese Daten verlassen deinen Browser nicht und werden nicht an uns gesendet. Du kannst sie jederzeit löschen, indem du in deinem Browser die Websitedaten für diese Seite entfernst. Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG, weil die Speicherung für die von dir gewünschte Funktion nötig ist.</p>
+  <h3>6. Besucherzählung mit GoatCounter</h3>
+  <p>Sobald die Besucherzählung eingeschaltet ist, zählen wir Seitenaufrufe mit GoatCounter (Martin Tournoij, Niederlande). GoatCounter setzt keine Cookies und speichert keine IP-Adressen dauerhaft. Gezählt werden nur der Aufruf, die verweisende Seite, Bildschirmgröße und Browsertyp in zusammengefasster Form. Im Header zeigen wir die Gesamtzahl der Besuche an. Rechtsgrundlage ist unser berechtigtes Interesse zu wissen, wie viele Menschen die Seite nutzen (Art. 6 Abs. 1 lit. f DSGVO). Mehr dazu: <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener" style="color:#00f0ff">Datenschutz bei GoatCounter ↗</a>.</p>
+  <h3>7. Nachrichten, Bilder und Wechselkurse</h3>
+  <p>Die Meldungen holt ein Programm auf den Servern von GitHub bei den Nachrichtenseiten ab, nicht dein Browser. Bei frei lizenzierten Quellen kann dein Browser das Vorschaubild direkt vom Server der Quelle laden. Dabei erhält dieser Server deine IP-Adresse. Fotos von Wikimedia Commons werden nur geladen, wenn du den Foto-Hintergrund einschaltest. Die Wechselkurse stammen von der Europäischen Zentralbank und werden ebenfalls über GitHub abgeholt.</p>
+  <h3>8. YouTube-Videos</h3>
+  <p>Videos sind zunächst nur als Platzhalter eingebunden. Erst wenn du auf ein Video klickst, wird es über den erweiterten Datenschutzmodus von YouTube (youtube-nocookie.com) geladen. Dann erhält YouTube (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland) unter anderem deine IP-Adresse. Rechtsgrundlage ist deine Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO).</p>
+  <h3>9. Links, Teilen, Übersetzen, Live-TV</h3>
+  <p>Links zu Originalartikeln, Live-TV-Sendern, Liveuamap, zum Teilen in sozialen Netzwerken oder zur Übersetzung öffnen fremde Seiten erst, wenn du darauf klickst. Ab dann gilt die Datenschutzerklärung des jeweiligen Anbieters.</p>
+  <h3>10. Vorlesen</h3>
+  <p>Der Mini-Podcast nutzt die Sprachausgabe deines Browsers. Je nach Browser und gewählter Stimme kann der Text dafür an den Anbieter des Browsers (z. B. Google, Apple oder Microsoft) gesendet werden.</p>
+  <h3>11. Kontakt per E-Mail und Formulare</h3>
+  <p>Wenn du uns eine E-Mail schreibst, verarbeiten wir deine Angaben nur, um deine Anfrage zu beantworten (Art. 6 Abs. 1 lit. b bzw. f DSGVO), und löschen sie, wenn sie nicht mehr gebraucht werden. Anmeldung, Newsletter und Kontaktformular auf dieser Seite sind noch nicht aktiv und senden keine Daten.</p>
+  <h3>12. Deine Rechte</h3>
+  <p>Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21). Eine Einwilligung kannst du jederzeit für die Zukunft widerrufen. Schreib uns dafür einfach eine E-Mail.</p>
+  <h3>13. Beschwerde</h3>
+  <p>Du kannst dich bei einer Datenschutz-Aufsichtsbehörde beschweren. Für uns zuständig ist: Der Hessische Beauftragte für Datenschutz und Informationsfreiheit, Postfach 3163, 65021 Wiesbaden, <a href="https://datenschutz.hessen.de" target="_blank" rel="noopener" style="color:#00f0ff">datenschutz.hessen.de ↗</a>.</p>
 </div></div>
 
 <div class="page" id="p-kontakt" hidden><div class="pbox">
@@ -1060,6 +1168,7 @@ let INT={};try{INT=JSON.parse(localStorage.getItem('wb-int')||'{}')}catch(e){}
 let SORT='neu';
 function track(n){if(!n)return;INT[n.cat]=(INT[n.cat]||0)+1;if(n.s)INT['s:'+n.s]=(INT['s:'+n.s]||0)+2;INT['l:'+n.land]=(INT['l:'+n.land]||0)+1;try{localStorage.setItem('wb-int',JSON.stringify(INT))}catch(e){}}
 const score=n=>(INT[n.cat]||0)*3+(INT['s:'+n.s]||0)*2+(INT['l:'+n.land]||0)-n.m/90;
+function clearSearch(){q='';const i=document.getElementById('q');if(i)i.value='';const s=document.getElementById('searchChip');if(s)s.hidden=true}
 const esc=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const ago=m=>m<60?`vor ${m} Min.`:m<2880?`vor ${Math.round(m/60)} Std.`:`vor ${Math.round(m/1440)} Tagen`;
 const catOf=id=>cats.find(c=>c.id===id);
@@ -1076,8 +1185,26 @@ function renderLands(){
  landsEl.innerHTML='<span class="lt">Land:</span>'+['all',...fixed,...top].map(chip).join('')+(rest.length?`<select class="land more" id="moreLand" aria-label="Weitere Länder"><option value="">+ ${rest.length} weitere Länder</option>${rest.map(c=>`<option value="${c}">${esc(landName(c))} (${cnt[c]})</option>`).join('')}</select>`:'');
 }
 landsEl.addEventListener('change',e=>{if(e.target.id!=='moreLand'||!e.target.value)return;land=e.target.value;try{localStorage.setItem('wb-land',land)}catch(err){}renderLands();render();renderRail();dispatchEvent(new Event('wb-news'))});
-landsEl.addEventListener('click',e=>{const b=e.target.closest('.land');if(!b)return;land=b.dataset.land;try{localStorage.setItem('wb-land',land)}catch(err){}renderLands();render();renderRail()});
+landsEl.addEventListener('click',e=>{const b=e.target.closest('.land');if(!b)return;clearSearch();land=b.dataset.land;try{localStorage.setItem('wb-land',land)}catch(err){}renderLands();render();renderRail()});
 renderLands();
+// ---------- Krisen-Ampel und Webcams ----------
+var CAMS={de:'deutschland',at:'austria',ch:'schweiz',it:'italia',es:'espana',fr:'france',uk:'united-kingdom',nl:'netherlands',gr:'ellada',pt:'portugal',hr:'hrvatska',cz:'czech-republic',hu:'hungary',pl:'poland',no:'norge',ie:'ireland',is:'iceland',mt:'malta',cy:'cyprus',ro:'romania',bg:'bulgaria',al:'albania',si:'slovenija',us:'united-states',ca:'canada',mx:'mexico',br:'brasil',ar:'argentina',cl:'chile',pe:'peru',za:'south-africa',ma:'morocco',ke:'kenya',sn:'senegal',il:'israel',jo:'jordan',tr:'turkey',cn:'china',th:'thailand',vn:'vietnam',ph:'philippines',lk:'sri-lanka',mv:'maldives',au:'australia'};
+function renderAmpel(){
+ const el=document.getElementById('ampList'),cg=document.getElementById('camGrid');if(!el||!cg)return;
+ const all={},krg={};news.forEach(n=>{if(!n.land||n.land==='all')return;all[n.land]=(all[n.land]||0)+1;if(n.cat==='krg')krg[n.land]=(krg[n.land]||0)+1});
+ const lv=c=>{const k=krg[c]||0;return k>=8||(k>=3&&k/all[c]>=.25)?'rot':k>=1?'gelb':'gruen'};
+ const rk={rot:0,gelb:1,gruen:2};const hot=Object.keys(krg).sort((a,b)=>rk[lv(a)]-rk[lv(b)]||krg[b]-krg[a]||all[b]-all[a]);
+ const calm=Object.keys(all).filter(c=>!krg[c]).sort((a,b)=>all[b]-all[a]);
+ const rows=hot.concat(calm).slice(0,12);
+ const txt={rot:'viele Krisenmeldungen',gelb:'einzelne Krisenmeldungen',gruen:'keine Krisenmeldungen'};
+ el.innerHTML=rows.length?rows.map(c=>`<button class="arow a-${lv(c)}${land===c?' sel':''}" data-land="${c}"><i></i><span>${esc(landName(c))}</span><em>${txt[lv(c)]}</em><b>${krg[c]||0} / ${all[c]}</b></button>`).join(''):'<p class="fxsrc">Noch keine Meldungen geladen.</p>';
+ const codes=Object.keys(CAMS).sort((a,b)=>(b===land)-(a===land)||(all[b]||0)-(all[a]||0));
+ cg.innerHTML=codes.map(c=>`<a class="cam${c===land?' sel':''}" href="https://www.skylinewebcams.com/de/webcam/${CAMS[c]}.html" target="_blank" rel="noopener"><span class="camdot"></span>${esc(landName(c))}</a>`).join('');
+}
+document.getElementById('ampList').addEventListener('click',e=>{const b=e.target.closest('.arow');if(!b)return;clearSearch();land=b.dataset.land;try{localStorage.setItem('wb-land',land)}catch(err){}renderLands();render();renderRail();dispatchEvent(new Event('wb-news'));document.getElementById('listTitle').scrollIntoView({behavior:'smooth'})});
+addEventListener('wb-news',renderAmpel);
+landsEl.addEventListener('click',()=>setTimeout(renderAmpel,0));landsEl.addEventListener('change',()=>setTimeout(renderAmpel,0));
+renderAmpel();
 function renderWall(){
  wall.innerHTML=`<button class="tile" style="--c:light-dark(#14161a,#2a2d33);padding-left:14px" data-cat="" aria-pressed="${sel===null}"><span class="name">${T('alle')}</span><span class="n">${news.filter(inLand).length}</span></button>`+cats.map(c=>{
   const items=news.filter(n=>n.cat===c.id&&inLand(n)).sort((a,b)=>a.m-b.m);
@@ -1102,6 +1229,7 @@ function renderList(){
  title.textContent=(sub?subName(sub):c?T(c.name):T('allemeld'))+ln;
  title.style.color=sub==='kry'?'var(--kry)':c?c.c:'';
  reset.hidden=!sel&&!q;
+ {const sc=document.getElementById('searchChip');if(sc){sc.hidden=!q;sc.textContent='Suche: „'+q+'“  ×'}}
  VIEWITEMS=items;drawList();
 }
 const rail=document.getElementById('rail'),pips=document.getElementById('pips');
@@ -1226,7 +1354,7 @@ function drawMap(){
  mapbox.classList.toggle('has-sel',land!=='all');
  mlist.innerHTML=hot.slice(0,10).map(c=>`<button class="mrow${land===c?' sel':''}" style="--c:${col[c]}" data-land="${c}"><i></i><span>${esc(landName(c))}</span><b>${cnt[c]}</b></button>`).join('')+(hot.length>10?`<span class="mmore">+${hot.length-10} weitere auf der Karte</span>`:'');
 }
-function pick(id){if(typeof gFocus==='function')gFocus(id);land=land===id?'all':id;try{localStorage.setItem('wb-land',land)}catch(e){}renderLands();render();renderRail();drawMap();document.getElementById('listTitle').scrollIntoView({behavior:'smooth'})}
+function pick(id){clearSearch();if(typeof gFocus==='function')gFocus(id);land=land===id?'all':id;try{localStorage.setItem('wb-land',land)}catch(e){}renderLands();render();renderRail();drawMap();document.getElementById('listTitle').scrollIntoView({behavior:'smooth'})}
 mapbox.addEventListener('click',e=>{const t=e.target.closest('[data-land]');if(t){pick(t.dataset.land);return}if(e.target.closest('.pl'))toast('Für dieses Land gibt es noch keine Meldungen.')});
 mlist.addEventListener('click',e=>{const t=e.target.closest('[data-land]');if(t)pick(t.dataset.land)});
 landsEl.addEventListener('click',()=>setTimeout(drawMap));
@@ -1334,8 +1462,10 @@ const run=document.getElementById('run');
 const fmt=x=>x.toLocaleString('de-DE',{minimumFractionDigits:x<10?4:2,maximumFractionDigits:x<10?4:2});
 function drawTick(){const one=mk.map(m=>{const p=(m.v-m.o)/m.o*100,up=p>=0;return `<span><b>${m.n}</b>${fmt(m.v)}${m.u==='$'?' $':''}<em class="${up?'up':'dn'}">${up?'▲':'▼'} ${Math.abs(p).toFixed(2).replace('.',',')} %</em></span>`}).join('');run.innerHTML=one+one}
 mk.forEach(m=>{m.o=m.v*(1+(Math.random()-.5)*.02)});
+function fxTick(d){const m=mk.find(x=>x.n==='EUR/USD');if(!m||!d||!d.kurse||!d.kurse.USD)return;const u=d.kurse.USD;m.v=u[0];m.o=u[1]||u[0];m.fix=1;drawTick()}
+window.__fxTick=fxTick;
 drawTick();
-setInterval(()=>{mk.forEach(m=>{m.v*=1+(Math.random()-.5)*.002});drawTick()},3000);
+setInterval(()=>{mk.forEach(m=>{if(!m.fix)m.v*=1+(Math.random()-.5)*.002});drawTick()},3000);
 const clock=document.getElementById('clock');
 const tickClock=()=>{clock.textContent=new Date().toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})};tickClock();setInterval(tickClock,10000);
 const modal=document.getElementById('modal'),lmsg=document.getElementById('lmsg');
@@ -1354,6 +1484,7 @@ wall.addEventListener('click',e=>{
 wall.addEventListener('keydown',e=>{const s=e.target.closest('.sub');if(s&&(e.key==='Enter'||e.key===' ')){e.preventDefault();s.click()}});
 
 document.getElementById('q').addEventListener('input',e=>{q=e.target.value.trim();renderList();reset.hidden=!sel&&!q});
+document.getElementById('searchChip').addEventListener('click',()=>{clearSearch();renderList();reset.hidden=!sel});
 reset.addEventListener('click',()=>{sel=null;sub=null;q='';document.getElementById('q').value='';render()});
 render();
 
@@ -1364,15 +1495,31 @@ function colOf(n){return n.sub?'var(--kry)':catOf(n.cat).c}
 function hhmm(n){const d=new Date(Date.parse(n.d));return isNaN(d)?'':d.toLocaleTimeString(LANG,{hour:'2-digit',minute:'2-digit'})}
 function badges(n){return `${/Exil/.test(n.art||'')?`<span class="ug">${T('ohnegewaehr')}</span>`:''}${/^Staatsmedium/.test(n.art||'')?`<span class="sm2">${T('staat')}</span>`:''}`}
 function cardHTML(n){const k=String(news.indexOf(n)),on=saved.has(k);
- return `<article class="item${on?' saved':''}" style="--c:${colOf(n)};--neon:${NEON[n.sub||n.cat]}" data-k="${k}"><div><div class="meta"><b class="nlab">${labelOf(n)}</b><span>${esc(landName(n.land))}</span>${badges(n)}<span>${ago(n.m)}</span>${on?'<span class="star">★</span>':''}</div><h3>${clubBadges(n)}<a href="${esc(n.url)}" target="_blank" rel="noopener" data-track="${k}">${esc(n.t)}</a></h3>${n.p?`<p>${esc(n.p)}</p>`:''}<div class="isrc">${T('quelle')}: ${esc(n.src)}${n.art?' · '+esc(n.art):''}</div></div><span class="thumb">${pic(n,+k+1)}${n.img?`<img src="${esc(n.img)}" alt="" loading="lazy" onerror="this.remove()">`:''}</span><button class="idots" data-k="${k}" aria-label="Weitere Aktionen">⋯</button></article>`}
+ return `<article class="item${on?' saved':''}" style="--c:${colOf(n)};--neon:${NEON[n.sub||n.cat]}" data-k="${k}"><div><div class="meta"><b class="nlab">${labelOf(n)}</b><span>${esc(landName(n.land))}</span>${badges(n)}<span>${ago(n.m)}</span>${on?'<span class="star">★</span>':''}</div><h3>${clubBadges(n)}<a href="${esc(n.url)}" target="_blank" rel="noopener" data-track="${k}">${esc(n.t)}</a></h3>${n.p?`<p>${esc(n.p)}</p>`:''}<div class="isrc">${T('quelle')}: ${esc(n.src)}${n.art?' · '+esc(n.art):''}${dupBtn(n)}</div>${dupList(n)}</div><span class="thumb">${pic(n,+k+1)}${n.img?`<img src="${esc(n.img)}" alt="" loading="lazy" onerror="this.remove()">`:''}</span><button class="idots" data-k="${k}" aria-label="Weitere Aktionen">⋯</button></article>`}
 function rowHTML(n){const k=String(news.indexOf(n)),on=saved.has(k);
- return `<li class="crow" style="--neon:${NEON[n.sub||n.cat]}" data-k="${k}"><time>${hhmm(n)}</time><b class="nlab">${labelOf(n)}</b><a href="${esc(n.url)}" target="_blank" rel="noopener" data-track="${k}">${on?'★ ':''}${clubBadges(n)}${esc(n.t)}</a>${badges(n)}<span class="csrc">${esc(n.src)}</span><button class="idots" data-k="${k}" aria-label="Weitere Aktionen">⋯</button></li>`}
+ return `<li class="crow" style="--neon:${NEON[n.sub||n.cat]}" data-k="${k}"><time>${hhmm(n)}</time><b class="nlab">${labelOf(n)}</b><a href="${esc(n.url)}" target="_blank" rel="noopener" data-track="${k}">${on?'★ ':''}${clubBadges(n)}${esc(n.t)}</a>${badges(n)}<span class="csrc">${esc(n.src)}${dupBtn(n)}</span><button class="idots" data-k="${k}" aria-label="Weitere Aktionen">⋯</button>${dupList(n)}</li>`}
+function bundleTok(t){if(!bundleTok.S)bundleTok.S=new Set('der die das und oder aber nicht mit für von vom zum zur nach bei aus ein eine einer eines einem den dem des ist sind wird werden wurde hat haben über unter gegen auch noch nur mehr neue neuer neues neuen wie was wer als auf dass sich sie heute jetzt immer sein seine ihre seit vor schon keine einen wieder sagt the and for with from that this into over after about what will has have are was its new says said how why who more than amid could would their there when where which while were been year years week news live video update latest para como pelo pela sobre mais após contra entre também ainda porque quando onde depois antes desde até sem novo nova que con por los las una del este esta pero tras hasta cuando donde años dans pour avec sans sous plus mais comme après avant selon chez être leur dont alla della delle degli nella sono anche dopo prima oltre tutti dalla dove jest się nie dla oraz przez może także bardzo bir için ile olarak daha çok sonra kişi alındı gözaltına milyon'.split(' '));
+ return new Set((t.toLowerCase().match(/[\p{L}\p{N}]{4,}/gu)||[]).filter(w=>!bundleTok.S.has(w)&&!/^\d+$/.test(w)).map(w=>w.slice(0,7)))}
+// Meldungen zum selben Ereignis bündeln: gleiche Stichwörter, verschiedene Quellen, höchstens 36 Stunden auseinander
+function bundleItems(items){
+ const out=[];
+ items.forEach(n=>{n._dup=[];if(!n._tok)n._tok=bundleTok(n.t)});
+ items.forEach(n=>{
+  if(n._tok.size<3){out.push(n);return}
+  let best=null,bs=0;
+  for(const L of out){if(L._tok.size<3||L.src===n.src||L._dup.some(x=>x.src===n.src))continue;if(Math.abs(L.m-n.m)>36*60)continue;
+   let c=0;n._tok.forEach(w=>{if(L._tok.has(w))c++});const j=c/(n._tok.size+L._tok.size-c);
+   if((c>=3&&j>=.25||c>=2&&j>=.4)&&j>bs){bs=j;best=L}}
+  if(best)best._dup.push(n);else out.push(n)});
+ return out}
+function dupBtn(n){return n._dup&&n._dup.length?`<button class="bund" data-bk="${news.indexOf(n)}" aria-expanded="false">+${n._dup.length} ${n._dup.length===1?'Quelle':'Quellen'}</button>`:''}
+function dupList(n){return n._dup&&n._dup.length?`<div class="bexp" hidden>${n._dup.map(d=>`<a href="${esc(d.url)}" target="_blank" rel="noopener" data-track="${news.indexOf(d)}"><b>${esc(d.src)}</b><span>${esc(d.t)}</span><em>${ago(d.m)}</em></a>`).join('')}</div>`:''}
 function moreBtn(shown,total){return total>shown?`<div class="morew"><button class="moreb" id="moreB">Mehr laden <em>(${total-shown} weitere)</em></button></div>`:''}
 function drawList(){
- const items=VIEWITEMS||[];if(!VIEW)VIEW='themen';if(!LIMIT)LIMIT=12;
+ const items=bundleItems(VIEWITEMS||[]);if(!VIEW)VIEW='themen';if(!LIMIT)LIMIT=12;
  document.querySelectorAll('.viewb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===VIEW));
  list.className='news v-'+VIEW;
- if(!items.length){list.innerHTML='<div class="empty">Keine Meldungen gefunden. Versuch einen anderen Suchbegriff.</div>';return}
+ if(!items.length){const where=land!=='all'?' in '+esc(landName(land)):'';list.innerHTML=`<div class="empty">${q?`Keine Meldungen zu „${esc(q)}“${where}.`:`Zurzeit keine Meldungen${where}${sel?' in diesem Thema':''}.`} <button class="moreb" id="emptyReset">Alle Meldungen zeigen</button></div>`;return}
  const filtered=!!(sel||sub||q);
  if(VIEW==='themen'&&!filtered){
   const groups=cats.map(c=>({c,its:items.filter(n=>n.cat===c.id&&!n.sub)})).concat([{c:{id:'kry',name:'Krypto',c:'var(--kry)'},its:items.filter(n=>n.sub==='kry')}]).filter(g=>g.its.length);
@@ -1388,6 +1535,8 @@ function drawList(){
  list.innerHTML=`<div class="zgrid">${shown.map(cardHTML).join('')}</div>`+moreBtn(shown.length,items.length);
 }
 list.addEventListener('click',e=>{
+ const bb=e.target.closest('.bund');if(bb){const box=bb.closest('.crow,.item').querySelector('.bexp');if(box){box.hidden=!box.hidden;bb.setAttribute('aria-expanded',!box.hidden)}return}
+ if(e.target.closest('#emptyReset')){clearSearch();sel=null;sub=null;land='all';try{localStorage.setItem('wb-land','all')}catch(err){}renderLands();render();renderRail();dispatchEvent(new Event('wb-news'));return}
  const m=e.target.closest('#moreB');if(m){LIMIT+=12;drawList();return}
  const t=e.target.closest('[data-more]');if(t){const id=t.dataset.more;if(id==='kry'){sel='fin';sub='kry'}else{sel=id;sub=null}LIMIT=12;render();document.getElementById('listTitle').scrollIntoView({behavior:'smooth'})}
 });
@@ -1463,11 +1612,11 @@ addEventListener('scroll',()=>{smenu.hidden=true},{passive:true});
 document.querySelectorAll('.sortb').forEach(b=>b.addEventListener('click',()=>{SORT=b.dataset.sort;document.querySelectorAll('.sortb').forEach(x=>x.setAttribute('aria-pressed',x===b));renderList()}));
 
 // ---------- Meistberichtet: Themen, über die die meisten Quellen schreiben ----------
-const STOP=new Set('der die das und oder aber nicht mit für von vom zum zur nach bei aus ein eine einer eines einem den dem des ist sind wird werden wurde hat haben über unter gegen auch noch nur mehr neue neuer neues neuen wie was wer wo als auf an in im am zu so dass sich sie er es wir ihr man heute jetzt immer sein seine ihre bis seit vor nach the and for with from that this into over after about what will has have are was its new says how why who more than amid'.split(' '));
+const STOP=new Set('der die das und oder aber nicht mit für von vom zum zur nach bei aus ein eine einer eines einem den dem des ist sind wird werden wurde hat haben über unter gegen auch noch nur mehr neue neuer neues neuen wie was wer wo als auf an in im am zu so dass sich sie er es wir ihr man heute jetzt immer sein seine ihre bis seit vor nach the and for with from that this into over after about what will has have are was its new says how why who more than amid para como pelo pela sobre mais após contra entre também ainda porque quando onde depois antes desde até sem novo nova novos para que con por los las una del este esta pero como sobre tras desde hasta entre cuando donde años dans pour avec sans sous plus mais comme après avant entre selon chez être leur dont alla della delle degli nella sono anche come dopo prima oltre tutti dalla dove nach dass sich nicht oder wird werden wurde nach heute gegen schon noch mehr ihre ihren seine seinen keine einen einem einer eines wieder sagt says said will would could after before over into from about their there this that with what when where which while were been have has more year years week news live video update latest jest się nie dla oraz przez który która które może także bardzo'.split(' '));
 const hotrow=document.getElementById('hotrow');
 function renderHot(){
- const cnt={},disp={};news.filter(inLand).forEach(n=>{const seen=new Set();(n.t.match(/[A-Za-zÄÖÜäöüßÇĞİÖŞÜçğıöşü][\wÄÖÜäöüßÇĞİÖŞÜçğıöşü-]{3,}/g)||[]).forEach(w=>{const k=w.toLowerCase();if(STOP.has(k)||seen.has(k)||/^\d/.test(k))return;seen.add(k);cnt[k]=(cnt[k]||0)+1;if(!disp[k]||/^[A-ZÄÖÜ]/.test(w))disp[k]=w})});
- const top=Object.keys(cnt).filter(k=>cnt[k]>=2).sort((a,b)=>cnt[b]-cnt[a]).slice(0,8);
+ const cnt={},disp={},srcs={};news.filter(inLand).forEach(n=>{const seen=new Set();(n.t.match(/[A-Za-zÄÖÜäöüßÇĞİÖŞÜçğıöşü][\wÄÖÜäöüßÇĞİÖŞÜçğıöşü-]{3,}/g)||[]).forEach(w=>{const k=w.toLowerCase();if(STOP.has(k)||seen.has(k)||/^\d/.test(k))return;seen.add(k);cnt[k]=(cnt[k]||0)+1;(srcs[k]=srcs[k]||new Set()).add(n.src);if(!disp[k]||/^[A-ZÄÖÜ]/.test(w))disp[k]=w})});
+ const top=Object.keys(cnt).filter(k=>cnt[k]>=2&&srcs[k].size>=2).sort((a,b)=>cnt[b]-cnt[a]).slice(0,8);
  hotrow.innerHTML=top.length?`<span class="lt">${T('meist')}</span>`+top.map(k=>`<button class="hot" data-q="${esc(disp[k])}">${esc(disp[k])}<em>${cnt[k]}</em></button>`).join(''):'';
 }
 hotrow.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const qi=document.getElementById('q');qi.value=b.dataset.q;q=b.dataset.q;renderList();reset.hidden=false;document.getElementById('listTitle').scrollIntoView({behavior:'smooth'})});
@@ -1588,7 +1737,7 @@ let VIDEOS=[];
 const vids=document.getElementById('vids'),vrail=document.getElementById('vrail');
 function renderVideos(){
  vids.hidden=!VIDEOS.length;if(!VIDEOS.length)return;
- vrail.innerHTML=VIDEOS.slice(0,12).map((v,i)=>`<div class="vcard" data-v="${i}"><div class="vthumb"><img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="vplay">▶</span></div><b>${esc(v.t)}</b><span>${esc(v.src)} · YouTube</span></div>`).join('');
+ vrail.innerHTML=VIDEOS.slice(0,12).map((v,i)=>`<div class="vcard" data-v="${i}"><div class="vthumb"><span class="vph">Lädt erst beim Klick</span><span class="vplay">▶</span></div><b>${esc(v.t)}</b><span>${esc(v.src)} · YouTube</span></div>`).join('');
 }
 vrail.addEventListener('click',e=>{const c=e.target.closest('.vcard');if(!c||c.classList.contains('on'))return;const v=VIDEOS[+c.dataset.v];c.classList.add('on');c.querySelector('.vthumb').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?autoplay=1" title="${esc(v.t)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`});
 
@@ -1664,13 +1813,53 @@ async function loadNews(){
   const d=await r.json();if(!d||!Array.isArray(d.items)||!d.items.length)return;
   const now=Date.now();
   news.length=0;d.items.forEach(x=>{if(x&&x.t&&x.url&&x.cat){x.m=Math.max(1,Math.round((now-Date.parse(x.d))/60000));if(!x.land)x.land='all';news.push(x)}});
-  if(Array.isArray(d.videos))VIDEOS=d.videos;if(Array.isArray(d.bilder)){BILDER=d.bilder.filter(b=>b&&b.url);applyBg()}
+  if(d.kurse&&d.kurse.daten&&window.__fxSet)window.__fxSet(d.kurse);if(Array.isArray(d.videos))VIDEOS=d.videos;if(Array.isArray(d.bilder)){BILDER=d.bilder.filter(b=>b&&b.url);applyBg()}
   renderLands();render();renderRail();dispatchEvent(new Event('wb-news'));
   const t=new Date(d.updated);
   noteEl.textContent='Die Meldungen kommen automatisch von '+(d.quellen||[]).join(', ')+' (zuletzt aktualisiert '+t.toLocaleString('de-DE',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+' Uhr), jeweils mit Link zum Originalartikel. Börsenkurse, Wetter, Eilmeldung und Quellenvergleich sind noch Beispiele.';
  }catch(e){}
 }
 loadNews();setInterval(loadNews,10*60*1000);
+}
+}
+</script>
+<script>
+// ---------- Wechselkurse (EZB) ----------
+{
+const FXN={EUR:'Euro',USD:'US-Dollar',GBP:'Britisches Pfund',CHF:'Schweizer Franken',JPY:'Japanischer Yen',TRY:'Türkische Lira',PLN:'Polnischer Złoty',CZK:'Tschechische Krone',SEK:'Schwedische Krone',NOK:'Norwegische Krone',DKK:'Dänische Krone',CNY:'Chinesischer Yuan',INR:'Indische Rupie',CAD:'Kanadischer Dollar',AUD:'Australischer Dollar',BRL:'Brasilianischer Real',MXN:'Mexikanischer Peso',ZAR:'Südafrikanischer Rand',HUF:'Ungarischer Forint',KRW:'Südkoreanischer Won'};
+let FX={"quelle":"Europäische Zentralbank (Euro-Referenzkurse)","daten":["2026-12-08","2026-12-07","2026-12-04","2026-12-03","2026-12-02","2026-12-01","2026-11-30","2026-11-27","2026-11-26","2026-11-25","2026-11-24","2026-11-23","2026-11-20","2026-11-19","2026-11-18","2026-11-17","2026-11-16","2026-11-13","2026-11-12","2026-11-11","2026-11-10","2026-11-09"],"kurse":{"USD":[1.0846,1.0865,1.0801,1.0827,1.0856,1.0907,1.0894,1.0957,1.0975,1.0935,1.0963,1.0939,1.099,1.0992,1.0968,1.0989,1.1014,1.1052,1.1081,1.1127,1.1214,1.1193],"GBP":[0.8349,0.8367,0.83413,0.834,0.83385,0.83543,0.8349,0.83504,0.83755,0.8373,0.837,0.83673,0.83735,0.83581,0.8329,0.83305,0.8345,0.83559,0.83595,0.83618,0.83545,0.8343],"CHF":[0.9278,0.9259,0.9223,0.9187,0.9223,0.9193,0.9153,0.9157,0.9153,0.9085,0.9183,0.9186,0.9223,0.9262,0.9243,0.9233,0.9244,0.9266,0.9232,0.9234,0.9203,0.9164],"JPY":[174.25,174.31,173.95,173.61,175.17,174.37,173.91,174.81,174.79,174.22,174.39,174.01,174.35,175.84,174.85,175.05,175.78,176.83,176.96,177.18,177.38,176.79],"TRY":[55.3539,55.4345,55.082,55.0911,55.2163,55.4438,55.3554,55.6474,55.6177,55.4163,55.5029,55.3405,55.5788,55.4737,55.3197,55.3987,55.502,55.6667,55.6906,55.8897,56.3207,56.1199],"PLN":[4.4483,4.43,4.449,4.4325,4.4228,4.4425,4.474,4.4678,4.4838,4.48,4.4599,4.4588,4.4583,4.417,4.4118,4.4038,4.403,4.4113,4.4088,4.4038,4.387,4.3843],"CZK":[24.485,24.387,24.398,24.331,24.337,24.357,24.409,24.435,24.453,24.435,24.428,24.455,24.469,24.427,24.386,24.387,24.428,24.424,24.379,24.378,24.337,24.365],"SEK":[11.2315,11.214,11.236,11.2225,11.228,11.196,11.232,11.208,11.2025,11.2385,11.221,11.2375,11.2125,11.147,11.143,11.11,11.095,11.1075,11.0628,11.051,10.991,10.996],"NOK":[10.6955,10.744,10.7485,10.677,10.684,10.6863,10.7135,10.685,10.718,10.7778,10.735,10.7285,10.718,10.6475,10.6045,10.5755,10.574,10.5695,10.563,10.6145,10.6155,10.5325],"DKK":[7.4739,7.4734,7.4731,7.4733,7.4734,7.4737,7.4736,7.4737,7.4737,7.4743,7.4744,7.4746,7.4746,7.4742,7.4744,7.4749,7.4752,7.4756,7.4754,7.4755,7.4754,7.4753],"CNY":[7.2381,7.2423,7.2049,7.2094,7.2306,7.2691,7.2472,7.2912,7.3096,7.2999,7.3063,7.2905,7.3388,7.328,7.3126,7.3254,7.3425,7.3738,7.3891,7.4225,7.4801,7.4689],"INR":[100.369,100.751,100.427,100.6625,100.949,100.8933,100.5595,101.904,101.464,100.859,101.867,101.6395,101.85,102.55,102.4905,102.72,103.452,104.1575,104.2118,104.254,105.3315,105.1435],"CAD":[1.5469,1.5447,1.5412,1.5439,1.5477,1.555,1.5554,1.5608,1.5617,1.5591,1.5707,1.5711,1.5723,1.5719,1.569,1.5704,1.5734,1.5758,1.5789,1.5839,1.5852,1.5785],"AUD":[1.6488,1.6482,1.6444,1.6363,1.6386,1.6403,1.6479,1.6431,1.654,1.6644,1.6507,1.6532,1.6487,1.6378,1.6294,1.6316,1.6301,1.6288,1.6246,1.6222,1.6244,1.6236],"BRL":[6.2513,6.1798,6.1604,6.0878,6.0715,6.0606,6.0563,6.0246,6.3272,6.4531,6.4349,6.5611,6.5259,6.4765,6.3818,6.3539,6.2838,6.2595,6.2241,6.1827,6.2257,6.1748],"MXN":[21.5791,21.5174,21.3902,21.2791,21.2887,21.358,21.4597,21.3794,21.5893,21.5422,21.1238,21.0528,20.9547,20.7946,20.3738,20.2895,20.4429,20.5491,20.7113,20.7623,20.8063,20.8343],"ZAR":[18.8969,18.9007,18.889,18.7806,18.9029,18.9137,19.0111,18.9949,19.2646,19.3514,19.2333,19.1513,19.1987,18.9948,18.8897,18.6073,18.661,18.7481,18.5219,18.4307,18.3861,18.4105],"HUF":[368.8,369.35,369.65,369.48,368.83,368.55,369.65,369.73,372.23,373.44,369.7,372.28,373.55,369.43,368.4,364.93,364.35,365.6,364.98,365.08,362.98,362.99],"KRW":[1430.54,1425.84,1425.57,1430.79,1441.01,1447.85,1449.87,1462.65,1475.75,1471.19,1473.99,1475.51,1472.04,1460.23,1461.3,1468.36,1470.23,1477.8,1478.32,1487.57,1501.56,1507.46]}};
+const $=id=>document.getElementById(id);
+const nf=(x,d)=>x.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
+const dec=x=>x>=100?2:x>=10?3:4;
+const rate=c=>c==='EUR'?1:(FX.kurse[c]||[])[0];
+function spark(a){const v=a.slice(0,22).reverse();if(v.length<2)return'';const mn=Math.min(...v),mx=Math.max(...v),w=80,hh=22,r=mx-mn||1;const pts=v.map((y,i)=>(i/(v.length-1)*w).toFixed(1)+','+(hh-2-(y-mn)/r*(hh-4)).toFixed(1)).join(' ');const up=v[v.length-1]>=v[0];return `<svg width="${w}" height="${hh}" viewBox="0 0 ${w} ${hh}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${up?'#39ff14':'#ff2e88'}" stroke-width="1.6" stroke-linejoin="round"/></svg>`}
+function fill(){
+ const cs=['EUR',...Object.keys(FX.kurse)];
+ [$('fxFrom'),$('fxTo')].forEach((s,i)=>{const v=s.value||(i?'USD':'EUR');s.innerHTML=cs.map(c=>`<option value="${c}">${c} · ${FXN[c]||c}</option>`).join('');s.value=cs.includes(v)?v:(i?'USD':'EUR')});
+ $('fxBody').innerHTML=Object.keys(FX.kurse).map(c=>{const a=FX.kurse[c],p=a[1]?(a[0]-a[1])/a[1]*100:0,up=p>=0;return `<tr data-c="${c}"><td><b>${c}</b></td><td>${FXN[c]||''}</td><td>${nf(a[0],dec(a[0]))}</td><td class="${up?'up':'dn'}">${up?'▲':'▼'} ${nf(Math.abs(p),2)} %</td><td>${spark(a)}</td></tr>`}).join('');
+ const d=new Date(FX.daten[0]+'T12:00:00');
+ $('fxStand').textContent='EZB-Referenzkurse vom '+d.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ calc();if(window.__fxTick)window.__fxTick(FX);
+}
+function calc(){const a=parseFloat($('fxAmt').value)||0,f=$('fxFrom').value,t=$('fxTo').value,rf=rate(f),rt=rate(t);if(!rf||!rt){$('fxRes').textContent='–';return}const r=rt/rf,v=a*r;$('fxRes').textContent=nf(a,2)+' '+f+' = '+nf(v,v>=1000?2:dec(v||1))+' '+t;$('fxRate').textContent='1 '+f+' = '+nf(r,dec(r))+' '+t}
+['fxAmt','fxFrom','fxTo'].forEach(id=>$(id).addEventListener('input',calc));
+$('fxSwap').addEventListener('click',()=>{const f=$('fxFrom').value;$('fxFrom').value=$('fxTo').value;$('fxTo').value=f;calc()});
+$('fxBody').addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr)return;$('fxFrom').value='EUR';$('fxTo').value=tr.dataset.c;calc();$('fxRes').scrollIntoView({behavior:'smooth',block:'center'})});
+window.__fxSet=k=>{if(k&&k.kurse&&k.daten&&k.daten.length){FX=k;fill()}};
+fill();
+}
+// ---------- Besucherzähler (GoatCounter, ohne Cookies) ----------
+// So schaltest du ihn ein: kostenloses Konto auf goatcounter.com anlegen,
+// dort bei "Settings" den Haken "Allow adding visitor counts on your website" setzen
+// und hier deinen Code eintragen, z. B. const GOAT='weltblick';
+{
+const GOAT='chenan';
+if(GOAT&&/github\.io$|weltblick/i.test(location.hostname)){
+ const base='https://'+GOAT+'.goatcounter.com';
+ try{if(!sessionStorage.getItem('wb-counted')){new Image().src=base+'/count?p='+encodeURIComponent('/')+'&t='+encodeURIComponent('Weltblick')+'&r='+encodeURIComponent(document.referrer.split('?')[0])+'&rnd='+Math.random().toString(36).slice(2);sessionStorage.setItem('wb-counted','1')}}catch(e){}
+ const get=async q=>{try{const r=await fetch(base+'/counter/TOTAL.json'+q);if(r.ok)return(await r.json()).count}catch(e){}return null};
+ const show=async()=>{const t=await get(''),w=await get('?start=week');if(t==null)return;document.getElementById('vTot').textContent=String(t).replace(/,/g,'.');document.getElementById('vWk').textContent=w!=null?'· '+String(w).replace(/,/g,'.')+' diese Woche':'';document.getElementById('visit').hidden=false};
+ show();setInterval(show,15*60*1000);
 }
 }
 </script>
