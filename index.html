@@ -15,7 +15,7 @@
    TYPE Archivo 900 + Inter
    LAYOUT Kopfzeile, Kachel-Wand über volle Breite, darunter Meldungsliste; Handy: Kacheln 2 Spalten, Liste darunter */
 :root{color-scheme:dark;--bg:#07081a;--ink:#dde2f0;--mute:#98a0bf;--line:#22264a;--card:#11142e;
---pol:#e8344e;--spo:#18a058;--fin:#f2a20c;--kry:#8b3dff;--nat:#0aa3a3;--tec:#2563eb;--krg:#9b1c31}
+--pol:#e8344e;--spo:#18a058;--fin:#f2a20c;--kry:#8b3dff;--nat:#0aa3a3;--tec:#2563eb;--krg:#9b1c31;--gms:#c026d3;--mus:#ea580c}
 :root[data-theme]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
@@ -733,6 +733,11 @@ select.land{appearance:none;-webkit-appearance:none;padding:3px 10px;font:600 12
 .tblock .crow .csrc{display:inline!important;font-size:0}.tblock .crow .csrc .bund{font-size:11px}
 @media(max-width:700px){.bexp a{grid-template-columns:1fr}.bexp em{display:none}}
 
+/* Neon-Uhr */
+.info .clock{font-size:30px;color:#00f0ff;text-shadow:0 0 6px rgba(0,240,255,.9),0 0 16px rgba(0,240,255,.6),0 0 30px rgba(0,240,255,.35);letter-spacing:.02em}
+.info .date{color:#7fe9ff}
+@media(max-width:700px){.info .clock{font-size:22px}}
+@media(max-width:420px){.info .clock{font-size:19px}}
 /* Krisen-Ampel & Webcams */
 .ampw{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
 .ampc{border:1px solid var(--line);border-radius:16px;padding:12px 14px;background:#0d1030}
@@ -750,6 +755,205 @@ select.land{appearance:none;-webkit-appearance:none;padding:3px 10px;font:600 12
 .camdot{width:7px;height:7px;border-radius:50%;background:#ff2e4d;box-shadow:0 0 6px #ff2e4d;animation:vp 2s infinite}
 @media(max-width:900px){.ampw{grid-template-columns:1fr}}
 @media(max-width:480px){.amplist{grid-template-columns:1fr}}
+
+/* Unterkategorien als Blasen */
+.subrow{border:0;background:none;padding:10px 6px 2px;gap:6px 10px;align-items:flex-start}
+.sc.bub{display:flex;flex-direction:column;align-items:center;gap:5px;padding:0;border:0;border-radius:0;width:max(var(--s),78px);white-space:normal;text-align:center}
+.bub .bc{position:relative;width:var(--s);height:var(--s);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 55%,#fff 0%),color-mix(in srgb,var(--c) 22%,#07081a) 70%);border:2px solid color-mix(in srgb,var(--c) 75%,#fff 0%);box-shadow:0 0 12px color-mix(in srgb,var(--c) 55%,transparent),inset 0 0 14px rgba(255,255,255,.08);transition:transform .15s,box-shadow .15s}
+.bub .bi{font-size:calc(var(--s)*.42);line-height:1}
+.bub .bc em{position:absolute;top:-4px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#07081a;border:1.5px solid var(--c);color:#fff;font:700 11px/17px Inter,sans-serif;opacity:1;margin:0;box-sizing:border-box}
+.bub .bn{font-size:12px;font-weight:700;line-height:1.15;color:var(--ink)}
+.bub:hover .bc{transform:scale(1.08)}
+.sc.bub[aria-pressed=true]{background:none;color:inherit}
+.bub[aria-pressed=true] .bc{background:var(--c);box-shadow:0 0 0 3px #07081a,0 0 0 5px var(--c),0 0 22px var(--c)}
+.bub[aria-pressed=true] .bn{color:#fff;text-shadow:0 0 8px var(--c)}
+.sc.bub[disabled]{opacity:.35}
+.sc.bub[disabled] .bc{box-shadow:none}
+@media(max-width:700px){.subrow{flex-wrap:nowrap;overflow-x:auto;padding:8px 4px 4px}.sc.bub{flex:0 0 auto;width:max(var(--s),70px)}.bub .bn{font-size:11px}}
+
+/* Top-Storys: alles in einer Reihe, bei mehr als 7 Themen seitlich wischen */
+.rail{grid-template-columns:none!important;grid-auto-flow:column!important;grid-auto-columns:calc((100% - 48px)/7)!important;overflow-x:auto!important;scroll-snap-type:x mandatory!important;gap:8px!important;scrollbar-width:thin}
+.rail .story{scroll-snap-align:start}
+@media(max-width:1000px){.rail{grid-auto-columns:150px!important}}
+@media(max-width:600px){.rail{grid-auto-columns:140px!important}}
+
+/* Musik-Charts */
+.chw{border:1px solid color-mix(in srgb,var(--mus) 50%,transparent);border-radius:16px;padding:12px 14px;background:color-mix(in srgb,var(--mus) 8%,#0d1030)}
+.chh{color:#ff9a3d;text-shadow:0 0 10px rgba(255,154,61,.5)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chc{all:unset;cursor:pointer;font-size:13px;font-weight:600;padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:#07081a}
+.chc[aria-pressed=true]{background:var(--mus);border-color:var(--mus);color:#07081a;box-shadow:0 0 12px rgba(255,154,61,.6)}
+.chbox iframe{width:100%;height:380px;border:0;border-radius:12px;display:block}
+.chph{height:180px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:radial-gradient(circle at 30% 20%,rgba(255,154,61,.35),transparent 60%),#0a0c26;text-align:center}
+.chph b{font:900 22px Archivo,sans-serif}.chph span{font-size:12px;color:var(--mute)}
+.chload{all:unset;cursor:pointer;font-weight:800;padding:9px 18px;border-radius:99px;background:#1ed760;color:#07081a;box-shadow:0 0 16px rgba(30,215,96,.5)}
+.chopen{display:inline-block;margin-top:6px;font-size:12px;color:#1ed760}
+@media(max-width:700px){.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.chc{flex:0 0 auto}}
+
+/* Schnelle Ergebnisse direkt unter den Blasen */
+.pickres{margin-top:10px}
+.pkgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pk{display:grid;grid-template-columns:86px minmax(0,1fr);gap:10px;align-items:center;padding:7px;border-radius:14px;border:1px solid color-mix(in srgb,var(--c) 45%,var(--line));background:color-mix(in srgb,var(--c) 9%,#0b0d26);text-decoration:none;color:var(--ink);transition:transform .15s,box-shadow .15s}
+.pk:hover{transform:translateY(-2px);box-shadow:0 0 14px color-mix(in srgb,var(--neon) 45%,transparent)}
+.pkimg{height:64px;border-radius:10px;overflow:hidden;display:block}.pkimg svg{width:100%;height:100%;display:block}
+.pkt{display:flex;flex-direction:column;gap:4px;min-width:0}
+.pkt b{font-size:13.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pkt em{font-style:normal;font-size:11px;color:var(--mute)}
+.pkmore{all:unset;cursor:pointer;display:block;margin:10px auto 0;font-weight:700;font-size:13px;padding:8px 16px;border-radius:99px;border:1px solid var(--neon);color:var(--neon);box-shadow:0 0 10px color-mix(in srgb,var(--neon) 35%,transparent)}
+.pkempty{font-size:13px;color:var(--mute);padding:8px 4px}
+@media(max-width:1000px){.pkgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.pkgrid{grid-template-columns:1fr}.pk{grid-template-columns:72px minmax(0,1fr)}.pkimg{height:54px}}
+
+/* zweite und dritte Laufleiste */
+.tick2,.tick3{font-size:12.5px;background:#090b1f}
+.tick2 .run,.tick3 .run{padding:5px 0;gap:26px}
+.tick3 .run{animation-duration:70s}
+.tick2 .lbl,.tick3 .lbl{background:linear-gradient(90deg,transparent,#090b1f 30%);font-size:11px}
+.tick2 small{font-size:10px;color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.tick2 strong{font:800 13px Archivo,sans-serif;color:#39ff14;text-shadow:0 0 8px rgba(57,255,20,.5);min-width:28px;text-align:center}
+.tick2 i{font-style:normal;font-size:10px;font-weight:700;border-radius:4px;padding:0 5px}
+.slive{background:#ff2e4d;color:#fff;animation:vp 1.5s infinite}.send{color:var(--mute);border:1px solid var(--line)}.splan{color:#00f0ff}
+.tick3 b{color:#ffe600}
+/* kompakter Währungsrechner */
+.fxmini{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border:1px solid var(--line);border-radius:99px;padding:6px 14px;background:#0d1030;font-size:13px}
+.fxlab{font:800 13px Archivo,sans-serif;color:#ffe600;text-shadow:0 0 8px rgba(255,230,0,.4);margin-right:4px}
+.fxmini input,.fxmini select{background:#07081a;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 6px;font:600 13px Inter,sans-serif}
+.fxmini input{width:84px}
+.fxmini .fxswap{width:26px;height:26px;font-size:13px}
+.fxmini .fxres{font:800 15px Archivo,sans-serif;margin:0;color:#39ff14;text-shadow:0 0 8px rgba(57,255,20,.45)}
+.fxmini .fxsub{font-size:11px;color:var(--mute);margin-left:auto}
+@media(max-width:600px){.fxmini{border-radius:14px}.fxmini .fxsub{margin-left:0;flex-basis:100%}}
+
+/* Charts schmal und hoch in der Reihe mit Ampel und Webcams */
+.ampw{grid-template-columns:1.15fr 1fr minmax(250px,.8fr)!important}
+.chw{display:flex;flex-direction:column}
+.chsel{width:100%;margin-bottom:8px;background:#07081a;color:var(--ink);border:1px solid color-mix(in srgb,var(--mus) 60%,var(--line));border-radius:10px;padding:7px 10px;font:600 14px Inter,sans-serif}
+.chbox{flex:1}
+.ampw .camgrid{max-height:430px}
+.chbox iframe{height:460px}
+.chph{height:100%;min-height:300px}
+@media(max-width:1100px){.ampw{grid-template-columns:1fr 1fr!important}.ampw .chw{grid-column:1/-1}}
+@media(max-width:900px){.ampw{grid-template-columns:1fr!important}}
+
+/* Krisen-Ampel in der Weltkarte */
+.ampbtn{all:unset;position:absolute;left:178px;top:38px;z-index:2;cursor:pointer;font-size:12.5px;font-weight:700;padding:5px 12px;border-radius:99px;border:1px solid var(--line);background:#0a0c26;margin-left:8px;vertical-align:middle}
+.ampbtn[aria-pressed=true]{border-color:#ffd400;color:#ffd400;box-shadow:0 0 12px rgba(255,212,0,.45)}
+.amplg{margin-top:8px;font-size:12px;display:flex;flex-wrap:wrap;gap:6px 12px}
+.amplg span{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.amplg i{width:10px;height:10px;border-radius:50%;box-shadow:0 0 8px currentColor}
+.amplg p{margin:2px 0 0;flex-basis:100%;color:var(--mute);font-size:11px;line-height:1.4}
+.amplg a{color:#00f0ff}
+@media(max-width:600px){.ampbtn{left:14px;top:74px}}
+.ampw{grid-template-columns:3fr minmax(260px,1fr)!important}
+@media(max-width:900px){.ampw{grid-template-columns:1fr!important}}
+.ampw .chw{grid-column:auto!important}
+
+/* Service-Reihe: Webcams, Charts, Rechner */
+.ampw{grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch}
+@media(max-width:1000px){.ampw{grid-template-columns:1fr 1fr!important}.ampw .fxcard{grid-column:1/-1}}
+@media(max-width:640px){.ampw{grid-template-columns:1fr!important}}
+.ampw .ampc{display:flex;flex-direction:column;border-radius:18px;background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,0) 40%),#0d1030}
+.ampw .bar h2{font-size:17px}
+.camc{border-color:rgba(255,46,77,.35)!important}
+.camh{display:flex;align-items:center;gap:8px;color:#ff5a72;text-shadow:0 0 10px rgba(255,46,77,.5)}
+.camtabs{display:flex;gap:4px;padding:3px;background:#07081a;border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+.camtabs button{all:unset;cursor:pointer;flex:1;text-align:center;font-size:11.5px;font-weight:700;padding:6px 4px;border-radius:9px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.camtabs button em{font-style:normal;opacity:.6;margin-left:3px;font-weight:600}
+.camtabs button[aria-pressed=true]{background:#ff2e4d;color:#fff;box-shadow:0 0 10px rgba(255,46,77,.5)}
+.ampw .camgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:330px;overflow:auto;align-content:start;flex:1}
+.ampw .cam{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:11px;border:1px solid var(--line);background:#07081a;font-size:12.5px;font-weight:600;color:var(--ink);text-decoration:none;min-width:0}
+.ampw .cam:hover,.ampw .cam.sel{border-color:#ff2e4d;box-shadow:0 0 10px rgba(255,46,77,.35)}
+.camcc{font:800 9.5px/1 Inter,sans-serif;letter-spacing:.04em;padding:4px 5px;border-radius:5px;background:#1a1d45;color:#cfd3ff;flex:0 0 auto}
+.ampw .cam::after{content:'';width:6px;height:6px;border-radius:50%;background:#ff2e4d;box-shadow:0 0 6px #ff2e4d;margin-left:auto;flex:0 0 auto;animation:vp 2s infinite}
+.chbox iframe{height:400px!important}
+.chph{min-height:330px!important}
+.fxcard{border-color:rgba(255,230,0,.3)!important}
+.fxh{color:#ffe600;text-shadow:0 0 10px rgba(255,230,0,.45)}
+.fxl{display:flex;flex-direction:column;gap:5px;font-size:11px;color:var(--mute);font-weight:600;margin-bottom:8px}
+.fxcard input,.fxcard select{background:#07081a;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font:700 16px Inter,sans-serif;width:100%;box-sizing:border-box}
+.fxpair{display:grid;grid-template-columns:1fr auto 1fr;gap:6px;align-items:center}
+.fxcard .fxswap{width:34px;height:34px}
+.fxcard .fxres{font:900 26px/1.15 Archivo,sans-serif;color:#39ff14;text-shadow:0 0 12px rgba(57,255,20,.5);margin:16px 0 6px;overflow-wrap:anywhere;flex:1}
+/* Unterstützen */
+.supbtns{display:flex;flex-direction:column;gap:10px;margin:18px 0}
+.supb{display:block;text-align:center;font-weight:800;padding:13px 18px;border-radius:14px;text-decoration:none;color:#07081a}
+.supb.pp{background:#ffc439}.supb.kf{background:#29abe0;color:#fff}.supb.bm{background:#ffdd00}
+.supsoon{padding:16px;border-radius:14px;border:1px dashed var(--line);color:var(--mute);text-align:center}
+
+/* Währungsrechner klein */
+.ampw{grid-template-columns:1fr 1fr minmax(180px,.45fr)!important}
+.ampw .fxcard{align-self:start;padding:10px 12px}
+.ampw .fxcard .bar{margin-bottom:6px}.ampw .fxcard .bar h2{font-size:14px}
+.ampw .fxcard .fxl{font-size:10px;margin-bottom:6px;gap:3px}
+.ampw .fxcard input,.ampw .fxcard select{font-size:13px;padding:6px 8px;border-radius:8px}
+.ampw .fxpair{grid-template-columns:1fr;gap:4px}
+.ampw .fxcard .fxswap{width:26px;height:26px;font-size:12px;justify-self:center;transform:rotate(90deg)}
+.ampw .fxcard .fxres{font-size:17px;margin:8px 0 2px}
+.ampw .fxcard .fxsrc{font-size:10px;margin:2px 0 0}
+@media(max-width:1000px){.ampw{grid-template-columns:1fr 1fr!important}.ampw .fxcard{grid-column:auto;max-width:260px}}
+@media(max-width:640px){.ampw{grid-template-columns:1fr!important}}
+
+/* Zeitung zum Umblättern */
+.news.v-paper{display:block!important}
+.paper{max-width:860px;margin:0 auto}
+.ptabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 10px}
+.ptabs button{all:unset;cursor:pointer;flex:0 0 auto;font:700 13px Inter,sans-serif;padding:6px 12px;border-radius:99px;border:1px solid var(--line);color:var(--mute);background:#0a0c26}
+.ptabs button[aria-pressed=true]{color:#07081a;background:var(--c);border-color:var(--c);box-shadow:0 0 12px var(--c)}
+.pstage{position:relative;perspective:1600px}
+.psheet{position:relative;display:grid}
+.psheet>.ppage{grid-area:1/1}
+.ppage{background:#f4efe3;color:#1d1a16;border-radius:6px;padding:18px 24px 14px;box-shadow:0 18px 40px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.06),inset 0 0 60px rgba(120,90,40,.12);font-family:Georgia,"Times New Roman",serif;transform-origin:left center;backface-visibility:hidden;background-image:linear-gradient(90deg,rgba(0,0,0,.06),transparent 4%,transparent 96%,rgba(0,0,0,.06))}
+.pmast{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;border-bottom:3px double #1d1a16;padding-bottom:6px;font:600 11px Inter,sans-serif;color:#5b5348;text-transform:uppercase;letter-spacing:.06em}
+.pmast span:last-child{text-align:right}
+.pmast b{font:900 34px/1 Archivo,sans-serif;color:#111;letter-spacing:-.01em;text-transform:none}
+.pres{display:flex;align-items:baseline;justify-content:space-between;margin:10px 0 8px;border-bottom:1px solid #1d1a16;padding-bottom:4px}
+.pres h3{margin:0;font:900 22px Archivo,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#111;border-left:8px solid var(--c);padding-left:10px}
+.pres em{font:italic 13px Georgia,serif;color:#5b5348}
+.ppage a{color:inherit;text-decoration:none}
+.ppage a:hover strong{text-decoration:underline;text-decoration-thickness:1px}
+.plead{display:grid;grid-template-columns:44% 1fr;gap:16px;padding-bottom:12px;border-bottom:1px solid #c9bfae;margin-bottom:10px}
+.pimg{display:block;aspect-ratio:16/10;border-radius:3px;overflow:hidden;filter:saturate(.85)}.pimg svg{width:100%;height:100%;display:block}
+.ptxt strong{display:block;font:700 25px/1.18 Georgia,serif;margin-bottom:8px}
+.ppage small{display:block;font:500 11.5px Inter,sans-serif;color:#6d6455;margin-top:4px}
+.pcols{columns:2;column-gap:22px;column-rule:1px solid #d6ccba}
+.pitem{display:block;break-inside:avoid;padding:6px 0 8px;border-bottom:1px dotted #c9bfae}
+.pitem strong{font:700 15px/1.3 Georgia,serif}
+.pfoot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font:500 11px Inter,sans-serif;color:#8a7f6e}
+.pfoot .tmore{color:#111;border-color:#111;background:none}
+.pnav{all:unset;cursor:pointer;position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:700 28px/1 Inter,sans-serif;color:#fff;background:rgba(7,8,26,.85);border:1px solid #00f0ff;box-shadow:0 0 14px rgba(0,240,255,.45)}
+.pnav.prev{left:-58px}.pnav.next{right:-58px}
+.flip-out-l{animation:flOutL .5s ease-in forwards;transform-origin:left center;z-index:2}
+.flip-out-r{animation:flOutR .5s ease-in forwards;transform-origin:right center;z-index:2}
+.flip-in-r,.flip-in-l{animation:flIn .5s ease-out}
+@keyframes flOutL{to{transform:rotateY(-95deg);opacity:.2}}
+@keyframes flOutR{to{transform:rotateY(95deg);opacity:.2}}
+@keyframes flIn{from{opacity:.4;transform:scale(.97)}to{opacity:1;transform:none}}
+@media(max-width:1000px){.pnav.prev{left:-6px}.pnav.next{right:-6px}.pnav{width:38px;height:38px;font-size:24px}}
+@media(max-width:640px){.ppage{padding:14px 14px 10px}.pmast{grid-template-columns:1fr auto}.pmast span:first-child{display:none}.pmast b{font-size:26px}.plead{grid-template-columns:1fr;gap:8px}.ptxt strong{font-size:21px}.pcols{columns:1}.pnav{top:auto;bottom:-52px;transform:none}.pnav.prev{left:calc(50% - 50px)}.pnav.next{right:calc(50% - 50px)}.pstage{margin-bottom:56px}.pfoot span:last-child{display:none}}
+
+/* Webcams als kleine Wisch-Karten */
+.ampw .camc{align-self:start}
+.camrow{position:relative}
+.ampw .camgrid{display:flex!important;flex-wrap:nowrap!important;grid-template-columns:none!important;gap:8px;overflow-x:auto;overflow-y:hidden;max-height:none!important;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 0 4px}
+.ampw .camgrid::-webkit-scrollbar{display:none}
+.ampw .cam{flex:0 0 104px;height:78px;box-sizing:border-box;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:0;padding:9px 10px!important;scroll-snap-align:start;background:radial-gradient(circle at 85% 15%,rgba(255,46,77,.22),transparent 55%),#07081a!important;position:relative;font-size:12.5px;white-space:nowrap}
+.ampw .cam::after{position:absolute;top:11px;right:10px;margin:0!important}
+.ampw .cam .camcc{font-size:10px}
+.ampw .cam span:not(.camcc){overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.camarr{all:unset;cursor:pointer;position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 18px/1 Inter,sans-serif;color:#fff;background:rgba(7,8,26,.9);border:1px solid #ff2e4d;box-shadow:0 0 10px rgba(255,46,77,.4)}
+.camarr.l{left:-10px}.camarr.r{right:-10px}
+@media(hover:none){.camarr{display:none}}
+
+/* Tagesvideo */
+.tvd{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:22px;align-items:center;border:1px solid rgba(0,240,255,.35);border-radius:20px;padding:14px;background:radial-gradient(circle at 85% 20%,rgba(255,46,136,.16),transparent 50%),radial-gradient(circle at 10% 90%,rgba(0,240,255,.14),transparent 55%),#0d1030}
+.tvv{aspect-ratio:9/16;max-height:440px;border-radius:14px;overflow:hidden;background:#07081a;box-shadow:0 0 22px rgba(0,240,255,.25)}
+.tvv video{width:100%;height:100%;object-fit:cover;display:block}
+.tvk{display:inline-flex;align-items:center;gap:7px;font:800 12px Inter,sans-serif;color:#ff5a72;text-transform:uppercase;letter-spacing:.06em}
+.tvt h2{margin:8px 0 6px;font:900 clamp(24px,3.4vw,38px)/1.08 Archivo,sans-serif;color:#fff;text-shadow:0 0 16px rgba(0,240,255,.35)}
+.tvt p{margin:0 0 8px;color:var(--ink);font-size:15px;max-width:52ch}
+.tvt .tvn{font-size:12px;color:var(--mute)}
+.tvb{display:inline-block;margin-top:6px;font-weight:800;font-size:14px;padding:10px 18px;border-radius:99px;background:#ff2e88;color:#fff;text-decoration:none;box-shadow:0 0 14px rgba(255,46,136,.5)}
+@media(max-width:600px){.tvd{grid-template-columns:120px minmax(0,1fr);gap:12px;padding:10px}.tvt h2{font-size:21px}.tvt p{font-size:13px}.tvt .tvn{display:none}}
 </style>
 
 <header class="band"><div class="wrap top">
@@ -758,6 +962,8 @@ select.land{appearance:none;-webkit-appearance:none;padding:3px 10px;font:600 12
   <div class="info"><select class="langsel" id="langSel" aria-label="Sprache"><option value="de">DE</option><option value="en">EN</option><option value="tr">TR</option></select><button class="bgbtn" id="bgBtn" hidden title="Hintergrund wechseln">Fotos</button><div class="wx" title="Wetter (Beispiel)"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="#ffe600"/><path d="M10 26h14a5 5 0 0 0 0-10 7 7 0 0 0-13 2 4 4 0 0 0-1 8z" fill="#c9d1ff"/></svg><b>4°</b><span>Berlin, bewölkt</span></div><div><div class="clock" id="clock">--:--</div><div class="date" id="today"></div></div><div class="visit" id="visit" hidden title="Besuche dieser Seite, gezählt mit GoatCounter ohne Cookies. Die Zahl wird etwa alle paar Stunden aktualisiert."><span class="vdot"></span><b id="vTot">–</b><span>Besuche</span><em id="vWk"></em></div><button class="login" id="loginBtn" data-i18n="login">Anmelden</button></div>
 </div></header>
 <div class="tick" aria-label="Börsenkurse"><div class="run" id="run"></div><div class="lbl">Beispielkurse</div></div>
+<div class="tick tick2" id="sportTick" aria-label="Sportergebnisse" hidden><div class="run" id="sportRun"></div><div class="lbl">⚽ Ergebnisse</div></div>
+<div class="tick tick3" aria-label="Wechselkurse"><div class="run" id="fxRun"></div><div class="lbl">EZB-Kurse</div></div>
 <div class="breaking band" id="breaking"><div class="wrap"><span class="live"><i></i>LIVE</span><a href="#" id="bkLink">Eilmeldung: Schweres Unwetter über Norditalien, Flughäfen stellen Betrieb vorübergehend ein</a><time>Beispiel · seit 4 Min.</time><button class="xbtn" id="bkX" aria-label="Eilmeldung ausblenden">×</button></div></div>
 <div class="smenu" id="smenu" hidden role="menu"></div>
 <div class="editbar" id="editBar" hidden><span>Ziehe Bereiche und Kacheln an die gewünschte Stelle oder blende sie aus.</span><button id="editReset" class="ghost">Zurücksetzen</button><button id="editDone" class="login">Fertig</button></div>
@@ -780,6 +986,7 @@ select.land{appearance:none;-webkit-appearance:none;padding:3px 10px;font:600 12
   <div class="lands" id="lands" aria-label="Land wählen"></div>
   <div class="wall" id="wall"></div>
   <div class="subrow" id="subrow" hidden></div>
+  <div class="pickres" id="pickres" hidden></div>
 </div></section>
 
 <div id="secs">
@@ -792,12 +999,25 @@ select.land{appearance:none;-webkit-appearance:none;padding:3px 10px;font:600 12
   <div class="pips" id="pips"></div>
 </div></section>
 
+<section class="band msec" data-sec="tv" data-name="Tagesvideo" style="padding-top:0" id="tvSec" hidden><div class="wrap">
+ <div class="tvd">
+  <div class="tvv"><video id="tvVid" controls playsinline preload="metadata"></video></div>
+  <div class="tvt">
+   <span class="tvk"><span class="camdot"></span>Tagesvideo</span>
+   <h2>Die Welt heute in 50 Sekunden</h2>
+   <p id="tvStand">Die wichtigsten Meldungen des Tages, kurz erklärt auf dem Weltblick-Globus.</p>
+   <p class="tvn">Eigene Zusammenfassung von Weltblick. Grundlage sind die Meldungen der hier verlinkten Quellen, ohne Gewähr.</p>
+   <a class="tvb" id="tvTik" href="#" target="_blank" rel="noopener" hidden>Auf TikTok folgen ↗</a>
+  </div>
+ </div>
+</div></section>
+
 <section class="band msec" data-sec="duo" data-name="Weltkarte, Podcast & Live-Ticker" style="padding-top:0"><div class="wrap duo">
 <div class="mapw">
   <div class="zoomc" id="zoomc"><button data-z="in" aria-label="Hineinzoomen">+</button><button data-z="out" aria-label="Herauszoomen">−</button><button data-z="reset" aria-label="Ganze Welt zeigen">⟲</button></div>
   <div class="maphead"><h2 data-i18n="map">Nachrichten auf der Weltkarte</h2><p>Ziehen zum Drehen, + oder Doppelklick zum Zoomen, Land antippen für Nachrichten.</p></div>
-  <div class="mmode" id="mmode"><button data-m="globe" data-i18n="globus">Globus</button><button data-m="flat" data-i18n="karte">Karte</button></div>
-  <div class="mapgrid"><div class="globebox" id="globebox" hidden></div><div class="mapbox" id="mapbox"></div><div><div class="mlist" id="mlist"></div><div class="mhint">Graue Länder kommen dazu, sobald es dort Meldungen gibt.</div></div></div>
+  <div class="mmode" id="mmode"><button data-m="globe" data-i18n="globus">Globus</button><button data-m="flat" data-i18n="karte">Karte</button></div><button class="ampbtn" id="ampBtn" aria-pressed="false" title="Länder nach Krisenmeldungen einfärben">🚦 Krisen-Ampel</button>
+  <div class="mapgrid"><div class="globebox" id="globebox" hidden></div><div class="mapbox" id="mapbox"></div><div><div class="mlist" id="mlist"></div><div class="mhint">Graue Länder kommen dazu, sobald es dort Meldungen gibt.</div><div class="amplg" id="ampLg" hidden><span><i style="background:#ff2e4d"></i>viele Krisenmeldungen</span><span><i style="background:#ffd400"></i>einzelne</span><span><i style="background:#2bd96b"></i>keine</span><p>Zählt nur Kriegs- und Krisenmeldungen unserer Quellen. Keine Reise- oder Sicherheitseinschätzung, ohne Gewähr. Offizielle Hinweise: <a href="https://www.auswaertiges-amt.de/" target="_blank" rel="noopener">Auswärtiges Amt ↗</a></p></div></div></div>
 </div>
 <div class="side">
 <div class="pod" id="pod">
@@ -825,13 +1045,20 @@ select.land{appearance:none;-webkit-appearance:none;padding:3px 10px;font:600 12
   <a class="lext" href="https://liveuamap.com/" target="_blank" rel="noopener">Ausführliche Lagekarte bei Liveuamap ↗</a></div></div>
 </div></section>
 
-<section class="band msec" data-sec="ampel" data-name="Krisen-Ampel & Webcams" style="padding-top:0"><div class="wrap ampw">
- <div class="ampc"><div class="bar"><h2>Krisen-Ampel</h2><span class="tsub">nach Meldungslage</span></div>
-  <div class="amplist" id="ampList"></div>
-  <p class="fxsrc">Die Ampel zählt nur, wie viele Kriegs- und Krisenmeldungen unsere Quellen gerade zu einem Land bringen. Sie ist keine Sicherheits- oder Reiseeinschätzung. Ohne Gewähr. Offizielle Reise- und Sicherheitshinweise gibt es beim <a href="https://www.auswaertiges-amt.de/" target="_blank" rel="noopener" style="color:#00f0ff">Auswärtigen Amt ↗</a>.</p></div>
- <div class="ampc"><div class="bar"><h2>Live-Webcams</h2><span class="tsub">Städte und Strände weltweit</span></div>
-  <div class="camgrid" id="camGrid"></div>
-  <p class="fxsrc">Öffnet die Webcam-Seite von SkylineWebcams in einem neuen Tab. Erst dann wird etwas von dort geladen.</p></div>
+<section class="band msec" data-sec="ampel" data-name="Webcams, Charts & Währungsrechner" style="padding-top:0"><div class="wrap ampw">
+ <div class="ampc camc"><div class="bar"><h2 class="camh"><span class="camdot"></span>Live-Webcams</h2></div>
+  <div class="camtabs" id="camTabs"></div>
+  <div class="camrow"><button class="camarr l" data-cs="-1" aria-label="Zurück">‹</button><div class="camgrid" id="camGrid"></div><button class="camarr r" data-cs="1" aria-label="Weiter">›</button></div>
+  <p class="fxsrc">Öffnet SkylineWebcams in einem neuen Tab.</p></div>
+ <div class="ampc chw"><div class="bar"><h2 class="chh">🎵 Charts</h2><span class="tsub">Top 50 bei Spotify</span></div>
+  <select class="chsel" id="chLand" aria-label="Land für die Charts"></select>
+  <div class="chbox" id="chBox"></div>
+  <p class="fxsrc">Offizielle „Top 50“-Playlists von Spotify, täglich neu. Lädt erst nach dem Klick, ab dann gilt der Datenschutz von Spotify. Ganze Songs nur mit Spotify-Konto.</p></div>
+ <div class="ampc fxcard"><div class="bar"><h2 class="fxh">💱 Rechner</h2></div>
+  <label class="fxl">Betrag<input id="fxAmt" type="number" min="0" step="any" value="100"></label>
+  <div class="fxpair"><select id="fxFrom" aria-label="Von Währung"></select><button class="fxswap" id="fxSwap" aria-label="Währungen tauschen">⇄</button><select id="fxTo" aria-label="In Währung"></select></div>
+  <div class="fxres" id="fxRes">–</div>
+  <p class="fxsrc"><span id="fxStand"></span></p></div>
 </div></section>
 
 <section class="band msec" data-sec="list" data-name="Live-TV & alle Meldungen" style="padding-top:0"><div class="wrap">
@@ -839,24 +1066,12 @@ select.land{appearance:none;-webkit-appearance:none;padding:3px 10px;font:600 12
   <div class="vids" id="vids" hidden><div class="bar"><h2 data-i18n="videos">Videos</h2><span class="tsub" data-i18n="vidnote">Wird erst beim Klick von YouTube geladen</span></div><div class="vrail" id="vrail"></div></div>
   <div class="hotrow" id="hotrow"></div>
   <p class="disc">Alle Meldungen stammen von den genannten Quellen und sind <b>ohne Gewähr</b>. Weltblick prüft sie nicht selbst, zeigt nur Schlagzeile und Quelle und verlinkt immer auf den Originalartikel.</p>
-  <div class="bar"><h2 id="listTitle">Alle Meldungen</h2><button class="schip" id="searchChip" hidden></button><div class="viewsw"><button class="viewb" data-view="themen">Themen</button><button class="viewb" data-view="kompakt">Kompakt</button><button class="viewb" data-view="zeit">Nach Zeit</button></div><div class="sortw"><button class="sortb" data-sort="neu" aria-pressed="true" data-i18n="neueste">Neueste</button><button class="sortb" data-sort="fuer" aria-pressed="false" data-i18n="fuerdich">Für dich</button></div><button class="reset" id="reset" hidden>Alle anzeigen</button></div>
+  <div class="bar"><h2 id="listTitle">Alle Meldungen</h2><button class="schip" id="searchChip" hidden></button><div class="viewsw"><button class="viewb" data-view="themen">📰 Zeitung</button><button class="viewb" data-view="kompakt">Kompakt</button><button class="viewb" data-view="zeit">Nach Zeit</button></div><div class="sortw"><button class="sortb" data-sort="neu" aria-pressed="true" data-i18n="neueste">Neueste</button><button class="sortb" data-sort="fuer" aria-pressed="false" data-i18n="fuerdich">Für dich</button></div><button class="reset" id="reset" hidden>Alle anzeigen</button></div>
   <div class="news" id="news"></div>
 </div></section>
 
 
-<section class="band msec" data-sec="fx" data-name="Wechselkurse" style="padding-top:0"><div class="wrap">
-  <div class="bar"><h2>Wechselkurse</h2><span class="tsub" id="fxStand"></span></div>
-  <div class="fxw">
-   <div class="fxc"><h3>Währungsrechner</h3>
-    <div class="fxrow"><input id="fxAmt" type="number" min="0" step="any" value="100" aria-label="Betrag"><select id="fxFrom" aria-label="Von Währung"></select></div>
-    <div class="fxrow"><button class="fxswap" id="fxSwap" aria-label="Währungen tauschen">⇅</button><select id="fxTo" aria-label="In Währung"></select></div>
-    <div class="fxres" id="fxRes">–</div><div class="fxsub" id="fxRate"></div>
-    <p class="fxsrc">Referenzkurse der Europäischen Zentralbank, einmal pro Werktag gegen 16 Uhr. Banken und Wechselstuben rechnen mit eigenen Kursen und Gebühren. Ohne Gewähr.</p>
-   </div>
-   <div class="fxt"><h3>1 Euro =</h3><div class="fxscroll"><table class="fxtab"><thead><tr><th>Währung</th><th>Name</th><th>Kurs</th><th>Vortag</th><th>30 Tage</th></tr></thead><tbody id="fxBody"></tbody></table></div>
-    <p class="fxsrc" id="fxSrc">Quelle: Europäische Zentralbank, Euro-Referenzkurse. Ohne Gewähr.</p></div>
-  </div>
-</div></section>
+
 
 <section class="band msec" data-sec="duo2" data-name="Blickwinkel & Newsletter" style="padding-top:0"><div class="wrap duo2">
 <div class="cmp">
@@ -885,8 +1100,8 @@ select.land{appearance:none;-webkit-appearance:none;padding:3px 10px;font:600 12
 <footer class="band foot"><div class="wrap">
   <div class="fgrid">
     <div><div class="logo" style="font-size:24px"><span class="dots"><i style="background:var(--pol)"></i><i style="background:var(--spo)"></i><i style="background:var(--fin)"></i><i style="background:var(--nat)"></i><i style="background:var(--tec)"></i></span>Weltblick</div><p>Alle Nachrichten der Welt an einem Ort.</p></div>
-    <nav><b>Themen</b><a href="#" data-go="pol">Politik</a><a href="#" data-go="spo">Sport</a><a href="#" data-go="fin">Finanzen</a><a href="#" data-go="nat">Natur</a><a href="#" data-go="tec">Technologie</a></nav>
-    <nav><b>Mitmachen</b><a href="#kontakt" data-typ="werbung">Werbung buchen</a><a href="#kontakt" data-typ="quelle">Seite listen lassen</a><a href="#kontakt" data-typ="feedback">Feedback geben</a></nav>
+    <nav><b>Themen</b><a href="#" data-go="pol">Politik</a><a href="#" data-go="spo">Sport</a><a href="#" data-go="fin">Finanzen</a><a href="#" data-go="nat">Natur</a><a href="#" data-go="tec">Technologie</a><a href="#" data-go="gms">Games</a><a href="#" data-go="mus">Musik</a></nav>
+    <nav><b>Mitmachen</b><a href="#kontakt" data-typ="werbung">Werbung buchen</a><a href="#kontakt" data-typ="quelle">Seite listen lassen</a><a href="#kontakt" data-typ="feedback">Feedback geben</a><a href="#unterstuetzen">❤ Unterstützen</a></nav>
     <nav><b>Rechtliches</b><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a><a href="#kontakt">Kontakt</a></nav>
   </div>
   <p class="note2" id="srcNote">Die Meldungen sind echte Schlagzeilen von ZDFheute, kicker, Golem und BTC-ECHO (Stand: 9. Dezember 2026), jeweils mit Link zum Originalartikel. Börsenkurse, Wetter, Eilmeldung und Quellenvergleich sind noch Beispiele.</p>
@@ -925,6 +1140,8 @@ select.land{appearance:none;-webkit-appearance:none;padding:3px 10px;font:600 12
   <p>Die Meldungen holt ein Programm auf den Servern von GitHub bei den Nachrichtenseiten ab, nicht dein Browser. Bei frei lizenzierten Quellen kann dein Browser das Vorschaubild direkt vom Server der Quelle laden. Dabei erhält dieser Server deine IP-Adresse. Fotos von Wikimedia Commons werden nur geladen, wenn du den Foto-Hintergrund einschaltest. Die Wechselkurse stammen von der Europäischen Zentralbank und werden ebenfalls über GitHub abgeholt.</p>
   <h3>8. YouTube-Videos</h3>
   <p>Videos sind zunächst nur als Platzhalter eingebunden. Erst wenn du auf ein Video klickst, wird es über den erweiterten Datenschutzmodus von YouTube (youtube-nocookie.com) geladen. Dann erhält YouTube (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland) unter anderem deine IP-Adresse. Rechtsgrundlage ist deine Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO).</p>
+  <h3>8a. Musik-Charts von Spotify</h3>
+  <p>Die Musik-Charts sind zunächst nur ein Platzhalter. Erst wenn du auf „Charts laden“ tippst, wird der Spotify-Player geladen. Dann erhält Spotify (Spotify AB, Regeringsgatan 19, 111 53 Stockholm, Schweden) unter anderem deine IP-Adresse und kann Cookies setzen. Rechtsgrundlage ist deine Einwilligung durch den Klick (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Mehr dazu: <a href="https://www.spotify.com/de/legal/privacy-policy/" target="_blank" rel="noopener" style="color:#00f0ff">Datenschutzrichtlinie von Spotify ↗</a>.</p>
   <h3>9. Links, Teilen, Übersetzen, Live-TV</h3>
   <p>Links zu Originalartikeln, Live-TV-Sendern, Liveuamap, zum Teilen in sozialen Netzwerken oder zur Übersetzung öffnen fremde Seiten erst, wenn du darauf klickst. Ab dann gilt die Datenschutzerklärung des jeweiligen Anbieters.</p>
   <h3>10. Vorlesen</h3>
@@ -937,6 +1154,13 @@ select.land{appearance:none;-webkit-appearance:none;padding:3px 10px;font:600 12
   <p>Du kannst dich bei einer Datenschutz-Aufsichtsbehörde beschweren. Für uns zuständig ist: Der Hessische Beauftragte für Datenschutz und Informationsfreiheit, Postfach 3163, 65021 Wiesbaden, <a href="https://datenschutz.hessen.de" target="_blank" rel="noopener" style="color:#00f0ff">datenschutz.hessen.de ↗</a>.</p>
 </div></div>
 
+<div class="page" id="p-unterstuetzen" hidden><div class="pbox">
+  <a class="back" href="#">← Zurück zu den Nachrichten</a>
+  <h1>❤ Weltblick unterstützen</h1>
+  <p>Weltblick ist kostenlos, ohne Bezahlschranke und ohne Tracking. Wenn dir die Seite gefällt, kannst du mit einem kleinen Betrag helfen, die Kosten für Domain, Server und Weiterentwicklung zu tragen.</p>
+  <div class="supbtns" id="supBtns"></div>
+  <p class="fxsrc">Hinweis: Weltblick ist ein privates Projekt und keine gemeinnützige Organisation. Deshalb ist eine Unterstützung keine steuerlich absetzbare Spende, und es gibt keine Spendenquittung. Die Zahlung läuft über den jeweiligen Anbieter. Ab dem Klick gilt dessen Datenschutzerklärung.</p>
+</div></div>
 <div class="page" id="p-kontakt" hidden><div class="pbox">
   <a class="back" href="#">← Zurück zu den Nachrichten</a>
   <h1>Kontakt</h1>
@@ -976,15 +1200,19 @@ pol:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2 2 7v2h20V7zM4 11h3v7H4z
 spo:'<svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="12" r="10"/></svg>',
 fin:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M3 20h18v2H3zM5 10h3v8H5zm5.5-4h3v12h-3zM16 2h3v16h-3z"/></svg>',
 nat:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2C6 8 5 14 11 20v2h2v-2c6-6 5-12-1-18z"/></svg>',
-tec:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v13h10V5z"/></svg>'
+tec:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v13h10V5z"/></svg>',
+gms:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M7 7h10a5 5 0 0 1 4.9 6l-.8 3.6a2.6 2.6 0 0 1-4.5 1.2L14.5 15h-5l-2.1 2.8a2.6 2.6 0 0 1-4.5-1.2L2.1 13A5 5 0 0 1 7 7zm0 3v1.5H5.5v1H7V14h1v-1.5h1.5v-1H8V10zm9.5.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm-2 1.6a.9.9 0 1 0 0 1.8.9.9 0 0 0 0-1.8z"/></svg>',
+mus:'<svg viewBox="0 0 24 24" fill="#fff"><path d="M9 3v11.3A3.5 3.5 0 1 0 11 17V8h8v6.3A3.5 3.5 0 1 0 21 17V3z"/></svg>'
 };
 const cats=[
- {id:'pol',name:'Politik',c:'var(--pol)',subs:[{id:'deu',name:'Deutschland'},{id:'aus',name:'Ausland'},{id:'wahl',name:'Wahlen'},{id:'eu',name:'Europa'}]},
+ {id:'pol',name:'Politik',c:'var(--pol)',subs:[{id:'deu',name:'Deutschland'},{id:'aus',name:'Ausland'},{id:'wahl',name:'Wahlen'},{id:'eu',name:'Europa'},{id:'mix',name:'Vermischtes'}]},
  {id:'spo',name:'Sport',c:'var(--spo)',subs:[{id:'fb',name:'Fußball'},{id:'bb',name:'Basketball'},{id:'nfl',name:'American Football'},{id:'hb',name:'Handball'},{id:'eh',name:'Eishockey'},{id:'darts',name:'Darts'},{id:'f1',name:'Formel 1'},{id:'ten',name:'Tennis'}]},
  {id:'fin',name:'Finanzen',c:'var(--fin)',subs:[{id:'wirt',name:'Wirtschaft'},{id:'unt',name:'Unternehmen'},{id:'boe',name:'Börse'},{id:'kry',name:'Krypto'},{id:'imm',name:'Immobilien'}]},
  {id:'nat',name:'Natur',c:'var(--nat)',subs:[{id:'wet',name:'Wetter'},{id:'kli',name:'Klima'},{id:'tie',name:'Tiere'},{id:'umw',name:'Umwelt'}]},
  {id:'krg',name:'Krieg',c:'var(--krg)',subs:[{id:'ukr',name:'Ukraine'},{id:'nah',name:'Nahost'},{id:'sud',name:'Sudan'},{id:'mya',name:'Myanmar'},{id:'konf',name:'Weitere Konflikte'}]},
- {id:'tec',name:'Technologie',c:'var(--tec)',subs:[{id:'cyber',name:'Cybersicherheit'},{id:'gadg',name:'Smartphones & Gadgets'},{id:'mob',name:'E-Autos & Mobilität'},{id:'start',name:'Start-ups'},{id:'ki',name:'KI'},{id:'soft',name:'Software'},{id:'inet',name:'Internet & Social Media'},{id:'reg',name:'Regulierung'},{id:'gam',name:'Gaming'},{id:'raum',name:'Raumfahrt'}]}
+ {id:'tec',name:'Technologie',c:'var(--tec)',subs:[{id:'cyber',name:'Cybersicherheit'},{id:'gadg',name:'Smartphones & Gadgets'},{id:'mob',name:'E-Autos & Mobilität'},{id:'start',name:'Start-ups'},{id:'ki',name:'KI'},{id:'soft',name:'Software'},{id:'inet',name:'Internet & Social Media'},{id:'reg',name:'Regulierung'},{id:'raum',name:'Raumfahrt'}]},
+ {id:'gms',name:'Games',c:'var(--gms)',subs:[{id:'kons',name:'Konsolen'},{id:'pcg',name:'PC'},{id:'mobg',name:'Mobile'},{id:'esp',name:'E-Sport'},{id:'test',name:'Tests & Neuheiten'},{id:'indu',name:'Branche'}]},
+ {id:'mus',name:'Musik',c:'var(--mus)',subs:[{id:'pop',name:'Pop & Charts'},{id:'rock',name:'Rock & Metal'},{id:'hip',name:'Hip-Hop & Rap'},{id:'live',name:'Konzerte & Festivals'},{id:'klas',name:'Klassik & Oper'},{id:'musa',name:'Allgemein'}]}
 ];
 const NOW=Date.now();
 const news=[
@@ -1044,7 +1272,7 @@ const news=[
  {"land": "de", "cat": "fin", "s": "unt", "t": "Audi will 12.500 Stellen abbauen und Gehälter massiv kürzen", "p": "", "src": "ZDFheute", "url": "https://www.zdfheute.de/wirtschaft/unternehmen/audi-stellenabbau-gehalt-reduzierung-100.html", "d": "2026-12-07T20:42:00+01:00", "art": "Öffentlich-rechtlich, beitragsfinanziert"},
  {"land": "de", "cat": "pol", "s": "", "t": "Wie Ikea den Möbelmarkt revolutionierte", "p": "", "src": "ZDFheute", "url": "https://www.zdfheute.de/wirtschaft/unternehmen/ikea-moebel-moebelhaus-nachhaltigkeit-kinderarbeit-100.html", "d": "2026-12-07T19:41:00+01:00", "art": "Öffentlich-rechtlich, beitragsfinanziert"},
  {"land": "de", "cat": "pol", "s": "", "t": "15 Menschen per Seilrutsche von Frachter gerettet", "p": "", "src": "ZDFheute", "url": "https://www.zdfheute.de/video/panorama-istanbul-frachtschiff-evakuierung-video-100.html", "d": "2026-12-07T18:54:00+01:00", "art": "Öffentlich-rechtlich, beitragsfinanziert"},
- {"land": "de", "cat": "tec", "s": "gam", "t": "Drake stellt Konzertrekord in Fortnite auf", "p": "", "src": "ZDFheute", "url": "https://www.zdfheute.de/video/panorama-drake-fortnite-konzert-video-100.html", "d": "2026-12-07T16:32:00+01:00", "art": "Öffentlich-rechtlich, beitragsfinanziert"},
+ {"land": "de", "cat": "gms", "s": "", "t": "Drake stellt Konzertrekord in Fortnite auf", "p": "", "src": "ZDFheute", "url": "https://www.zdfheute.de/video/panorama-drake-fortnite-konzert-video-100.html", "d": "2026-12-07T16:32:00+01:00", "art": "Öffentlich-rechtlich, beitragsfinanziert"},
  {"land": "uk", "cat": "pol", "s": "", "t": "Neuer Banksy in London aufgetaucht", "p": "", "src": "ZDFheute", "url": "https://www.zdfheute.de/video/panorama-banksy-neu-video-100.html", "d": "2026-12-07T16:29:07+01:00", "art": "Öffentlich-rechtlich, beitragsfinanziert"},
  {"land": "ua", "cat": "krg", "s": "ukr", "t": "Selenskyj: Russland so schwach wie seit Jahren nicht", "p": "", "src": "ZDFheute", "url": "https://www.zdfheute.de/politik/ausland/selenskyj-schwaeche-russland-ukraine-krieg-100.html", "d": "2026-12-07T16:27:00+01:00", "art": "Öffentlich-rechtlich, beitragsfinanziert"},
  {"land": "all", "cat": "fin", "s": "boe", "t": "Neun Finanzhäuser investieren in die Settlement-Plattform der Börse Stuttgart", "p": "", "src": "BTC-ECHO", "url": "https://www.btc-echo.de/news/neun-finanzhaeuser-investieren-in-die-settlement-plattform-der-boerse-stuttgart-242196/", "d": "2026-12-07T15:14:24Z", "art": "Privater Verlag"},
@@ -1071,8 +1299,8 @@ const lands=[
 const LN=[{"code":"fj","de":"Fidschi","en":"Fiji","x":916.1,"y":325.2},{"code":"tz","de":"Tansania","en":"Tanzania","x":573.6,"y":290.6},{"code":"eh","de":"Westsahara","en":"Western Sahara","x":448.1,"y":195},{"code":"ca","de":"Kanada","en":"Canada","x":255.7,"y":91.2},{"code":"us","de":"USA","en":"United States of America","x":234.9,"y":148.8},{"code":"kz","de":"Kasachstan","en":"Kazakhstan","x":640.7,"y":120.7},{"code":"uz","de":"Usbekistan","en":"Uzbekistan","x":636.2,"y":140.3},{"code":"pg","de":"Papua-Neuguinea","en":"Papua New Guinea","x":871.4,"y":291.2},{"code":"id","de":"Indonesien","en":"Indonesia","x":790.3,"y":277.3},{"code":"ar","de":"Argentinien","en":"Argentina","x":315.5,"y":381},{"code":"cl","de":"Chile","en":"Chile","x":298.3,"y":374.4},{"code":"cd","de":"DR Kongo","en":"Dem. Rep. Congo","x":543.6,"y":279.9},{"code":"so","de":"Somalia","en":"Somalia","x":603.2,"y":256.2},{"code":"ke","de":"Kenia","en":"Kenya","x":582,"y":269.2},{"code":"sd","de":"Sudan","en":"Sudan","x":559.6,"y":221.1},{"code":"td","de":"Tschad","en":"Chad","x":529.6,"y":223.1},{"code":"ht","de":"Haiti","en":"Haiti","x":287.2,"y":211.9},{"code":"do","de":"Dominikanische Republik","en":"Dominican Rep.","x":293,"y":212},{"code":"ru","de":"Russland","en":"Russia","x":614.6,"y":91.2},{"code":"bs","de":"Bahamas","en":"Bahamas","x":276.1,"y":191.1},{"code":"fk","de":"Falklandinseln","en":"Falkland Is.","x":340.9,"y":432.3},{"code":"no","de":"Norwegen","en":"Norway","x":499.7,"y":82.7},{"code":"gl","de":"Grönland","en":"Greenland","x":398.8,"y":48.4},{"code":"tf","de":"Französische Süd- und Antarktisgebiete","en":"Fr. S. Antarctic Lands","x":645.1,"y":425},{"code":"tl","de":"Timor-Leste","en":"Timor-Leste","x":818.8,"y":298.4},{"code":"za","de":"Südafrika","en":"South Africa","x":545,"y":361.6},{"code":"ls","de":"Lesotho","en":"Lesotho","x":552.9,"y":363.8},{"code":"mx","de":"Mexiko","en":"Mexico","x":211.1,"y":196.2},{"code":"uy","de":"Uruguay","en":"Uruguay","x":336.6,"y":373.7},{"code":"br","de":"Brasilien","en":"Brazil","x":337.9,"y":304.6},{"code":"bo","de":"Bolivien","en":"Bolivia","x":307.9,"y":323.3},{"code":"pe","de":"Peru","en":"Peru","x":280.2,"y":299.7},{"code":"co","de":"Kolumbien","en":"Colombia","x":283,"y":258.8},{"code":"pa","de":"Panama","en":"Panama","x":264.5,"y":244.4},{"code":"cr","de":"Costa Rica","en":"Costa Rica","x":253.9,"y":239.9},{"code":"ni","de":"Nicaragua","en":"Nicaragua","x":252.3,"y":230.9},{"code":"hn","de":"Honduras","en":"Honduras","x":248.7,"y":224.7},{"code":"sv","de":"El Salvador","en":"El Salvador","x":242.2,"y":228.1},{"code":"gt","de":"Guatemala","en":"Guatemala","x":238.9,"y":221.9},{"code":"bz","de":"Belize","en":"Belize","x":243.9,"y":217.3},{"code":"ve","de":"Venezuela","en":"Venezuela","x":301.9,"y":248.7},{"code":"gy","de":"Guyana","en":"Guyana","x":321,"y":256.1},{"code":"sr","de":"Suriname","en":"Suriname","x":329.2,"y":258.2},{"code":"fr","de":"Frankreich","en":"France","x":486,"y":125.2},{"code":"ec","de":"Ecuador","en":"Ecuador","x":268.5,"y":275.6},{"code":"pr","de":"Puerto Rico","en":"Puerto Rico","x":303.4,"y":214},{"code":"jm","de":"Jamaika","en":"Jamaica","x":274.5,"y":214.3},{"code":"cu","de":"Kuba","en":"Cuba","x":271.6,"y":203.3},{"code":"zw","de":"Simbabwe","en":"Zimbabwe","x":559,"y":330.1},{"code":"bw","de":"Botsuana","en":"Botswana","x":542.7,"y":340.1},{"code":"na","de":"Namibia","en":"Namibia","x":525.2,"y":340.1},{"code":"sn","de":"Senegal","en":"Senegal","x":441.2,"y":226.2},{"code":"ml","de":"Mali","en":"Mali","x":470.5,"y":217.1},{"code":"mr","de":"Mauretanien","en":"Mauritania","x":452.7,"y":207.8},{"code":"bj","de":"Benin","en":"Benin","x":486.3,"y":240.9},{"code":"ne","de":"Niger","en":"Niger","x":504.8,"y":216.8},{"code":"ng","de":"Nigeria","en":"Nigeria","x":501.5,"y":241.2},{"code":"cm","de":"Kamerun","en":"Cameroon","x":514,"y":253.3},{"code":"tg","de":"Togo","en":"Togo","x":482.7,"y":244.7},{"code":"gh","de":"Ghana","en":"Ghana","x":476.7,"y":246.3},{"code":"ci","de":"Côte d'Ivoire","en":"Côte d'Ivoire","x":464.9,"y":247.4},{"code":"gn","de":"Guinea","en":"Guinea","x":450.3,"y":238.4},{"code":"gw","de":"Guinea-Bissau","en":"Guinea-Bissau","x":439.5,"y":233.5},{"code":"lr","de":"Liberia","en":"Liberia","x":454.7,"y":250.9},{"code":"sl","de":"Sierra Leone","en":"Sierra Leone","x":448.3,"y":244.4},{"code":"bf","de":"Burkina Faso","en":"Burkina Faso","x":475.2,"y":232.6},{"code":"cf","de":"Zentralafrikanische Republik","en":"Central African Rep.","x":534.9,"y":250.6},{"code":"cg","de":"Kongo","en":"Congo","x":520.8,"y":273.6},{"code":"ga","de":"Gabun","en":"Gabon","x":511.5,"y":273},{"code":"gq","de":"Äquatorialguinea","en":"Eq. Guinea","x":508,"y":265.9},{"code":"zm","de":"Sambia","en":"Zambia","x":554.2,"y":312.9},{"code":"mw","de":"Malawi","en":"Malawi","x":571.5,"y":312.2},{"code":"mz","de":"Mosambik","en":"Mozambique","x":574.4,"y":324.8},{"code":"sz","de":"Eswatini","en":"eSwatini","x":561.9,"y":354},{"code":"ao","de":"Angola","en":"Angola","x":526.8,"y":309.3},{"code":"bi","de":"Burundi","en":"Burundi","x":560.7,"y":281.6},{"code":"il","de":"Israel","en":"Israel","x":570,"y":172.4},{"code":"lb","de":"Libanon","en":"Lebanon","x":571.5,"y":164.7},{"code":"mg","de":"Madagaskar","en":"Madagascar","x":603.8,"y":331.5},{"code":"ps","de":"Palästina","en":"Palestine","x":570.6,"y":170.9},{"code":"gm","de":"Gambia","en":"Gambia","x":438.7,"y":228.9},{"code":"tn","de":"Tunesien","en":"Tunisia","x":504.3,"y":164},{"code":"dz","de":"Algerien","en":"Algeria","x":486.7,"y":182.9},{"code":"jo","de":"Jordanien","en":"Jordan","x":574.6,"y":173.1},{"code":"ae","de":"Vereinigte Arabische Emirate","en":"United Arab Emirates","x":622.4,"y":196.3},{"code":"qa","de":"Katar","en":"Qatar","x":614,"y":191.7},{"code":"kw","de":"Kuwait","en":"Kuwait","x":603.2,"y":179.2},{"code":"iq","de":"Irak","en":"Iraq","x":592,"y":167.5},{"code":"om","de":"Oman","en":"Oman","x":628.4,"y":206.6},{"code":"vu","de":"Vanuatu","en":"Vanuatu","x":925.9,"y":319.6},{"code":"kh","de":"Kambodscha","en":"Cambodia","x":760.9,"y":231.4},{"code":"th","de":"Thailand","en":"Thailand","x":749.6,"y":224.1},{"code":"la","de":"Laos","en":"Laos","x":755.6,"y":213.4},{"code":"mm","de":"Myanmar","en":"Myanmar","x":734.9,"y":205.3},{"code":"vn","de":"Vietnam","en":"Vietnam","x":762.9,"y":219},{"code":"kp","de":"Nordkorea","en":"North Korea","x":796.4,"y":145.3},{"code":"kr","de":"Südkorea","en":"South Korea","x":803,"y":156.9},{"code":"mn","de":"Mongolei","en":"Mongolia","x":727.9,"y":124.7},{"code":"in","de":"Indien","en":"India","x":689.2,"y":199.4},{"code":"bd","de":"Bangladesch","en":"Bangladesh","x":717.1,"y":196.4},{"code":"bt","de":"Bhutan","en":"Bhutan","x":715.5,"y":185.1},{"code":"np","de":"Nepal","en":"Nepal","x":698.2,"y":182.6},{"code":"pk","de":"Pakistan","en":"Pakistan","x":659.1,"y":177.2},{"code":"af","de":"Afghanistan","en":"Afghanistan","x":648.5,"y":165},{"code":"tj","de":"Tadschikistan","en":"Tajikistan","x":657.9,"y":150.1},{"code":"kg","de":"Kirgisistan","en":"Kyrgyzstan","x":664.5,"y":141},{"code":"tm","de":"Turkmenistan","en":"Turkmenistan","x":628.2,"y":148.6},{"code":"ir","de":"Iran","en":"Iran","x":619.2,"y":169.3},{"code":"sy","de":"Syrien","en":"Syria","x":577.9,"y":161.3},{"code":"am","de":"Armenien","en":"Armenia","x":591.9,"y":145},{"code":"se","de":"Schweden","en":"Sweden","x":515.5,"y":78.2},{"code":"by","de":"Belarus","en":"Belarus","x":544.7,"y":104.4},{"code":"ua","de":"Ukraine","en":"Ukraine","x":554.3,"y":117.6},{"code":"pl","de":"Polen","en":"Poland","x":525.1,"y":108.5},{"code":"at","de":"Österreich","en":"Austria","x":513.7,"y":122.2},{"code":"hu","de":"Ungarn","en":"Hungary","x":526.5,"y":123.4},{"code":"md","de":"Moldau","en":"Moldova","x":548.3,"y":123.4},{"code":"ro","de":"Rumänien","en":"Romania","x":540.4,"y":127.6},{"code":"lt","de":"Litauen","en":"Lithuania","x":534.6,"y":99.2},{"code":"lv","de":"Lettland","en":"Latvia","x":536.2,"y":94.7},{"code":"ee","de":"Estland","en":"Estonia","x":537.7,"y":89.4},{"code":"de","de":"Deutschland","en":"Germany","x":504.1,"y":111.6},{"code":"bg","de":"Bulgarien","en":"Bulgaria","x":541.9,"y":137.1},{"code":"gr","de":"Griechenland","en":"Greece","x":536.8,"y":148.6},{"code":"tr","de":"Türkei","en":"Turkey","x":567.8,"y":148.6},{"code":"al","de":"Albanien","en":"Albania","x":529.6,"y":142.1},{"code":"hr","de":"Kroatien","en":"Croatia","x":520.3,"y":130.1},{"code":"ch","de":"Schweiz","en":"Switzerland","x":499.5,"y":124.7},{"code":"lu","de":"Luxemburg","en":"Luxembourg","x":494.1,"y":115.6},{"code":"be","de":"Belgien","en":"Belgium","x":490.8,"y":112.9},{"code":"nl","de":"Niederlande","en":"Netherlands","x":492.8,"y":108},{"code":"pt","de":"Portugal","en":"Portugal","x":459.9,"y":146.9},{"code":"es","de":"Spanien","en":"Spain","x":471,"y":144.7},{"code":"ie","de":"Irland","en":"Ireland","x":461.4,"y":105.4},{"code":"nc","de":"Neukaledonien","en":"New Caledonia","x":917.3,"y":337.5},{"code":"sb","de":"Salomoninseln","en":"Solomon Is.","x":910.2,"y":298.7},{"code":"nz","de":"Neuseeland","en":"New Zealand","x":906.3,"y":399.5},{"code":"au","de":"Australien","en":"Australia","x":830.9,"y":351.3},{"code":"lk","de":"Sri Lanka","en":"Sri Lanka","x":697.1,"y":247},{"code":"cn","de":"China","en":"China","x":741.3,"y":157.4},{"code":"tw","de":"Taiwan","en":"Taiwan","x":797.9,"y":196.7},{"code":"it","de":"Italien","en":"Italy","x":510,"y":137.3},{"code":"dk","de":"Dänemark","en":"Denmark","x":502.5,"y":96.9},{"code":"uk","de":"Großbritannien","en":"United Kingdom","x":473.5,"y":103.4},{"code":"is","de":"Island","en":"Iceland","x":440.2,"y":71.3},{"code":"az","de":"Aserbaidschan","en":"Azerbaijan","x":598.3,"y":145},{"code":"ge","de":"Georgien","en":"Georgia","x":587.2,"y":139},{"code":"ph","de":"Philippinen","en":"Philippines","x":809.4,"y":234.3},{"code":"my","de":"Malaysia","en":"Malaysia","x":775.9,"y":259.4},{"code":"bn","de":"Brunei Darussalam","en":"Brunei","x":789.9,"y":256.4},{"code":"si","de":"Slowenien","en":"Slovenia","x":516.1,"y":126.7},{"code":"fi","de":"Finnland","en":"Finland","x":535.9,"y":73.3},{"code":"sk","de":"Slowakei","en":"Slovakia","x":526.5,"y":118.8},{"code":"cz","de":"Tschechien","en":"Czechia","x":516.3,"y":115.6},{"code":"er","de":"Eritrea","en":"Eritrea","x":583.2,"y":222.8},{"code":"jp","de":"Japan","en":"Japan","x":826.7,"y":153.3},{"code":"py","de":"Paraguay","en":"Paraguay","x":326.4,"y":343.8},{"code":"ye","de":"Jemen","en":"Yemen","x":606.8,"y":221.3},{"code":"sa","de":"Saudi-Arabien","en":"Saudi Arabia","x":596.9,"y":195.6},{"code":"cy","de":"Zypern","en":"Cyprus","x":564,"y":161.6},{"code":"ma","de":"Marokko","en":"Morocco","x":458,"y":177.5},{"code":"eg","de":"Ägypten","en":"Egypt","x":557.9,"y":188.1},{"code":"ly","de":"Libyen","en":"Libya","x":526.9,"y":186.6},{"code":"et","de":"Äthiopien","en":"Ethiopia","x":586.3,"y":244},{"code":"dj","de":"Dschibuti","en":"Djibouti","x":594,"y":234.2},{"code":"ug","de":"Uganda","en":"Uganda","x":567.3,"y":267},{"code":"rw","de":"Ruanda","en":"Rwanda","x":560.7,"y":277.3},{"code":"ba","de":"Bosnien und Herzegowina","en":"Bosnia and Herz.","x":523.5,"y":132.7},{"code":"mk","de":"Nordmazedonien","en":"Macedonia","x":533.6,"y":140.7},{"code":"rs","de":"Serbien","en":"Serbia","x":530.8,"y":132.6},{"code":"me","de":"Montenegro","en":"Montenegro","x":527.4,"y":137},{"code":"tt","de":"Trinidad und Tobago","en":"Trinidad and Tobago","x":315.3,"y":238.4},{"code":"ss","de":"Südsudan","en":"S. Sudan","x":561.3,"y":248.2}];
 const landName=id=>id==='all'?'Ganze Welt':((lands.find(l=>l.id===id)||{}).name||(LN.find(l=>l.code===id)||{}).de||String(id).toUpperCase());
 const inLand=n=>land==='all'||n.land===land;
-const NEON={pol:'#ff3d7f',spo:'#39ff14',fin:'#ffe600',kry:'#c04dff',nat:'#00f0ff',tec:'#2d9bff',krg:'#ff4040'};
-const hex={krg:'#9b1c31',pol:'#e8344e',spo:'#18a058',fin:'#f2a20c',kry:'#8b3dff',nat:'#0aa3a3',tec:'#2563eb'};
+const NEON={pol:'#ff3d7f',spo:'#39ff14',fin:'#ffe600',kry:'#c04dff',nat:'#00f0ff',tec:'#2d9bff',krg:'#ff4040',gms:'#ff4dff',mus:'#ff9a3d'};
+const hex={krg:'#9b1c31',pol:'#e8344e',spo:'#18a058',fin:'#f2a20c',kry:'#8b3dff',nat:'#0aa3a3',tec:'#2563eb',gms:'#c026d3',mus:'#ea580c'};
 const scenes={
 krg:'<path d="M160 40 110 60v45c0 38 24 66 50 78 26-12 50-40 50-78V60z" fill="#fff" opacity=".92"/><path d="M160 58v108c-18-9-34-31-34-60V72z" fill="#000" opacity=".12"/>',
 ship:'<path d="M40 150h240l-28 42H72z" fill="#fff"/><rect x="70" y="112" width="34" height="38" fill="#fff" opacity=".85"/><rect x="108" y="112" width="34" height="38" fill="#fff" opacity=".7"/><rect x="146" y="112" width="34" height="38" fill="#fff" opacity=".85"/><rect x="88" y="76" width="34" height="36" fill="#fff" opacity=".7"/><rect x="200" y="84" width="40" height="66" fill="#fff" opacity=".9"/><path d="M0 205c30-10 50 10 80 0s50 10 80 0 50 10 80 0 50 10 80 0v35H0z" fill="#000" opacity=".2"/>',
@@ -1134,6 +1362,7 @@ const MOTIVE=[
 ];
 const SUBMOTIV={cyber:'cloud',gadg:'social',mob:'car',start:'rocket',bb:'basket',nfl:'amfoot',eh:'puck',darts:'darts',hb:'handball',fb:'spo',wahl:'ballot',ukr:'krg',nah:'krg',sud:'krg',mya:'krg',konf:'krg',raum:'rocket',gam:'gamepad',inet:'social',reg:'cloud',unt:'factory',wirt:'money',boe:'fin',kli:'fire',aus:'globe',deu:'pol'};
 const MOTIVE_RX=MOTIVE.map(([k,ws])=>[k,new RegExp('(^|[^a-zäöüß])('+ws.map(w=>w.trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','i')]);
+scenes.gms=scenes.gms||scenes.gamepad;scenes.mus=scenes.mus||scenes.music;
 function sceneFor(n){const t=' '+(n.t||'').toLowerCase()+' ';for(const [k,rx] of MOTIVE_RX){if(rx.test(t))return k}return SUBMOTIV[n.s]||n.sub||n.cat}
 function pic(n,seed,wide){
  const key=n.sub||n.cat,c=hex[key];let s=seed*7919+13;const rnd=()=>(s=s*16807%2147483647)/2147483647;
@@ -1144,9 +1373,9 @@ function pic(n,seed,wide){
 
 // ---------- Sprache der Oberfläche ----------
 const I18N={
- de:{h1:'Die Welt in Farben',readall:'Top-Meldungen vorlesen',top:'Top-Storys',map:'Nachrichten auf der Weltkarte',cmp:'Ein Thema, viele Blickwinkel',nl:'Der Tag in 5 Minuten',login:'Anmelden',ticker:'Live-Ticker',tickersub:'Neueste Meldungen aller Quellen',videos:'Videos',vidnote:'Wird erst beim Klick von YouTube geladen',neueste:'Neueste',fuerdich:'Für dich',alle:'Alle',allemeld:'Alle Meldungen',land:'Land:',vorlesen:'Vorlesen',teilen:'Teilen',uebersetzen:'Übersetzen',merken:'Merken',gemerkt:'Gemerkt',ohnegewaehr:'ohne Gewähr',staat:'Staatsmedium',suche:'Nachrichten durchsuchen',meist:'Meistberichtet:',disc:'Alle Meldungen stammen von den genannten Quellen und sind <b>ohne Gewähr</b>. Weltblick prüft sie nicht selbst, zeigt nur Schlagzeile und Quelle und verlinkt immer auf den Originalartikel.',kopiert:'Link kopiert',quelle:'Quelle',fotos:'Fotos',erde:'Erde',Politik:'Politik',Sport:'Sport',Finanzen:'Finanzen',Natur:'Natur',Technologie:'Technologie',livetv:'Live-TV',livetvnote:'Links zu den offiziellen Livestreams der Sender',lage:'Lagekarte: aktuelle Kriege',lagenote:'Punkte zeigen Orte, über die unsere Quellen berichten – je größer, desto mehr Meldungen. Keine Frontverläufe, alle Angaben ohne Gewähr.',globus:'Globus',karte:'Karte',lticker:'Live-Ticker Kriege',anpassen:'Seite anpassen',Krieg:'Krieg'},
- en:{h1:'The world in colour',readall:'Read top stories aloud',top:'Top stories',map:'News on the world map',cmp:'One story, many angles',nl:'Your day in 5 minutes',login:'Sign in',ticker:'Live ticker',tickersub:'Latest headlines from all sources',videos:'Videos',vidnote:'Loaded from YouTube only after you click',neueste:'Latest',fuerdich:'For you',alle:'All',allemeld:'All news',land:'Country:',vorlesen:'Listen',teilen:'Share',uebersetzen:'Translate',merken:'Save',gemerkt:'Saved',ohnegewaehr:'unverified',staat:'State media',suche:'Search news',meist:'Most covered:',disc:'All headlines come from the sources named and are <b>unverified</b>. Weltblick does not check them, shows only headline and source, and always links to the original article.',kopiert:'Link copied',quelle:'Source',fotos:'Photos',erde:'Globe',Politik:'Politics',Sport:'Sport',Finanzen:'Finance',Natur:'Nature',Technologie:'Technology',livetv:'Live TV',livetvnote:'Links to the channels’ official live streams',lage:'Situation map: current wars',lagenote:'Dots show places our sources report on – the larger, the more reports. No front lines; all information unverified.',globus:'Globe',karte:'Map',lticker:'Live ticker: wars',anpassen:'Customise page',Krieg:'War'},
- tr:{h1:'Renklerle dünya',readall:'Öne çıkanları sesli oku',top:'Öne çıkanlar',map:'Dünya haritasında haberler',cmp:'Bir konu, birçok bakış',nl:'5 dakikada günün özeti',login:'Giriş yap',ticker:'Canlı akış',tickersub:'Tüm kaynaklardan son haberler',videos:'Videolar',vidnote:'YouTube yalnızca tıklayınca yüklenir',neueste:'En yeni',fuerdich:'Senin için',alle:'Tümü',allemeld:'Tüm haberler',land:'Ülke:',vorlesen:'Dinle',teilen:'Paylaş',uebersetzen:'Çevir',merken:'Kaydet',gemerkt:'Kaydedildi',ohnegewaehr:'doğrulanmamış',staat:'Devlet medyası',suche:'Haber ara',meist:'En çok haber:',disc:'Tüm başlıklar belirtilen kaynaklardan gelir ve <b>doğrulanmamıştır</b>. Weltblick bunları kontrol etmez, yalnızca başlık ve kaynağı gösterir ve her zaman orijinal habere bağlantı verir.',kopiert:'Bağlantı kopyalandı',quelle:'Kaynak',fotos:'Fotoğraflar',erde:'Dünya',Politik:'Siyaset',Sport:'Spor',Finanzen:'Finans',Natur:'Doğa',Technologie:'Teknoloji',livetv:'Canlı TV',livetvnote:'Kanalların resmi canlı yayınlarına bağlantılar',lage:'Durum haritası: güncel savaşlar',lagenote:'Noktalar kaynaklarımızın haber yaptığı yerleri gösterir; büyüdükçe haber sayısı artar. Cephe hattı yoktur, tüm bilgiler doğrulanmamıştır.',globus:'Küre',karte:'Harita',lticker:'Canlı akış: savaşlar',anpassen:'Sayfayı düzenle',Krieg:'Savaş'}
+ de:{h1:'Die Welt in Farben',readall:'Top-Meldungen vorlesen',top:'Top-Storys',map:'Nachrichten auf der Weltkarte',cmp:'Ein Thema, viele Blickwinkel',nl:'Der Tag in 5 Minuten',login:'Anmelden',ticker:'Live-Ticker',tickersub:'Neueste Meldungen aller Quellen',videos:'Videos',vidnote:'Wird erst beim Klick von YouTube geladen',neueste:'Neueste',fuerdich:'Für dich',alle:'Alle',allemeld:'Alle Meldungen',land:'Land:',vorlesen:'Vorlesen',teilen:'Teilen',uebersetzen:'Übersetzen',merken:'Merken',gemerkt:'Gemerkt',ohnegewaehr:'ohne Gewähr',staat:'Staatsmedium',suche:'Nachrichten durchsuchen',meist:'Meistberichtet:',disc:'Alle Meldungen stammen von den genannten Quellen und sind <b>ohne Gewähr</b>. Weltblick prüft sie nicht selbst, zeigt nur Schlagzeile und Quelle und verlinkt immer auf den Originalartikel.',kopiert:'Link kopiert',quelle:'Quelle',fotos:'Fotos',erde:'Erde',Politik:'Politik',Sport:'Sport',Finanzen:'Finanzen',Natur:'Natur',Technologie:'Technologie',Games:'Games',Musik:'Musik',livetv:'Live-TV',livetvnote:'Links zu den offiziellen Livestreams der Sender',lage:'Lagekarte: aktuelle Kriege',lagenote:'Punkte zeigen Orte, über die unsere Quellen berichten – je größer, desto mehr Meldungen. Keine Frontverläufe, alle Angaben ohne Gewähr.',globus:'Globus',karte:'Karte',lticker:'Live-Ticker Kriege',anpassen:'Seite anpassen',Krieg:'Krieg'},
+ en:{h1:'The world in colour',readall:'Read top stories aloud',top:'Top stories',map:'News on the world map',cmp:'One story, many angles',nl:'Your day in 5 minutes',login:'Sign in',ticker:'Live ticker',tickersub:'Latest headlines from all sources',videos:'Videos',vidnote:'Loaded from YouTube only after you click',neueste:'Latest',fuerdich:'For you',alle:'All',allemeld:'All news',land:'Country:',vorlesen:'Listen',teilen:'Share',uebersetzen:'Translate',merken:'Save',gemerkt:'Saved',ohnegewaehr:'unverified',staat:'State media',suche:'Search news',meist:'Most covered:',disc:'All headlines come from the sources named and are <b>unverified</b>. Weltblick does not check them, shows only headline and source, and always links to the original article.',kopiert:'Link copied',quelle:'Source',fotos:'Photos',erde:'Globe',Politik:'Politics',Sport:'Sport',Finanzen:'Finance',Natur:'Nature',Technologie:'Technology',Games:'Games',Musik:'Music',livetv:'Live TV',livetvnote:'Links to the channels’ official live streams',lage:'Situation map: current wars',lagenote:'Dots show places our sources report on – the larger, the more reports. No front lines; all information unverified.',globus:'Globe',karte:'Map',lticker:'Live ticker: wars',anpassen:'Customise page',Krieg:'War'},
+ tr:{h1:'Renklerle dünya',readall:'Öne çıkanları sesli oku',top:'Öne çıkanlar',map:'Dünya haritasında haberler',cmp:'Bir konu, birçok bakış',nl:'5 dakikada günün özeti',login:'Giriş yap',ticker:'Canlı akış',tickersub:'Tüm kaynaklardan son haberler',videos:'Videolar',vidnote:'YouTube yalnızca tıklayınca yüklenir',neueste:'En yeni',fuerdich:'Senin için',alle:'Tümü',allemeld:'Tüm haberler',land:'Ülke:',vorlesen:'Dinle',teilen:'Paylaş',uebersetzen:'Çevir',merken:'Kaydet',gemerkt:'Kaydedildi',ohnegewaehr:'doğrulanmamış',staat:'Devlet medyası',suche:'Haber ara',meist:'En çok haber:',disc:'Tüm başlıklar belirtilen kaynaklardan gelir ve <b>doğrulanmamıştır</b>. Weltblick bunları kontrol etmez, yalnızca başlık ve kaynağı gösterir ve her zaman orijinal habere bağlantı verir.',kopiert:'Bağlantı kopyalandı',quelle:'Kaynak',fotos:'Fotoğraflar',erde:'Dünya',Politik:'Siyaset',Sport:'Spor',Finanzen:'Finans',Natur:'Doğa',Technologie:'Teknoloji',Games:'Oyun',Musik:'Müzik',livetv:'Canlı TV',livetvnote:'Kanalların resmi canlı yayınlarına bağlantılar',lage:'Durum haritası: güncel savaşlar',lagenote:'Noktalar kaynaklarımızın haber yaptığı yerleri gösterir; büyüdükçe haber sayısı artar. Cephe hattı yoktur, tüm bilgiler doğrulanmamıştır.',globus:'Küre',karte:'Harita',lticker:'Canlı akış: savaşlar',anpassen:'Sayfayı düzenle',Krieg:'Savaş'}
 };
 let LANG='de';try{LANG=localStorage.getItem('wb-lang')||'de'}catch(e){}
 if(!I18N[LANG])LANG='de';
@@ -1190,7 +1419,7 @@ renderLands();
 // ---------- Krisen-Ampel und Webcams ----------
 var CAMS={de:'deutschland',at:'austria',ch:'schweiz',it:'italia',es:'espana',fr:'france',uk:'united-kingdom',nl:'netherlands',gr:'ellada',pt:'portugal',hr:'hrvatska',cz:'czech-republic',hu:'hungary',pl:'poland',no:'norge',ie:'ireland',is:'iceland',mt:'malta',cy:'cyprus',ro:'romania',bg:'bulgaria',al:'albania',si:'slovenija',us:'united-states',ca:'canada',mx:'mexico',br:'brasil',ar:'argentina',cl:'chile',pe:'peru',za:'south-africa',ma:'morocco',ke:'kenya',sn:'senegal',il:'israel',jo:'jordan',tr:'turkey',cn:'china',th:'thailand',vn:'vietnam',ph:'philippines',lk:'sri-lanka',mv:'maldives',au:'australia'};
 function renderAmpel(){
- const el=document.getElementById('ampList'),cg=document.getElementById('camGrid');if(!el||!cg)return;
+ const el=document.getElementById('ampList')||document.createElement('div'),cg=document.getElementById('camGrid');if(!cg)return;
  const all={},krg={};news.forEach(n=>{if(!n.land||n.land==='all')return;all[n.land]=(all[n.land]||0)+1;if(n.cat==='krg')krg[n.land]=(krg[n.land]||0)+1});
  const lv=c=>{const k=krg[c]||0;return k>=8||(k>=3&&k/all[c]>=.25)?'rot':k>=1?'gelb':'gruen'};
  const rk={rot:0,gelb:1,gruen:2};const hot=Object.keys(krg).sort((a,b)=>rk[lv(a)]-rk[lv(b)]||krg[b]-krg[a]||all[b]-all[a]);
@@ -1198,11 +1427,16 @@ function renderAmpel(){
  const rows=hot.concat(calm).slice(0,12);
  const txt={rot:'viele Krisenmeldungen',gelb:'einzelne Krisenmeldungen',gruen:'keine Krisenmeldungen'};
  el.innerHTML=rows.length?rows.map(c=>`<button class="arow a-${lv(c)}${land===c?' sel':''}" data-land="${c}"><i></i><span>${esc(landName(c))}</span><em>${txt[lv(c)]}</em><b>${krg[c]||0} / ${all[c]}</b></button>`).join(''):'<p class="fxsrc">Noch keine Meldungen geladen.</p>';
- const codes=Object.keys(CAMS).sort((a,b)=>(b===land)-(a===land)||(all[b]||0)-(all[a]||0));
- cg.innerHTML=codes.map(c=>`<a class="cam${c===land?' sel':''}" href="https://www.skylinewebcams.com/de/webcam/${CAMS[c]}.html" target="_blank" rel="noopener"><span class="camdot"></span>${esc(landName(c))}</a>`).join('');
+ const REG={eu:['Europa',['de','at','ch','it','es','fr','uk','tr','nl','gr','pt','hr','cz','hu','pl','no','ie','is','mt','cy','ro','bg','al','si']],am:['Amerika',['us','ca','mx','br','ar','cl','pe']],af:['Afrika',['za','ma','ke','sn']],as:['Asien',['il','jo','cn','th','vn','ph','lk','mv','au']]};
+ if(!window.__camReg){window.__camReg='eu';for(const k in REG)if(REG[k][1].includes(land))window.__camReg=k}
+ const tb=document.getElementById('camTabs');if(tb)tb.innerHTML=Object.entries(REG).map(([k,[n,l]])=>`<button data-r="${k}" aria-pressed="${k===window.__camReg}">${n}<em>${l.length}</em></button>`).join('');
+ const codes=REG[window.__camReg][1].slice().sort((a,b)=>(b===land)-(a===land));
+ cg.innerHTML=codes.map(c=>`<a class="cam${c===land?' sel':''}" href="https://www.skylinewebcams.com/de/webcam/${CAMS[c]}.html" target="_blank" rel="noopener"><span class="camcc">${c==='uk'?'GB':c.toUpperCase()}</span><span>${esc(({mt:'Malta',mv:'Malediven',cy:'Zypern',sn:'Senegal',lk:'Sri Lanka',uk:'Großbritannien',cz:'Tschechien'})[c]||landName(c))}</span></a>`).join('');
 }
-document.getElementById('ampList').addEventListener('click',e=>{const b=e.target.closest('.arow');if(!b)return;clearSearch();land=b.dataset.land;try{localStorage.setItem('wb-land',land)}catch(err){}renderLands();render();renderRail();dispatchEvent(new Event('wb-news'));document.getElementById('listTitle').scrollIntoView({behavior:'smooth'})});
+(document.getElementById('ampList')||document.createElement('div')).addEventListener('click',e=>{const b=e.target.closest('.arow');if(!b)return;clearSearch();land=b.dataset.land;try{localStorage.setItem('wb-land',land)}catch(err){}renderLands();render();renderRail();dispatchEvent(new Event('wb-news'));document.getElementById('listTitle').scrollIntoView({behavior:'smooth'})});
 addEventListener('wb-news',renderAmpel);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cs]');if(!b)return;const g=document.getElementById('camGrid');g.scrollBy({left:+b.dataset.cs*g.clientWidth*.8,behavior:'smooth'})});
+(document.getElementById('camTabs')||document.createElement('div')).addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b){window.__camReg=b.dataset.r;renderAmpel()}});
 landsEl.addEventListener('click',()=>setTimeout(renderAmpel,0));landsEl.addEventListener('change',()=>setTimeout(renderAmpel,0));
 renderAmpel();
 function renderWall(){
@@ -1213,12 +1447,25 @@ function renderWall(){
  }).join('');
 }
 const subrow=document.getElementById('subrow');
+var SUBICON={mix:'🗞️',gms:'🎮',mus:'🎵',kons:'🕹️',pcg:'🖥️',mobg:'📲',esp:'🏆',test:'⭐',indu:'🏢',pop:'🎤',rock:'🎸',hip:'🎧',live:'🎪',klas:'🎻',musa:'🎶',pol:'🏛️',spo:'🏟️',fin:'💶',nat:'🌿',krg:'⚠️',tec:'💡',deu:'🇩🇪',aus:'🌍',wahl:'🗳️',eu:'🇪🇺',fb:'⚽',bb:'🏀',nfl:'🏈',hb:'🤾',eh:'🏒',darts:'🎯',f1:'🏎️',ten:'🎾',wirt:'📊',unt:'🏢',boe:'📈',kry:'🪙',imm:'🏠',wet:'🌦️',kli:'🌡️',tie:'🐾',umw:'♻️',ukr:'📍',nah:'📍',sud:'📍',mya:'📍',konf:'🗺️',cyber:'🔐',gadg:'📱',mob:'🔋',start:'🚀',ki:'🤖',soft:'💻',inet:'🌐',reg:'⚖️',gam:'🎮',raum:'🛰️'};
 function renderSubs(){
  const c=sel&&catOf(sel);subrow.hidden=!c;if(!c)return;
  subrow.style.setProperty('--c',c.c);
- subrow.innerHTML=`<span class="lt">${c.name}:</span><button class="sc" data-s="" aria-pressed="${!sub}">Alle</button>`+c.subs.map(s=>{const k=news.filter(n=>n.cat===c.id&&n.s===s.id&&inLand(n)).length;return `<button class="sc" data-s="${s.id}" aria-pressed="${sub===s.id}"${k?'':' disabled'}>${s.name}${k?`<em>${k}</em>`:''}</button>`}).join('');
+ const all=news.filter(n=>n.cat===c.id&&inLand(n)).length;
+ const bub=(id,name,k,on)=>{const sz=Math.round(46+Math.min(26,Math.sqrt(k)*5));return `<button class="sc bub" data-s="${id}" aria-pressed="${on}"${k?'':' disabled'} style="--s:${sz}px"><span class="bc"><span class="bi">${SUBICON[id]||'•'}</span>${k?`<em>${k}</em>`:''}</span><span class="bn">${name}</span></button>`};
+ subrow.innerHTML=bub('',T('alle'),all,!sub).replace('>•<','>'+(SUBICON[c.id]||'🌐')+'<')+c.subs.map(s=>bub(s.id,s.name,news.filter(n=>n.cat===c.id&&n.s===s.id&&inLand(n)).length,sub===s.id)).join('');
 }
 subrow.addEventListener('click',e=>{const b=e.target.closest('.sc');if(!b||b.disabled)return;sub=b.dataset.s||null;render()});
+function renderPick(items){
+ const el=document.getElementById('pickres');if(!el)return;
+ if(!sel&&!sub){el.hidden=true;el.innerHTML='';return}
+ const c=catOf(sel)||catOf('fin'),col=sub==='kry'?'var(--kry)':c.c,neon=NEON[sub==='kry'?'kry':c.id];
+ const b=bundleItems(items.slice()),top=b.slice(0,6),name=sub?subName(sub):T(c.name);
+ el.hidden=false;el.style.setProperty('--c',col);el.style.setProperty('--neon',neon);
+ if(!top.length){el.innerHTML=`<div class="pkempty">Gerade keine Meldungen zu ${esc(name)}${land!=='all'?' in '+esc(landName(land)):''}.</div>`;return}
+ el.innerHTML=`<div class="pkgrid">${top.map(n=>{const k=news.indexOf(n);return `<a class="pk" href="${esc(n.url)}" target="_blank" rel="noopener" data-track="${k}"><span class="pkimg">${pic(n,k+1)}</span><span class="pkt"><b>${clubBadges(n)}${esc(n.t)}</b><em>${esc(n.src)} · ${ago(n.m)}${n._dup&&n._dup.length?` · +${n._dup.length} ${n._dup.length===1?'Quelle':'Quellen'}`:''}</em></span></a>`}).join('')}</div>${b.length>6?`<button class="pkmore" id="pkMore">Alle ${items.length} Meldungen zu ${esc(name)} ansehen ↓</button>`:''}`;
+}
+document.addEventListener('click',e=>{if(e.target.closest('#pkMore')){document.getElementById('listTitle').scrollIntoView({behavior:'smooth'})}});
 function renderList(){
  renderSubs();
  let items=news.filter(n=>inLand(n)&&(!sel||n.cat===sel)&&(!sub||n.s===sub));
@@ -1230,7 +1477,7 @@ function renderList(){
  title.style.color=sub==='kry'?'var(--kry)':c?c.c:'';
  reset.hidden=!sel&&!q;
  {const sc=document.getElementById('searchChip');if(sc){sc.hidden=!q;sc.textContent='Suche: „'+q+'“  ×'}}
- VIEWITEMS=items;drawList();
+ VIEWITEMS=items;drawList();renderPick(items);
 }
 const rail=document.getElementById('rail'),pips=document.getElementById('pips');
 const saved=new Set();
@@ -1245,7 +1492,7 @@ function renderRail(){
  renderRtabs(pool);
  let top;
  if(railCat)top=pool.filter(n=>n.cat===railCat).sort((a,b)=>a.m-b.m).slice(0,8);
- else top=cats.map(c=>pool.filter(n=>n.cat===c.id&&!n.sub).sort((a,b)=>a.m-b.m)[0]).concat(pool.filter(n=>n.sub==='kry').sort((a,b)=>a.m-b.m).slice(0,1)).filter(Boolean);
+ else top=cats.map(c=>pool.filter(n=>n.cat===c.id&&!n.sub&&n.s!=='mix').sort((a,b)=>a.m-b.m)[0]).concat(pool.filter(n=>n.sub==='kry').sort((a,b)=>a.m-b.m).slice(0,1)).filter(Boolean);
 
  if(!top.length)top=pool.slice(0,6);
  if(!railCat&&typeof TILEORDER!=='undefined'&&TILEORDER.length){const key=n=>n.sub||n.cat;top.sort((a,b)=>{const ia=TILEORDER.indexOf(key(a)),ib=TILEORDER.indexOf(key(b));return (ia<0?99:ia)-(ib<0?99:ib)})}
@@ -1347,7 +1594,7 @@ const mapbox=document.getElementById('mapbox'),mlist=document.getElementById('ml
 let vb=[20,22,940,395];
 function drawMap(){
  const cnt={};news.forEach(n=>{if(n.land!=='all')cnt[n.land]=(cnt[n.land]||0)+1});
- const hot=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);const col={};hot.forEach((c,i)=>col[c]=PAL[i%PAL.length]);
+ const hot=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);const col={},AMP=window.__AMP,kc={};if(AMP)news.forEach(n=>{if(n.cat==='krg'&&n.land!=='all')kc[n.land]=(kc[n.land]||0)+1});hot.forEach((c,i)=>{const k=kc[c]||0;col[c]=AMP?(k>=8||(k>=3&&k/cnt[c]>=.25)?'#ff2e4d':k?'#ffd400':'#2bd96b'):PAL[i%PAL.length]});
  const caps=CAPS.map(([n,x,y,b])=>`<g class="cap${b?' b':' sm'}" transform="translate(${x} ${y})"><title>${n}</title><g class="s"><circle r="1.7"/><text x="4" y="3.5">${n}</text></g></g>`).join('');
  const badges=hot.map(c=>{const l=LN.find(x=>x.code===c);if(!l)return '';return `<g class="cap k" data-land="${c}" style="--bc:${col[c]}" transform="translate(${l.x} ${l.y})"><title>${esc(l.de)}: ${cnt[c]} Meldungen</title><g class="s"><circle r="8" fill="${col[c]}" stroke="#07081a" stroke-width="1.5"/><text text-anchor="middle" y="3.5" class="cc">${cnt[c]}</text></g></g>`}).join('');
  mapbox.innerHTML=`<svg viewBox="${vb.join(' ')}" style="--k:${(vb[2]/940).toFixed(4)}" class="${vb[2]<700?'z':''}" role="img" aria-label="Weltkarte mit Hauptstädten und den Ländern, zu denen es Meldungen gibt">${MAP2.map(([c,d])=>cnt[c]?`<path class="hot${land===c?' sel':''}" style="--c:${col[c]}" fill="${col[c]}" data-land="${c}" d="${d}"><title>${esc(landName(c))}</title></path>`:`<path class="pl" d="${d}"/>`).join('')}${caps}${badges}</svg>`;
@@ -1407,7 +1654,7 @@ function gDraw(){
  const {W,H}=GL,r=Math.min(W,H)/2*.92*GL.k;
  GL.proj.translate([W/2,H/2]).scale(r).rotate(GL.rot);
  const cnt={};news.forEach(n=>{if(n.land!=='all')cnt[n.land]=(cnt[n.land]||0)+1});
- const hot=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);const col={};hot.forEach((c,i)=>col[c]=PAL[i%PAL.length]);
+ const hot=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]);const col={},AMP=window.__AMP,kc={};if(AMP)news.forEach(n=>{if(n.cat==='krg'&&n.land!=='all')kc[n.land]=(kc[n.land]||0)+1});hot.forEach((c,i)=>{const k=kc[c]||0;col[c]=AMP?(k>=8||(k>=3&&k/cnt[c]>=.25)?'#ff2e4d':k?'#ffd400':'#2bd96b'):PAL[i%PAL.length]});
  const ctr=[-GL.rot[0],-GL.rot[1]],vis=ll=>d3.geoDistance(ll,ctr)<1.5;
  let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Drehbarer Globus mit Ländern, zu denen es Meldungen gibt"><defs><radialGradient id="gsea" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#1f2d72"/><stop offset="1" stop-color="#0a0f33"/></radialGradient></defs><circle cx="${W/2}" cy="${H/2}" r="${r+6}" class="ghalo"/><path class="gsph" d="${GL.path({type:'Sphere'})}"/><path class="ggr" d="${GL.path(GL.grat)}"/>`;
  for(const f of GL.feats){const d=GL.path(f);if(!d)continue;if(cnt[f.code])s+=`<path class="ghot${land===f.code?' sel':''}" fill="${col[f.code]}" data-land="${f.code}" d="${d}"><title>${esc(landName(f.code))}: ${cnt[f.code]}</title></path>`;else s+=`<path class="gl" data-none="${f.code}" d="${d}"><title>${esc(landName(f.code))}</title></path>`}
@@ -1453,7 +1700,7 @@ const typsEl=document.getElementById('typs');
 function setTyp(t){typ=t;[...typsEl.children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));document.getElementById('fWeb').hidden=t!=='quelle';document.getElementById('fBud').hidden=t!=='werbung'}
 typsEl.addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTyp(b.dataset.t)});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-typ]');if(a)setTyp(a.dataset.typ);const g=e.target.closest('[data-go]');if(g){e.preventDefault();sel=g.dataset.go;sub=null;render();document.getElementById('listTitle').scrollIntoView({behavior:'smooth'})}});
-const pages=['impressum','datenschutz','kontakt'];
+const pages=['impressum','datenschutz','kontakt','unterstuetzen'];
 function route(){const id=location.hash.slice(1);pages.forEach(p=>document.getElementById('p-'+p).hidden=p!==id);if(pages.includes(id)){document.getElementById('p-'+id).scrollTop=0;document.getElementById('cmsgOk').hidden=true}}
 addEventListener('hashchange',route);route();setTyp('werbung');
 document.getElementById('cform').addEventListener('submit',e=>{e.preventDefault();document.getElementById('cmsgOk').hidden=false;e.target.reset();setTyp(typ)});
@@ -1515,6 +1762,30 @@ function bundleItems(items){
 function dupBtn(n){return n._dup&&n._dup.length?`<button class="bund" data-bk="${news.indexOf(n)}" aria-expanded="false">+${n._dup.length} ${n._dup.length===1?'Quelle':'Quellen'}</button>`:''}
 function dupList(n){return n._dup&&n._dup.length?`<div class="bexp" hidden>${n._dup.map(d=>`<a href="${esc(d.url)}" target="_blank" rel="noopener" data-track="${news.indexOf(d)}"><b>${esc(d.src)}</b><span>${esc(d.t)}</span><em>${ago(d.m)}</em></a>`).join('')}</div>`:''}
 function moreBtn(shown,total){return total>shown?`<div class="morew"><button class="moreb" id="moreB">Mehr laden <em>(${total-shown} weitere)</em></button></div>`:''}
+function paperPage(i){
+ const G=window.__PGS||[];const g=G[i];if(!g)return'';const {c,its}=g;
+ const d=new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ let li=0;its.slice(0,30).forEach((n,j)=>{if((n._dup||[]).length>(its[li]._dup||[]).length)li=j});const lead=its[li],rest=its.filter((n,j)=>j!==li).slice(0,8);
+ const link=(n,cls,inner)=>`<a class="${cls}" href="${esc(n.url)}" target="_blank" rel="noopener" data-track="${news.indexOf(n)}">${inner}</a>`;
+ return `<article class="ppage" style="--c:${c.c}">
+  <header class="pmast"><span>${esc(d)}</span><b>Weltblick</b><span>Seite ${i+1} von ${G.length}</span></header>
+  <div class="pres"><h3>${T(c.name)}</h3><em>${its.length} Meldungen</em></div>
+  ${link(lead,'plead',`<span class="pimg">${pic(lead,news.indexOf(lead)+1)}</span><span class="ptxt"><strong>${esc(lead.t)}</strong><small>${esc(lead.src)} · ${ago(lead.m)}${lead._dup&&lead._dup.length?` · +${lead._dup.length} ${lead._dup.length===1?'Quelle':'Quellen'}`:''}</small></span>`)}
+  <div class="pcols">${rest.map(n=>link(n,'pitem',`<strong>${esc(n.t)}</strong><small>${esc(n.src)} · ${ago(n.m)}</small>`)).join('')}</div>
+  <footer class="pfoot">${its.length>9?`<button class="tmore" data-more="${c.id}">Alle ${its.length} Meldungen zu ${T(c.name)} →</button>`:'<span></span>'}<span>Blättern mit ‹ › oder wischen</span></footer>
+ </article>`}
+function paperGo(to,dir){const G=window.__PGS||[];if(!G.length)return;to=(to+G.length)%G.length;if(to===window.__PG)return;
+ const sh=document.getElementById('psheet');if(!sh)return;const old=sh.firstElementChild;
+ window.__PG=to;document.querySelectorAll('.ptabs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.pg===to));
+ const tab=document.querySelector(`.ptabs button[data-pg="${to}"]`);if(tab)tab.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+ const nw=document.createElement('div');nw.innerHTML=paperPage(to);const np=nw.firstElementChild;
+ if(!old||matchMedia('(prefers-reduced-motion: reduce)').matches){sh.innerHTML='';sh.appendChild(np);return}
+ old.classList.add(dir>0?'flip-out-l':'flip-out-r');np.classList.add(dir>0?'flip-in-r':'flip-in-l');sh.appendChild(np);
+ setTimeout(()=>{old.remove();np.classList.remove('flip-in-r','flip-in-l')},520)}
+document.addEventListener('click',e=>{const t=e.target.closest('.ptabs [data-pg]');if(t){paperGo(+t.dataset.pg,+t.dataset.pg>window.__PG?1:-1);return}const n=e.target.closest('.pnav');if(n)paperGo(window.__PG+ +n.dataset.dir,+n.dataset.dir)});
+(()=>{let sx=null,sy=0;document.addEventListener('touchstart',e=>{if(e.target.closest('#psheet')){sx=e.touches[0].clientX;sy=e.touches[0].clientY}},{passive:true});
+document.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)paperGo(window.__PG+(dx<0?1:-1),dx<0?1:-1)},{passive:true});
+document.addEventListener('keydown',e=>{if(!document.getElementById('psheet')||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;const r=document.getElementById('psheet').getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;if(e.key==='ArrowRight')paperGo(window.__PG+1,1);if(e.key==='ArrowLeft')paperGo(window.__PG-1,-1)})})();
 function drawList(){
  const items=bundleItems(VIEWITEMS||[]);if(!VIEW)VIEW='themen';if(!LIMIT)LIMIT=12;
  document.querySelectorAll('.viewb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===VIEW));
@@ -1523,7 +1794,9 @@ function drawList(){
  const filtered=!!(sel||sub||q);
  if(VIEW==='themen'&&!filtered){
   const groups=cats.map(c=>({c,its:items.filter(n=>n.cat===c.id&&!n.sub)})).concat([{c:{id:'kry',name:'Krypto',c:'var(--kry)'},its:items.filter(n=>n.sub==='kry')}]).filter(g=>g.its.length);
-  list.innerHTML=groups.map(({c,its})=>`<section class="tblock" style="--c:${c.c};--neon:${NEON[c.id]}"><header><h3 class="nlab">${T(c.name)}</h3><span>${its.length}</span></header><ol>${its.slice(0,5).map(rowHTML).join('')}</ol>${its.length>5?`<button class="tmore" data-more="${c.id}">Mehr ${T(c.name)} →</button>`:''}</section>`).join('');
+  groups.forEach(g=>{if(g.c.id==='pol')g.its=g.its.filter(n=>n.s!=='mix')});const mixI=items.filter(n=>n.cat==='pol'&&n.s==='mix');if(mixI.length)groups.push({c:{id:'mix',name:'Vermischtes',c:'#9aa3c7'},its:mixI});
+  list.className='news v-paper';window.__PGS=groups;if(typeof window.__PG!=='number'||window.__PG>=groups.length)window.__PG=0;
+  list.innerHTML=`<div class="paper"><nav class="ptabs">${groups.map(({c},i)=>`<button data-pg="${i}" style="--c:${c.c}" aria-pressed="${i===window.__PG}">${T(c.name)}</button>`).join('')}</nav><div class="pstage"><button class="pnav prev" data-dir="-1" aria-label="Vorherige Seite">‹</button><div class="psheet" id="psheet">${paperPage(window.__PG)}</div><button class="pnav next" data-dir="1" aria-label="Nächste Seite">›</button></div></div>`;
   return}
  const shown=items.slice(0,LIMIT);
  if(VIEW==='kompakt'){list.innerHTML=`<ol class="clist">${shown.map(rowHTML).join('')}</ol>`+moreBtn(shown.length,items.length);return}
@@ -1532,7 +1805,7 @@ function drawList(){
   const grp=n=>{if(n.m<60)return 'Letzte Stunde';const d=new Date(Date.parse(n.d)).toDateString();return d===today?'Heute':d===yest?'Gestern':'Älter'};
   const order=['Letzte Stunde','Heute','Gestern','Älter'];const by={};shown.forEach(n=>(by[grp(n)]=by[grp(n)]||[]).push(n));
   list.innerHTML=order.filter(g=>by[g]).map(g=>`<section class="zblock"><h3 class="zhead">${g}<em>${by[g].length}</em></h3><div class="zgrid">${by[g].map(cardHTML).join('')}</div></section>`).join('')+moreBtn(shown.length,items.length);return}
- list.innerHTML=`<div class="zgrid">${shown.map(cardHTML).join('')}</div>`+moreBtn(shown.length,items.length);
+ list.className='news v-zeit';list.innerHTML=`<div class="zgrid">${shown.map(cardHTML).join('')}</div>`+moreBtn(shown.length,items.length);
 }
 list.addEventListener('click',e=>{
  const bb=e.target.closest('.bund');if(bb){const box=bb.closest('.crow,.item').querySelector('.bexp');if(box){box.hidden=!box.hidden;bb.setAttribute('aria-expanded',!box.hidden)}return}
@@ -1812,8 +2085,8 @@ async function loadNews(){
   const r=await fetch('news.json?'+Date.now(),{cache:'no-store'});if(!r.ok)return;
   const d=await r.json();if(!d||!Array.isArray(d.items)||!d.items.length)return;
   const now=Date.now();
-  news.length=0;d.items.forEach(x=>{if(x&&x.t&&x.url&&x.cat){x.m=Math.max(1,Math.round((now-Date.parse(x.d))/60000));if(!x.land)x.land='all';news.push(x)}});
-  if(d.kurse&&d.kurse.daten&&window.__fxSet)window.__fxSet(d.kurse);if(Array.isArray(d.videos))VIDEOS=d.videos;if(Array.isArray(d.bilder)){BILDER=d.bilder.filter(b=>b&&b.url);applyBg()}
+  news.length=0;d.items.forEach(x=>{if(x&&x.t&&x.url&&x.cat){if(Date.parse(x.d)-now>15*60000)x.future=1;x.m=Math.max(1,Math.round((now-Date.parse(x.d))/60000));if(x.cat==='tec'&&x.s==='gam'){x.cat='gms';x.s=''}if(!x.land)x.land='all';if(!x.future)news.push(x)}});
+  if(d.kurse&&d.kurse.daten&&window.__fxSet)window.__fxSet(d.kurse);if(window.__sportSet)window.__sportSet(d.sport);if(Array.isArray(d.videos))VIDEOS=d.videos;if(Array.isArray(d.bilder)){BILDER=d.bilder.filter(b=>b&&b.url);applyBg()}
   renderLands();render();renderRail();dispatchEvent(new Event('wb-news'));
   const t=new Date(d.updated);
   noteEl.textContent='Die Meldungen kommen automatisch von '+(d.quellen||[]).join(', ')+' (zuletzt aktualisiert '+t.toLocaleString('de-DE',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})+' Uhr), jeweils mit Link zum Originalartikel. Börsenkurse, Wetter, Eilmeldung und Quellenvergleich sind noch Beispiele.';
@@ -1835,16 +2108,15 @@ const rate=c=>c==='EUR'?1:(FX.kurse[c]||[])[0];
 function spark(a){const v=a.slice(0,22).reverse();if(v.length<2)return'';const mn=Math.min(...v),mx=Math.max(...v),w=80,hh=22,r=mx-mn||1;const pts=v.map((y,i)=>(i/(v.length-1)*w).toFixed(1)+','+(hh-2-(y-mn)/r*(hh-4)).toFixed(1)).join(' ');const up=v[v.length-1]>=v[0];return `<svg width="${w}" height="${hh}" viewBox="0 0 ${w} ${hh}" aria-hidden="true"><polyline points="${pts}" fill="none" stroke="${up?'#39ff14':'#ff2e88'}" stroke-width="1.6" stroke-linejoin="round"/></svg>`}
 function fill(){
  const cs=['EUR',...Object.keys(FX.kurse)];
- [$('fxFrom'),$('fxTo')].forEach((s,i)=>{const v=s.value||(i?'USD':'EUR');s.innerHTML=cs.map(c=>`<option value="${c}">${c} · ${FXN[c]||c}</option>`).join('');s.value=cs.includes(v)?v:(i?'USD':'EUR')});
- $('fxBody').innerHTML=Object.keys(FX.kurse).map(c=>{const a=FX.kurse[c],p=a[1]?(a[0]-a[1])/a[1]*100:0,up=p>=0;return `<tr data-c="${c}"><td><b>${c}</b></td><td>${FXN[c]||''}</td><td>${nf(a[0],dec(a[0]))}</td><td class="${up?'up':'dn'}">${up?'▲':'▼'} ${nf(Math.abs(p),2)} %</td><td>${spark(a)}</td></tr>`}).join('');
+ [$('fxFrom'),$('fxTo')].forEach((s,i)=>{const v=s.value||(i?'USD':'EUR');s.innerHTML=cs.map(c=>`<option value="${c}" title="${FXN[c]||c}">${c}</option>`).join('');s.value=cs.includes(v)?v:(i?'USD':'EUR')});
+ const one=Object.keys(FX.kurse).map(c=>{const a=FX.kurse[c],p=a[1]?(a[0]-a[1])/a[1]*100:0,up=p>=0;return `<span title="${FXN[c]||c}"><b>EUR/${c}</b>${nf(a[0],dec(a[0]))}<em class="${up?'up':'dn'}">${up?'▲':'▼'} ${nf(Math.abs(p),2)} %</em></span>`}).join('');$('fxRun').innerHTML=one+one;
  const d=new Date(FX.daten[0]+'T12:00:00');
- $('fxStand').textContent='EZB-Referenzkurse vom '+d.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ $('fxStand').textContent='EZB-Kurs vom '+d.toLocaleDateString('de-DE',{day:'numeric',month:'numeric',year:'numeric'})+' · ohne Gewähr';
  calc();if(window.__fxTick)window.__fxTick(FX);
 }
-function calc(){const a=parseFloat($('fxAmt').value)||0,f=$('fxFrom').value,t=$('fxTo').value,rf=rate(f),rt=rate(t);if(!rf||!rt){$('fxRes').textContent='–';return}const r=rt/rf,v=a*r;$('fxRes').textContent=nf(a,2)+' '+f+' = '+nf(v,v>=1000?2:dec(v||1))+' '+t;$('fxRate').textContent='1 '+f+' = '+nf(r,dec(r))+' '+t}
+function calc(){const a=parseFloat($('fxAmt').value)||0,f=$('fxFrom').value,t=$('fxTo').value,rf=rate(f),rt=rate(t);if(!rf||!rt){$('fxRes').textContent='–';return}const r=rt/rf,v=a*r;$('fxRes').textContent='= '+nf(v,v>=1000?2:dec(v||1))+' '+t}
 ['fxAmt','fxFrom','fxTo'].forEach(id=>$(id).addEventListener('input',calc));
 $('fxSwap').addEventListener('click',()=>{const f=$('fxFrom').value;$('fxFrom').value=$('fxTo').value;$('fxTo').value=f;calc()});
-$('fxBody').addEventListener('click',e=>{const tr=e.target.closest('tr');if(!tr)return;$('fxFrom').value='EUR';$('fxTo').value=tr.dataset.c;calc();$('fxRes').scrollIntoView({behavior:'smooth',block:'center'})});
 window.__fxSet=k=>{if(k&&k.kurse&&k.daten&&k.daten.length){FX=k;fill()}};
 fill();
 }
@@ -1861,5 +2133,77 @@ if(GOAT&&/github\.io$|weltblick/i.test(location.hostname)){
  const show=async()=>{const t=await get(''),w=await get('?start=week');if(t==null)return;document.getElementById('vTot').textContent=String(t).replace(/,/g,'.');document.getElementById('vWk').textContent=w!=null?'· '+String(w).replace(/,/g,'.')+' diese Woche':'';document.getElementById('visit').hidden=false};
  show();setInterval(show,15*60*1000);
 }
+}
+</script>
+<script>
+// ---------- Musik-Charts (offizielle Spotify-Playlists, Zwei-Klick-Lösung) ----------
+{
+const CH=[['all','Welt','37i9dQZEVXbMDoHDwVN2tF'],['de','Deutschland','37i9dQZEVXbJiZcmkrIHGU'],['at','Österreich','37i9dQZEVXbKNHh6NIXu36'],['ch','Schweiz','37i9dQZEVXbJiyhoAPEfMK'],['tr','Türkei','37i9dQZEVXbIVYVBNw9D5K'],['us','USA','37i9dQZEVXbLRQDuF5jeBp'],['uk','Großbritannien','37i9dQZEVXbLnolsZ8PSNw'],['fr','Frankreich','37i9dQZEVXbIPWwFssbupI'],['it','Italien','37i9dQZEVXbIQnj7RRhdSX'],['es','Spanien','37i9dQZEVXbNFJfN1Vw8d9'],['nl','Niederlande','37i9dQZEVXbKCF6dqVpDkS'],['pl','Polen','37i9dQZEVXbN6itCcaL3Tt'],['br','Brasilien','37i9dQZEVXbMXbN3EUUhlg'],['mx','Mexiko','37i9dQZEVXbO3qyFxbkOE1'],['ca','Kanada','37i9dQZEVXbKj23U1GF4IR'],['au','Australien','37i9dQZEVXbJPcfkRz0wJ0'],['jp','Japan','37i9dQZEVXbKXQ4mDTEBXq'],['kr','Südkorea','37i9dQZEVXbNxXF4SkHj9F'],['in','Indien','37i9dQZEVXbLZ52XmnySJg']];
+const L=document.getElementById('chLand'),B=document.getElementById('chBox');
+let cur='de',ok=false;try{const l=localStorage.getItem('wb-land');if(l&&CH.some(c=>c[0]===l))cur=l}catch(e){}
+function draw(){
+ L.innerHTML=CH.map(([c,n])=>`<option value="${c}"${c===cur?' selected':''}>${n}</option>`).join('');
+ const [c,n,id]=CH.find(x=>x[0]===cur);
+ B.innerHTML=ok?`<iframe src="https://open.spotify.com/embed/playlist/${id}?utm_source=generator&theme=0" title="Top 50 ${n} bei Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe><a class="chopen" href="https://open.spotify.com/playlist/${id}" target="_blank" rel="noopener">In Spotify öffnen ↗</a>`
+ :`<div class="chph"><b>Top 50 – ${n}</b><span>Wird von Spotify geladen</span><button class="chload" id="chLoad">▶ Charts laden</button><a class="chopen" href="https://open.spotify.com/playlist/${id}" target="_blank" rel="noopener">Direkt in Spotify öffnen ↗</a></div>`;
+}
+L.addEventListener('change',()=>{cur=L.value;draw()});
+B.addEventListener('click',e=>{if(e.target.closest('#chLoad')){ok=true;draw()}});
+draw();
+}
+</script>
+<script>
+// ---------- Sport-Ticker (OpenLigaDB über feeds.py) ----------
+{
+const box=document.getElementById('sportTick'),run=document.getElementById('sportRun');
+const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+window.__sportSet=d=>{
+ const sp=(d&&d.spiele)||[];if(!sp.length){box.hidden=true;return}
+ const rank={live:0,end:1,plan:2};
+ const list=sp.slice().sort((a,b)=>rank[a.status]-rank[b.status]||(a.status==='end'?b.zeit.localeCompare(a.zeit):a.zeit.localeCompare(b.zeit))).slice(0,30);
+ const one=list.map(s=>{const z=new Date(s.zeit);const lz=isNaN(z)?'':z.toLocaleString('de-DE',{weekday:'short',hour:'2-digit',minute:'2-digit'});
+  const sc=s.g1==null?'–:–':s.g1+':'+s.g2;
+  const tag=s.status==='live'?'<i class="slive">LIVE</i>':s.status==='end'?'<i class="send">Ende</i>':'<i class="splan">'+e(lz)+'</i>';
+  return `<span><small>${e(s.liga.replace('Bundesliga','BL'))}</small><b>${e(s.t1)}</b><strong>${s.status==='plan'?'vs':sc}</strong><b>${e(s.t2)}</b>${tag}</span>`}).join('');
+ run.innerHTML=one+one;run.style.animationDuration=Math.max(40,list.length*5)+'s';box.hidden=false};
+}
+</script>
+<script>
+// ---------- Krisen-Ampel als Ansicht der Weltkarte ----------
+{
+const btn=document.getElementById('ampBtn'),lg=document.getElementById('ampLg');
+let on=false;try{on=localStorage.getItem('wb-ampel')==='1'}catch(e){}
+const set=v=>{on=v;window.__AMP=v;btn.setAttribute('aria-pressed',v);lg.hidden=!v;document.querySelector('.mapw').classList.toggle('amp-on',v);try{localStorage.setItem('wb-ampel',v?'1':'0')}catch(e){}dispatchEvent(new Event('wb-news'))};
+btn.addEventListener('click',()=>set(!on));
+window.__AMP=on;if(on)setTimeout(()=>set(true),0);
+}
+</script>
+<script>
+// ---------- Unterstützen ----------
+// Hier deine Konten eintragen, z. B. paypal:'enginkirmiziguel' (aus paypal.me/enginkirmiziguel)
+// oder kofi:'weltblick' (aus ko-fi.com/weltblick). Leer = Knopf wird nicht gezeigt.
+{
+const SUPPORT={paypal:'',kofi:'',bmc:''};
+const el=document.getElementById('supBtns');
+const b=[];
+if(SUPPORT.paypal)b.push(`<a class="supb pp" href="https://www.paypal.com/paypalme/${encodeURIComponent(SUPPORT.paypal)}" target="_blank" rel="noopener">Mit PayPal unterstützen ↗</a>`);
+if(SUPPORT.kofi)b.push(`<a class="supb kf" href="https://ko-fi.com/${encodeURIComponent(SUPPORT.kofi)}" target="_blank" rel="noopener">☕ Auf Ko-fi einen Kaffee spendieren ↗</a>`);
+if(SUPPORT.bmc)b.push(`<a class="supb bm" href="https://buymeacoffee.com/${encodeURIComponent(SUPPORT.bmc)}" target="_blank" rel="noopener">☕ Buy me a coffee ↗</a>`);
+el.innerHTML=b.length?b.join(''):'<div class="supsoon">Die Möglichkeit zur Unterstützung kommt bald. Danke, dass du vorbeischaust!</div>';
+}
+</script>
+<script>
+// ---------- Tagesvideo ----------
+// Jeden Tag das fertige Video als "tagesvideo.mp4" zu GitHub hochladen (die alte Datei wird ersetzt).
+// TikTok-Name hier eintragen, z. B. const TIKTOK='weltblick'; leer = kein Knopf.
+{
+const TIKTOK='';
+const sec=document.getElementById('tvSec'),v=document.getElementById('tvVid'),st=document.getElementById('tvStand');
+if(TIKTOK){const a=document.getElementById('tvTik');a.href='https://www.tiktok.com/@'+encodeURIComponent(TIKTOK);a.hidden=false}
+fetch('tagesvideo.mp4',{method:'HEAD',cache:'no-store'}).then(r=>{
+ if(!r.ok)return;const lm=r.headers.get('last-modified');const d=lm?new Date(lm):null;
+ v.src='tagesvideo.mp4'+(d?'?v='+d.getTime():'');sec.hidden=false;
+ if(d&&!isNaN(d))st.textContent='Ausgabe vom '+d.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})+'. Die wichtigsten Meldungen, kurz erklärt auf dem Weltblick-Globus.';
+}).catch(()=>{});
 }
 </script>
