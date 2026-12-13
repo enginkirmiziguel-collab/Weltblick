@@ -954,6 +954,80 @@ select.land{appearance:none;-webkit-appearance:none;padding:3px 10px;font:600 12
 .tvt .tvn{font-size:12px;color:var(--mute)}
 .tvb{display:inline-block;margin-top:6px;font-weight:800;font-size:14px;padding:10px 18px;border-radius:99px;background:#ff2e88;color:#fff;text-decoration:none;box-shadow:0 0 14px rgba(255,46,136,.5)}
 @media(max-width:600px){.tvd{grid-template-columns:120px minmax(0,1fr);gap:12px;padding:10px}.tvt h2{font-size:21px}.tvt p{font-size:13px}.tvt .tvn{display:none}}
+
+/* Charts so klein wie möglich */
+.chbox iframe{height:152px!important}
+.chph{min-height:0!important;height:152px!important;gap:4px!important}
+.chph b{font-size:17px!important}.chph span{display:none}
+.chload{padding:7px 14px!important;font-size:13px}
+.ampw .chw .fxsrc{font-size:10px}
+
+/* --- 13.12.: Charts klein unter dem Live-Ticker --- */
+.duo .chmini{flex:0 0 auto;border:1px solid var(--line);border-radius:16px;padding:10px 14px;background:#0d1030;display:block}
+.chmini .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.chmini .chh{display:flex;align-items:center;gap:7px;font-size:18px;color:var(--ink);margin:0}
+.chmini .chsel{width:auto;max-width:170px;margin:0;padding:4px 8px;font-size:12px;border-radius:99px;border-color:var(--line);background:#07081a}
+.chrow{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:linear-gradient(90deg,rgba(30,215,96,.12),rgba(255,255,255,.03));border:1px solid rgba(30,215,96,.25)}
+.chico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#1ed760;color:#07081a;font-weight:900;font-size:18px;flex:0 0 auto}
+.chtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.chtx b{font:700 14px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chtx .chopen{font-size:11px;color:var(--mute)!important;text-decoration:none;margin:0!important}
+.chmini .chload{padding:6px 12px!important;font-size:12px!important;box-shadow:none}
+.chmini .chbox iframe{height:152px!important}
+.chnote{font-size:10px;color:var(--mute);margin:6px 0 0}
+.ampw{grid-template-columns:minmax(0,1fr) minmax(180px,260px)!important}
+@media(max-width:700px){.ampw{grid-template-columns:1fr!important}}
+/* --- 13.12.: Lagekarte im gleichen Stil wie die Weltkarte --- */
+.lage{border:0!important;padding:0!important;background:none!important}
+.lage .lhead{padding:0 4px}
+.lgrid{gap:14px!important;align-items:stretch}
+.lwrap{border:1px solid var(--line);border-radius:22px;background:#0d1030;overflow:hidden;position:relative;padding:8px}
+.lmap{background:transparent!important}
+.lside{border:1px solid var(--line);border-radius:16px;padding:10px 14px;background:#0d1030}
+.lt2[aria-selected=true]{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.35)!important}
+.llist time,.lpl{color:#ff8a9b!important}
+.llist li.hl{background:rgba(255,255,255,.06)!important}
+.lage .tdot{background:#ff3b5c}
+/* --- 13.12.: Kopfbereich "Magazin mit Seitenleiste" (Idee 2) --- */
+.mag{display:grid;grid-template-columns:210px minmax(0,1fr) 290px;gap:20px;align-items:start}
+.mag h1{font-family:Inter,system-ui,sans-serif!important;font-weight:800!important;letter-spacing:-.8px;font-size:clamp(28px,3vw,38px)!important;margin:0 0 2px!important;line-height:1.1}
+.mdate{color:#8a93b0;font-size:14px;margin:0 0 12px}
+.mbtns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.mbtns .readall,.mbtns .editbtn{margin:0!important}
+.mrail{position:sticky;top:70px;margin-top:6px;display:flex;flex-direction:column;gap:4px}
+.mrail h3{font:700 11px Inter,sans-serif;letter-spacing:.12em;color:#64748b;margin:4px 0 6px;text-transform:uppercase}
+.mrail .wall{display:flex!important;flex-direction:column!important;gap:3px!important;margin:0!important}
+.mrail .tile{all:unset;box-sizing:border-box;cursor:pointer;display:flex!important;align-items:center;gap:10px;height:40px;padding:0 12px!important;border-radius:12px;font:600 14px Inter,sans-serif!important;color:#9aa3bf;width:100%;background:none!important;border:0!important;box-shadow:none!important}
+.mrail .tile .ic{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 22%,transparent);flex:0 0 auto}
+.mrail .tile .ic svg{width:15px;height:15px}
+.mrail .tile .name{flex:1;font:600 14px Inter,sans-serif!important;color:inherit!important}
+.mrail .tile .n{margin-left:auto;font:600 12px Inter,sans-serif!important;color:#55607d!important;background:none!important;padding:0!important}
+.mrail .tile:hover{background:rgba(255,255,255,.05)!important;color:#fff}
+.mrail .tile[aria-pressed=true]{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 30%,transparent),transparent)!important;color:#fff;box-shadow:inset 3px 0 0 var(--c)!important}
+.mrail .tile[data-cat=""]::before{content:"★";width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:rgba(167,139,250,.22);color:#c4b5fd}
+.mrail .tile[data-cat=""][aria-pressed=true]{box-shadow:inset 3px 0 0 #a78bfa!important;background:linear-gradient(90deg,rgba(167,139,250,.25),transparent)!important}
+.mland{height:42px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0b0e24;color:#eef1fa;font:600 14px Inter,sans-serif;padding:0 10px;width:100%}
+.mag .lands{display:none!important}
+.mag .subrow,.mag .pickres{margin-top:12px}
+.mmain section{padding:0!important}
+.mmain .wrap{padding:0!important;max-width:none!important}
+.mmain .swipehead{display:none}
+.mmain .rtabs{margin:0 0 10px!important}
+.mag .mmain .rail{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-auto-flow:row!important;grid-auto-columns:auto!important;gap:12px!important;overflow:visible!important;scroll-snap-type:none!important}
+.mag .story{height:150px!important;border-radius:16px!important}
+.mag .story:first-child{grid-column:1/-1;height:330px!important;border-radius:24px!important}
+.mag #rail .story:first-child .txt h3{font:800 clamp(22px,2.6vw,32px)/1.15 Inter,sans-serif!important;letter-spacing:-.5px}
+.mag .story:not(:first-child) .txt p{display:none}
+.mag #rail .story:not(:first-child) .txt h3{font:700 14px/1.3 Inter,sans-serif!important}
+.mag .story:nth-child(n+8){display:none}
+.mag .prog,.mag .pips{display:none!important}
+.mside{display:flex;flex-direction:column;gap:12px;position:sticky;top:70px;margin-top:6px}
+.mbox{border-radius:20px;padding:16px;background:rgba(13,16,48,.85);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(8px)}
+.mbox h4{margin:0 0 10px;font:600 13px Inter,sans-serif;color:#94a3b8;display:flex;justify-content:space-between;align-items:center}
+.mbox h4 span{font-size:11px;color:#22d3ee;display:flex;align-items:center;gap:5px}.mbox h4 span::before{content:"";width:6px;height:6px;border-radius:50%;background:#22d3ee;box-shadow:0 0 8px #22d3ee}
+.mnum{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mnum div{border-radius:14px;padding:11px 12px;background:rgba(255,255,255,.04)}.mnum b{font:800 22px Inter,sans-serif;display:block}.mnum span{font-size:11px;color:#64748b}
+.mnew a{display:flex;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.06);font:500 13px/1.3 Inter,sans-serif;color:#e5e9f5;text-decoration:none}.mnew a:first-of-type{border:0}.mnew a:hover{color:#fff;text-decoration:underline}
+.mnew time{color:#22d3ee;font-weight:700;font-size:12px;min-width:38px}
+@media(max-width:1100px){.mag{grid-template-columns:190px minmax(0,1fr)}.mside{display:none}}
+@media(max-width:760px){.mag{grid-template-columns:minmax(0,1fr)}.mrail{position:static}.mrail .wall{flex-direction:row!important;flex-wrap:nowrap!important;overflow-x:auto}.mrail .tile{width:auto;flex:0 0 auto}.mrail h3{display:none}.mag .mmain .rail{grid-template-columns:1fr 1fr!important}.mag .story:first-child{height:260px!important}}
 </style>
 
 <header class="band"><div class="wrap top">
@@ -964,7 +1038,7 @@ select.land{appearance:none;-webkit-appearance:none;padding:3px 10px;font:600 12
 <div class="tick" aria-label="Börsenkurse"><div class="run" id="run"></div><div class="lbl">Beispielkurse</div></div>
 <div class="tick tick2" id="sportTick" aria-label="Sportergebnisse" hidden><div class="run" id="sportRun"></div><div class="lbl">⚽ Ergebnisse</div></div>
 <div class="tick tick3" aria-label="Wechselkurse"><div class="run" id="fxRun"></div><div class="lbl">EZB-Kurse</div></div>
-<div class="breaking band" id="breaking"><div class="wrap"><span class="live"><i></i>LIVE</span><a href="#" id="bkLink">Eilmeldung: Schweres Unwetter über Norditalien, Flughäfen stellen Betrieb vorübergehend ein</a><time>Beispiel · seit 4 Min.</time><button class="xbtn" id="bkX" aria-label="Eilmeldung ausblenden">×</button></div></div>
+<div class="breaking band" id="breaking"><div class="wrap"><span class="live"><i></i>NEU</span><a href="#" id="bkLink">Neueste Meldungen werden geladen …</a><time id="bkTime"></time><button class="xbtn" id="bkX" aria-label="Eilmeldung ausblenden">×</button></div></div>
 <div class="smenu" id="smenu" hidden role="menu"></div>
 <div class="editbar" id="editBar" hidden><span>Ziehe Bereiche und Kacheln an die gewünschte Stelle oder blende sie aus.</span><button id="editReset" class="ghost">Zurücksetzen</button><button id="editDone" class="login">Fertig</button></div>
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mt"><form class="box" id="lform">
@@ -1033,6 +1107,9 @@ select.land{appearance:none;-webkit-appearance:none;padding:3px 10px;font:600 12
   <div class="thead"><h2><span class="tdot"></span><span data-i18n="ticker">Live-Ticker</span></h2><span class="tsub" data-i18n="tickersub">Neueste Meldungen aller Quellen</span></div>
   <ol class="tlist" id="tlist"></ol>
 </div>
+ <div class="chw chmini"><div class="bar"><h2 class="chh"><span class="tdot"></span>Charts</h2><select class="chsel" id="chLand" aria-label="Land für die Charts"></select></div>
+  <div class="chbox" id="chBox"></div>
+  <p class="chnote">Lädt erst nach Klick · dann gilt der Datenschutz von Spotify</p></div>
 </div>
 </div></section>
 
@@ -1045,15 +1122,11 @@ select.land{appearance:none;-webkit-appearance:none;padding:3px 10px;font:600 12
   <a class="lext" href="https://liveuamap.com/" target="_blank" rel="noopener">Ausführliche Lagekarte bei Liveuamap ↗</a></div></div>
 </div></section>
 
-<section class="band msec" data-sec="ampel" data-name="Webcams, Charts & Währungsrechner" style="padding-top:0"><div class="wrap ampw">
+<section class="band msec" data-sec="ampel" data-name="Webcams & Währungsrechner" style="padding-top:0"><div class="wrap ampw">
  <div class="ampc camc"><div class="bar"><h2 class="camh"><span class="camdot"></span>Live-Webcams</h2></div>
   <div class="camtabs" id="camTabs"></div>
   <div class="camrow"><button class="camarr l" data-cs="-1" aria-label="Zurück">‹</button><div class="camgrid" id="camGrid"></div><button class="camarr r" data-cs="1" aria-label="Weiter">›</button></div>
   <p class="fxsrc">Öffnet SkylineWebcams in einem neuen Tab.</p></div>
- <div class="ampc chw"><div class="bar"><h2 class="chh">🎵 Charts</h2><span class="tsub">Top 50 bei Spotify</span></div>
-  <select class="chsel" id="chLand" aria-label="Land für die Charts"></select>
-  <div class="chbox" id="chBox"></div>
-  <p class="fxsrc">Offizielle „Top 50“-Playlists von Spotify, täglich neu. Lädt erst nach dem Klick, ab dann gilt der Datenschutz von Spotify. Ganze Songs nur mit Spotify-Konto.</p></div>
  <div class="ampc fxcard"><div class="bar"><h2 class="fxh">💱 Rechner</h2></div>
   <label class="fxl">Betrag<input id="fxAmt" type="number" min="0" step="any" value="100"></label>
   <div class="fxpair"><select id="fxFrom" aria-label="Von Währung"></select><button class="fxswap" id="fxSwap" aria-label="Währungen tauschen">⇄</button><select id="fxTo" aria-label="In Währung"></select></div>
@@ -1539,7 +1612,7 @@ const ra=document.getElementById('readAll');
 ra.addEventListener('click',()=>{if(ra.classList.contains('on')){tts&&tts.cancel();ra.classList.remove('on');ra.querySelector('span').textContent='Top-Meldungen vorlesen';return}
  const top=news.filter(inLand).sort((a,b)=>a.m-b.m).slice(0,5);say('Die Top-Meldungen. '+top.map(n=>n.t+'. '+n.p).join(' Nächste Meldung. '),ra);if(tts)ra.querySelector('span').textContent='Vorlesen stoppen'});
 document.getElementById('bkX').addEventListener('click',()=>document.getElementById('breaking').hidden=true);
-document.getElementById('bkLink').addEventListener('click',e=>{e.preventDefault();toast('Im Entwurf führt die Eilmeldung noch nirgendwohin.')});
+
 const srcs=[
  {who:'Quelle A',tone:'Kritisch',v:.18,c:'#ff2e88',t:'Klimagesetz: Wirtschaft warnt vor hohen Kosten',p:'Verbände rechnen mit steigenden Energiepreisen für Betriebe.'},
  {who:'Quelle B',tone:'Sachlich',v:.5,c:'#a6abc4',t:'Was im neuen Klimagesetz steht',p:'Die wichtigsten Punkte im Überblick: Fristen, Ziele und Ausnahmen.'},
@@ -2145,7 +2218,7 @@ function draw(){
  L.innerHTML=CH.map(([c,n])=>`<option value="${c}"${c===cur?' selected':''}>${n}</option>`).join('');
  const [c,n,id]=CH.find(x=>x[0]===cur);
  B.innerHTML=ok?`<iframe src="https://open.spotify.com/embed/playlist/${id}?utm_source=generator&theme=0" title="Top 50 ${n} bei Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe><a class="chopen" href="https://open.spotify.com/playlist/${id}" target="_blank" rel="noopener">In Spotify öffnen ↗</a>`
- :`<div class="chph"><b>Top 50 – ${n}</b><span>Wird von Spotify geladen</span><button class="chload" id="chLoad">▶ Charts laden</button><a class="chopen" href="https://open.spotify.com/playlist/${id}" target="_blank" rel="noopener">Direkt in Spotify öffnen ↗</a></div>`;
+ :`<div class="chrow"><span class="chico">♫</span><div class="chtx"><b>Top 50 · ${n}</b><a class="chopen" href="https://open.spotify.com/playlist/${id}" target="_blank" rel="noopener">in Spotify öffnen ↗</a></div><button class="chload" id="chLoad">▶ Laden</button></div>`;
 }
 L.addEventListener('change',()=>{cur=L.value;draw()});
 B.addEventListener('click',e=>{if(e.target.closest('#chLoad')){ok=true;draw()}});
@@ -2206,4 +2279,39 @@ fetch('tagesvideo.mp4',{method:'HEAD',cache:'no-store'}).then(r=>{
  if(d&&!isNaN(d))st.textContent='Ausgabe vom '+d.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'})+'. Die wichtigsten Meldungen, kurz erklärt auf dem Weltblick-Globus.';
 }).catch(()=>{});
 }
+</script>
+<script>
+// ---------- 13.12.: Kopfbereich als Magazin mit Seitenleiste ----------
+(function(){
+ const hw=document.querySelector('section.hero .wrap');if(!hw)return;
+ const h1=hw.querySelector('h1'),lead=hw.querySelector('.lead'),ra=document.getElementById('readAll'),eb=document.getElementById('editBtn'),lands=document.getElementById('lands'),wall=document.getElementById('wall'),subrow=document.getElementById('subrow'),pick=document.getElementById('pickres');
+ const top=document.querySelector('[data-sec=top]');
+ const mag=document.createElement('div');mag.className='mag';
+ const L=document.createElement('aside');L.className='mrail';L.innerHTML='<h3>Themen</h3>';L.appendChild(wall);
+ const lh=document.createElement('h3');lh.textContent='Land';lh.style.marginTop='14px';L.appendChild(lh);
+ const ls=document.createElement('select');ls.className='mland';ls.setAttribute('aria-label','Land wählen');L.appendChild(ls);L.appendChild(lands);
+ const M=document.createElement('div');M.className='mmain';
+ const dt=document.createElement('p');dt.className='mdate';
+ const bt=document.createElement('div');bt.className='mbtns';if(ra)bt.appendChild(ra);if(eb)bt.appendChild(eb);
+ M.append(h1,dt,bt);if(subrow)M.appendChild(subrow);if(pick)M.appendChild(pick);if(top){top.classList.remove('msec');M.appendChild(top)}
+ const R=document.createElement('aside');R.className='mside';R.innerHTML='<div class="mbox"><h4>Heute in Zahlen<span>live</span></h4><div class="mnum"><div><b id="mzM">–</b><span>Meldungen</span></div><div><b id="mzL">–</b><span>Länder</span></div><div><b id="mzQ">–</b><span>Aktualisiert</span></div><div><b id="mzT">–</b><span>Themen</span></div></div></div><div class="mbox mnew"><h4>Neueste Meldungen<span>live</span></h4><div id="mzN"></div></div>';
+ if(lead)lead.remove();
+ mag.append(L,M,R);hw.prepend(mag);
+ let busy=false;
+ function fillLand(){if(busy)return;busy=true;const opts=[];lands.querySelectorAll('button.land').forEach(b=>opts.push([b.dataset.land,b.textContent.trim().replace(/\s*(\d+)$/,' ($1)'),b.getAttribute('aria-pressed')==='true']));const more=lands.querySelector('#moreLand');if(more)[...more.options].slice(1).forEach(o=>opts.push([o.value,o.textContent.trim(),false]));const h=opts.map(([v,t,on])=>`<option value="${v}"${on?' selected':''}>${t}</option>`).join('');if(ls.innerHTML!==h)ls.innerHTML=h;busy=false}
+ ls.addEventListener('change',()=>{const v=ls.value;const b=lands.querySelector(`button.land[data-land="${v}"]`);if(b){b.click();return}const m=lands.querySelector('#moreLand');if(m){m.value=v;m.dispatchEvent(new Event('change',{bubbles:true}))}});
+ new MutationObserver(fillLand).observe(lands,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-pressed']});fillLand();
+ function stats(){
+  dt.textContent=new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
+  const all=wall.querySelector('.tile[data-cat=""] .n');if(all)document.getElementById('mzM').textContent=all.textContent;
+  const more=lands.querySelector('#moreLand');const nl=lands.querySelectorAll('button.land').length-1+(more?more.options.length-1:0);document.getElementById('mzL').textContent=Math.max(0,nl);
+  document.getElementById('mzT').textContent=[...wall.querySelectorAll('.tile .n')].slice(1).filter(x=>+x.textContent>0).length;
+  if(window.__QUELLEN)document.getElementById('mzQ').textContent=window.__QUELLEN;
+  const out=[];document.querySelectorAll('#tlist li').forEach((li,i)=>{if(i>=4)return;const a=li.querySelector('a'),tm=li.querySelector('time');if(a)out.push(`<a href="${a.href}" target="_blank" rel="noopener"><time>${tm?tm.textContent:''}</time><span>${a.textContent}</span></a>`)});
+  const f=document.querySelector('#tlist li'),bk=document.getElementById('bkLink'),bt2=document.getElementById('bkTime');if(f&&bk){const a=f.querySelector('a'),sp=f.querySelector('div>span');bk.textContent=a.textContent;bk.href=a.href;bk.target='_blank';bk.rel='noopener';if(bt2)bt2.textContent=sp?sp.textContent:''}
+  document.getElementById('mzN').innerHTML=out.join('')||'<span style="color:#64748b;font-size:13px">Lädt …</span>';
+ }
+ addEventListener('wb-news',()=>setTimeout(stats,50));new MutationObserver(()=>setTimeout(stats,30)).observe(wall,{childList:true});stats();setTimeout(stats,1500);
+ fetch('news.json?'+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j&&j.updated){const d=new Date(j.updated);if(!isNaN(d)){window.__QUELLEN=d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});stats()}}}).catch(()=>{});
+})();
 </script>
